@@ -759,7 +759,12 @@
     </div>
     <div class="user-profile-header d-flex flex-column flex-sm-row text-sm-start text-center mb-5">
       <div class="flex-shrink-0 mt-n2 mx-sm-0 mx-auto " style="margin-top: 1rem !important;">
-        <img src="img/avatar.png" class="" id="imgSucursal" style="width: 100px; " alt="user image" class="d-block h-auto ms-0 ms-sm-5 rounded user-profile-img">
+        <div style="width:100px;height:100px;display:grid;place-items:center">
+          <span id="iconoProveedor" role="img" aria-label="Proveedor sin logotipo" style="display:grid;place-items:center;width:80px;height:80px;border-radius:50%;background:#EAF4FF;color:#0866C6">
+            <i class="ri-hospital-line" style="font-size:42px;line-height:1" aria-hidden="true"></i>
+          </span>
+          <img id="imgSucursal" class="d-none" width="100" height="100" style="object-fit:contain" alt="Logotipo del proveedor">
+        </div>
       </div>
       
     
@@ -2198,7 +2203,7 @@ document.addEventListener('change', function(e) {
 <script src="/js/jquery-3.7.1.min.js"></script>
 <script src="js/main.js"></script>
 <script src="dashboard/js/interfaz/menu-amelia.js?v=2"></script>
-<script src="dashboard/js/interfaz/empresa.js?v1.0"></script>
+<script src="dashboard/js/interfaz/empresa.js?v=logo2"></script>
 <script src="dashboard/js/interfaz/panel_servicios.js?v4.1"></script>
 <script src="dashboard/js/vue.js"></script>
 <script src="/dashboard/js/select2.min.js"></script>

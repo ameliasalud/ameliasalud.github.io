@@ -20,9 +20,7 @@ $( document ).ready(function() {
                 var nombre = data[i].Nombre;
                 document.getElementById("lblNomSucursal").innerHTML =  nombre ;
                 localStorage.setItem("nombreProveedorLegal", nombre);
-                document.getElementById("imgSucursal").src = window.imagenAPI(data[i].Logo);
-                localStorage.setItem("imgProveedor", window.imagenAPI(data[i].Logo));
-                console.log("link= "+ localStorage.getItem("imgProveedor") )
+                mostrarLogoProveedor(data[i].Logo);
           }
           infoSucursal();
          
@@ -63,4 +61,28 @@ $( document ).ready(function() {
       });
   }
   
+}
+
+function mostrarLogoProveedor(valor) {
+    const img = document.getElementById('imgSucursal');
+    const icono = document.getElementById('iconoProveedor');
+    const url = window.imagenAPI(valor);
+    localStorage.setItem('imgProveedor', url);
+    if (!img) return;
+    if (!icono) {
+        img.src = url;
+        return;
+    }
+    function mostrar(cargado) {
+        img.classList.toggle('d-none', !cargado);
+        icono.classList.toggle('d-none', cargado);
+    }
+    mostrar(false);
+    img.onload = () => mostrar(img.naturalWidth > 0);
+    img.onerror = () => mostrar(false);
+    if (!valor || !url || /^\/?img\/avatarp?\.png$/i.test(url)) {
+        img.removeAttribute('src');
+        return;
+    }
+    img.src = url;
 }
