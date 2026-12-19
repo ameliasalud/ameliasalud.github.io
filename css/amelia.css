@@ -1,0 +1,68 @@
+
+.amelia-marca {display:inline-block;vertical-align:middle;width:132px;overflow:hidden;flex:none;line-height:0}
+.amelia-marca img {display:block;width:157px!important;max-width:none!important;height:auto!important;margin:-4px 0 -4px -12px}
+.amelia-marca.amelia-oscura img,.sidebar-brand-text img[src$="amelia-02.png"] {content:url('/img/amelia-03.png')}
+@media(min-width:1200px){
+  .layout-menu-collapsed:not(.layout-menu-hover) .layout-menu .amelia-marca {width:30px}
+}
+.amelia-login {
+  background-color:#10498e;
+  background-image:linear-gradient(125deg,rgba(7,36,85,.50),rgba(22,106,184,.14)),url('/img/bgServi.jpg');
+  background-blend-mode:normal,luminosity;
+  min-height:100vh;height:auto;
+}
+.amelia-login .login-container {padding-block:24px}
+.amelia-login .login-card {border-radius:16px;box-shadow:0 16px 54px #06204955!important}
+.amelia-login #entrar,.amelia-login .custom-control-input:checked~.custom-control-label:before {background:#10498e;border-color:#10498e}
+.amelia-login #entrar:hover {background:#0c2e6c}
+.amelia-login .form-control:focus {border-color:#10498e;box-shadow:0 0 0 3px #10498e24}
+@media(prefers-color-scheme:dark){
+ .amelia-login .login-card {background:#102849;color:#ecf4ff}
+ .amelia-login .login-card .text-gray-700 {color:#ecf4ff!important}
+ .amelia-login .login-card hr {border-color:#ffffff30}
+ .amelia-login .login-card .form-control {color:white;background:#18375d;border-color:#537193}
+ .amelia-login .login-card .form-control::placeholder {color:#c1d2e5}
+ .amelia-login #aviso {color:#ffadb4!important}
+ .amelia-login #iconPassword {color:white!important}
+ .amelia-login #entrar {background:#1965ba}
+ .amelia-login img[src$="amelia-02.png"] {content:url('/img/amelia-03.png')}
+}
+@media print {
+ img[src$="amelia-02.png"],.amelia-marca img {content:url('/img/amelia-04.png')!important}
+}
+
+/* Navegación lateral de Amelia */
+@media screen {
+  #layout-menu.menu-vertical {
+    --amelia-nav: #fff;
+    --amelia-texto: #172B45;
+    --amelia-seccion: #10498E;
+    --amelia-logo: url('/img/amelia-02.png');
+    --amelia-hover: #EAF4FF;
+  }
+  #layout-menu.menu-vertical.amelia-nav-oscura {
+    --amelia-nav: #172B45;
+    --amelia-texto: #EAF4FF;
+    --amelia-seccion: #58B6F4;
+    --amelia-logo: url('/img/amelia-03.png');
+    --amelia-hover: #073B80;
+  }
+  #layout-menu.menu-vertical {
+    background: var(--amelia-nav) !important;
+    color: var(--amelia-texto);
+  }
+  #layout-menu .app-brand,
+  #layout-menu .menu-inner,
+  #layout-menu .menu-sub { background: var(--amelia-nav) !important; }
+  #layout-menu .menu-inner-shadow {
+    background: linear-gradient(var(--amelia-nav), transparent) !important;
+  }
+  #layout-menu .amelia-marca img { content: var(--amelia-logo) !important; }
+  #layout-menu .menu-link,
+  #layout-menu .layout-menu-toggle { color: var(--amelia-texto) !important; }
+  #layout-menu .menu-header,
+  #layout-menu .menu-header-text { color: var(--amelia-seccion) !important; }
+  #layout-menu .menu-item > .menu-link:is(:hover,:focus-visible),
+  #layout-menu .menu-item.open > .menu-link { background: var(--amelia-hover) !important; color: var(--amelia-texto) !important; }
+  #layout-menu .menu-item.active > .menu-link { background: #0866C6 !important; color: white !important; }
+}
