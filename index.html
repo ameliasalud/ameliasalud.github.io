@@ -4,7 +4,7 @@
       <meta charset="utf-8">
       <meta http-equiv="X-UA-Compatible" content="IE=edge">
       <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-      <title>Amelia | Vista previa</title>
+      <title>Amelia | Sandbox</title>
       <link rel="icon" type="image/svg+xml" href="/img/amelia.svg">
       <link href="dashboard/css/sb-admin-2.min.css" rel="stylesheet">
       
@@ -31,7 +31,7 @@
       <div class="container d-flex justify-content-center align-items-center login-container">
          <div class="card o-hidden border-0 shadow-lg login-card">
             <div class="card-body p-4">
-               <div id="acceso">
+               <form id="acceso" method="post">
                <div class="text-center">
                   <img src="/img/amelia-02.png" alt="Amelia" class="img-fluid" width=200>
                   <hr>
@@ -59,7 +59,7 @@
          right:15px;
          top:50%;
          transform:translateY(-50%);
-         cursor:default;
+         cursor:pointer;
          z-index:10;
          font-size:18px;
          color:#6c757d;
@@ -76,7 +76,7 @@
                   </div>
                </div>
                <button class="btn btn-primary btn-user btn-block" id="entrar" disabled type="submit"> Acceso</button>
-               <p id="aviso" role="status" class="text-center small mt-3">Vista previa de AmeliaAdmin. El acceso se habilitará cuando se conecte el servidor de pruebas.</p></div>
+               <p id="aviso" role="status" class="text-center small mt-3">Comprobando conexión con Somee…</p></form>
                <hr>
                <div class="text-center">
                   
@@ -85,4 +85,4 @@
          </div>
       </div>
 
-</body></html>
+<script src="/login.js"></script></body></html>
