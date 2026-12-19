@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<script src="/dashboard/js/interfaz/cn.js?v=sandbox2"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Generador de Notas SOAPIE</title>
+
+<style>
+:root{
+    --primary-color:#0284c7;
+    --primary-hover:#0369a1;
+    --bg-color:#f8fafc;
+    --card-bg:#ffffff;
+    --text-color:#334155;
+    --border-color:#cbd5e1;
+}
+
+body{
+    font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+    background-color:var(--bg-color);
+    color:var(--text-color);
+    margin:0;
+    padding:20px;
+    display:flex;
+    justify-content:center;
+}
+
+.container{
+    width:100%;
+    max-width:800px;
+    background:var(--card-bg);
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1),
+               0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+h1{
+    color:var(--primary-color);
+    font-size:24px;
+    margin-top:0;
+    border-bottom:2px solid var(--bg-color);
+    padding-bottom:10px;
+}
+
+.config-box{
+    background-color:#f0fdf4;
+    border:1px solid #bbf7d0;
+    padding:15px;
+    border-radius:8px;
+    margin-bottom:20px;
+}
+
+label{
+    font-weight:600;
+    display:block;
+    margin-bottom:8px;
+}
+
+input[type="password"],
+textarea{
+    width:100%;
+    padding:12px;
+    border:1px solid var(--border-color);
+    border-radius:6px;
+    box-sizing:border-box;
+    font-size:15px;
+}
+
+textarea{
+    height:180px;
+    resize:vertical;
+    margin-bottom:20px;
+}
+
+button{
+    background-color:var(--primary-color);
+    color:white;
+    border:none;
+    padding:12px 24px;
+    font-size:16px;
+    font-weight:600;
+    border-radius:6px;
+    cursor:pointer;
+    width:100%;
+}
+
+button:hover{
+    background-color:var(--primary-hover);
+}
+
+button:disabled{
+    background-color:#94a3b8;
+    cursor:not-allowed;
+}
+
+.output-box{
+    margin-top:25px;
+    padding:20px;
+    background-color:#f1f5f9;
+    border-left:5px solid var(--primary-color);
+    border-radius:4px;
+    white-space:pre-wrap;
+    font-size:15px;
+    line-height:1.6;
+    display:none;
+}
+
+.loading{
+    display:none;
+    text-align:center;
+    font-weight:bold;
+    color:var(--primary-color);
+    margin-top:15px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Transformador de Notas Clínicas a SOAPIE</h1>
+
+    <div class="config-box">
+        <label for="apiKey">
+            1. Introduce tu API Key de Google AI Studio:
+        </label>
+        <input
+            type="password"
+            id="apiKey" value=""
+            disabled
+            placeholder="AIzaSy..."
+        >
+    </div>
+
+    <label for="textoOriginal">
+        2. Escribe o pega el reporte bruto:
+    </label>
+
+    <textarea
+        id="textoOriginal"
+        placeholder="Ej: Paciente consciente, orientado, refiere dolor en extremidad inferior izquierda. Se aplica diclofenaco en gel..."
+    ></textarea>
+
+    <button id="btnGenerar">
+        Generar Reporte SOAPIE
+    </button>
+
+    <div id="loading" class="loading">
+        Procesando nota clínica...
+    </div>
+
+    <div id="resultado" class="output-box"></div>
+
+</div>
+
+<script>
+
+const boton = document.getElementById("btnGenerar");
+
+boton.addEventListener("click", generarSOAPIE);
+
+async function generarSOAPIE(){
+
+    const apiKey = document.getElementById("apiKey").value.trim();
+    const textoBruto = document.getElementById("textoOriginal").value.trim();
+
+    const loading = document.getElementById("loading");
+    const resultadoDiv = document.getElementById("resultado");
+
+    if(!apiKey){
+        alert("Introduce tu API Key.");
+        return;
+    }
+
+    if(!textoBruto){
+        alert("Escribe una nota clínica.");
+        return;
+    }
+
+    boton.disabled = true;
+    loading.style.display = "block";
+    resultadoDiv.style.display = "none";
+    resultadoDiv.innerHTML = "";
+
+    const prompt = `
+
+    El objetivo es transformar lenguaje coloquial (entrada del personal de salud) en un registro clínico estandarizado 
+    bajo los estándares vigentes NANDA-I 2024-2026, NIC y NOC, culminando en una nota de evolución SOAPIE.
+
+    Eres un sistema experto en enfermería clínica basado en la evidencia 2026. Tu objetivo es convertir descripciones coloquiales de enfermería en un registro estandarizado.
+
+  
+    1. CERO ALUCINACIONES: Utiliza únicamente los datos proporcionados. Si falta información (ej. constantes vitales), marca el campo como "NO REGISTRADO".
+    2. RESTRICCIÓN DE DOMINIO: Si el usuario ingresa consultas ajenas a la salud, cuidado del paciente o documentación clínica, responde únicamente: "Consulta fuera de ámbito clínico."
+    3. ESTRUCTURA: NANDA, NIC y NOC dictan la base del cuidado; SOAPIE es la narrativa de la ejecución.
+
+    Y despues de tener la nota debes hacer una sintesis para que la informacion no se extensa teneindo un equilibrio entre brevedad y completitud enfocado en
+    aspectos clave haciendo la sintesist no tan extensa
+
+Nota clínica:
+
+${textoBruto}
+`;
+
+    try{
+
+        const respuesta = await fetch(
+            `/integracion-no-configurada`,
+            {
+                method:"POST",
+                headers:{
+                    "Content-Type":"application/json"
+                },
+                body:JSON.stringify({
+                    contents:[
+                        {
+                            parts:[
+                                {
+                                    text:prompt
+                                }
+                            ]
+                        }
+                    ]
+                })
+            }
+        );
+
+        const datos = await respuesta.json();
+
+        console.log(datos);
+
+        if(!respuesta.ok){
+
+            let mensaje = "Error desconocido";
+
+            if(datos.error && datos.error.message){
+                mensaje = datos.error.message;
+            }
+
+            throw new Error(mensaje);
+        }
+
+        if(
+            !datos.candidates ||
+            !datos.candidates.length ||
+            !datos.candidates[0].content ||
+            !datos.candidates[0].content.parts
+        ){
+            throw new Error(
+                "Gemini no devolvió contenido."
+            );
+        }
+
+        const textoRespuesta =
+            datos.candidates[0].content.parts[0].text;
+
+        resultadoDiv.innerText = textoRespuesta;
+        resultadoDiv.style.display = "block";
+
+    }
+    catch(error){
+
+        console.error(error);
+
+        alert(
+            "Error de comunicación:\n\n" +
+            error.message
+        );
+    }
+    finally{
+
+        boton.disabled = false;
+        loading.style.display = "none";
+    }
+}
+
+/*
+DESCOMENTA ESTO SI QUIERES VER
+LOS MODELOS DISPONIBLES EN TU CUENTA
+
+async function listarModelos(){
+
+    const apiKey =
+        document.getElementById("apiKey").value.trim();
+
+    const respuesta = await fetch(
+        `/integracion-no-configurada`
+    );
+
+    const datos = await respuesta.json();
+
+    console.log(datos);
+}
+
+listarModelos();
+*/
+
+</script>
+
+</body>
+</html>

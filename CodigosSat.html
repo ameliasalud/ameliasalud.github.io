@@ -1,0 +1,287 @@
+
+<!DOCTYPE html>
+
+
+
+
+<html lang="en" class="light-style layout-wide  customizer-hide" dir="ltr" data-theme="theme-bordered" data-assets-path="js/" data-template="vertical-menu-template-bordered" data-style="light">
+
+  <head>
+<script src="/dashboard/js/interfaz/cn.js?v=sandbox2"></script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
+
+    <title>Códigos Sat Amelia</title>
+
+    
+    <meta name="description" content="Materialize – is the most developer friendly &amp; highly customizable Admin Dashboard Template." />
+    <meta name="keywords" content="dashboard, material, material design, bootstrap 5 dashboard, bootstrap 5 design, bootstrap 5">
+    <!-- Canonical SEO -->
+    <link rel="canonical" href="https://1.envato.market/materialize_admin">
+    
+    
+    <!-- ? PROD Only: Google Tag Manager (Default ThemeSelection: GTM-5DDHKGP, PixInvent: GTM-5J3LMKC) -->
+    
+    <!-- End Google Tag Manager -->
+
+
+       <!-- Favicon -->
+       <link rel="icon" type="image/svg+xml" href="/img/amelia.svg">
+
+       <!-- Fonts -->
+       <link rel="preconnect" href="https://fonts.googleapis.com">
+       <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+       <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;ampdisplay=swap" rel="stylesheet">
+     
+       <!-- Icons -->
+       <link rel="stylesheet" href="css/remixicon.css">
+       <link rel="stylesheet" href="css/flag-icons.css">
+     
+   <!-- Menu waves for no-customizer fix -->
+   <link rel="stylesheet" href="css/node-waves.css">
+ 
+ 
+      <!-- Core CSS -->
+      <link rel="stylesheet" href="css/demo.css">
+     
+ 
+ <!-- Vendors CSS -->
+ <link rel="stylesheet" href="css/perfect-scrollbar.css">
+ <link rel="stylesheet" href="css/typeahead.css"> 
+ 
+ <link rel="stylesheet" href="css/datatables.bootstrap5.css" />
+ <link rel="stylesheet" href="css/responsive.bootstrap5.css" />
+ <link rel="stylesheet" href="css/buttons.bootstrap5.css" />
+ <link rel="stylesheet" href="css/datatables.checkboxes.css">
+ <link rel="stylesheet" href="css/select2.css">
+
+
+ <link href="dashboard/css/style-alert.css" rel="stylesheet" media="all">
+
+    <!-- Vendor -->
+
+    <!-- Page CSS -->
+    <!-- Page -->
+<link rel="stylesheet" href="/css/page-auth.css">
+
+
+<!-- Helpers -->
+<script src="js/helpers.js"></script>
+<script src="js/template-customizer.js"></script>
+<script src="js/config.js"></script>
+    
+<link rel="stylesheet" href="/css/amelia.css">
+<script defer src="/js/amelia-marca.js"></script>
+</head>
+
+
+<style>
+
+.clearable-input {
+    position: relative;
+  }
+
+  .clearable-input input {
+    padding-right: 30px; /* Espacio para la X */
+  }
+
+  .clearable-input .clear-btn {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #aaa;
+    font-size: 20px;
+    display: none;
+  }
+
+  .clearable-input input:not(:placeholder-shown) ~ .clear-btn {
+    display: block;
+  }
+
+
+</style>
+
+
+<body >
+
+  
+  <!-- ?PROD Only: Google Tag Manager (noscript) (Default ThemeSelection: GTM-5DDHKGP, PixInvent: GTM-5J3LMKC) -->
+  
+  <!-- End Google Tag Manager (noscript) -->
+  
+  <!-- Content -->
+
+<div class="position-relative">
+  <div class="authentication-wrapper authentication-basic container-p-y p-4 p-sm-0">
+    <div class="authentication-inner py-6">
+
+      <!-- Logo -->
+      <div class="card p-md-7 p-1">
+        <!-- Forgot Password -->
+        <div class="app-brand justify-content-center mt-5">
+          <a href="index.html" class="app-brand-link gap-2">
+            <span class="amelia-marca"><img src="/img/amelia-02.png" alt="Amelia"></span>
+          </a>
+        </div>
+        <!-- /Logo -->
+        <div class="card-body mt-1">
+          <h4 class="mb-1">Encuentra el código sat</h4>
+          <p class="mb-5">Para obtener el código escribe el nombre del producto o servicio</p>
+         
+
+          <div id="formAuthentication" class="mb-5">
+            <div class="form-floating form-floating-outline mb-5 clearable-input">
+              <input type="text" class="form-control" id="txtProducto" name="producto" onkeydown="if (event.key === 'Enter') buscarCodigoSat()" placeholder="Escribe aqui" autofocus />
+              <label>Producto o Servicio</label>
+              <span class="clear-btn" onclick="document.getElementById('txtProducto').value = ''">×</span>
+            </div>
+            <button class="btn btn-primary d-grid w-100" onclick="buscarCodigoSat()">Buscar</button>
+          </div>
+
+          <div id="cardCodigos" >
+          
+<!----
+            <p id="lblCodigo">Codigo: 10101506 <a>copiar</a></p> 
+            <p id="lblDescripcion">Descripción: Caballos</p>
+            <p id="lblSimilares">Similares: Equinos, Potrancas, Potras, Potrillos, Potros, Yeguas</p>
+          -->
+
+          </div>
+        </div>
+      </div>
+      <!-- /Forgot Password -->
+      <img alt="mask" src="https://demos.pixinvent.com/materialize-html-admin-template/assets/img/illustrations/auth-basic-forgot-password-mask-light.png" class="authentication-image d-none d-lg-block" data-app-light-img="illustrations/auth-basic-forgot-password-mask-light.png" data-app-dark-img="illustrations/auth-basic-forgot-password-mask-dark.png" />
+    </div>
+  </div>
+</div>
+
+<!-- / Content -->
+  
+<script src="/dashboard/js/jquery.min.js"></script>
+<script src="dashboard/js/interfaz/menu-amelia.js?v=2"></script>
+
+<script src="dashboard/js/cute-alert.js"></script>
+<script src="dashboard/js/notis.js"></script>
+
+<script>
+
+  function buscarCodigoSat(){
+          
+          //load.display = 'block';
+          var filtro = document.getElementById("txtProducto").value;
+
+              $.ajax({
+                type: "GET",
+                url: cn + "SeleccionarCodigoSat&Filtro=" + filtro, 
+                success: function (result) {
+
+                result = result.split("<");
+                result = result[0];
+                var x = result.replace(/\\r\\n/g, '');   
+                var data = JSON.parse(x)  
+                var html = ""; 
+                var similares = "";           
+                for (var i = 0; i < data.length; i++) {
+        
+                  if(data[i].similares != ""){
+                    similares = "Similares: " + data[i].similares;
+                  }
+
+                // data[i].nombreObjeto = checkNull(data[i].nombreObjeto);
+                    html = html + ` 
+                      <div class="col-xl-12 col-lg-12 col-sm-4 col-sm-12 col-12" style="padding-bottom: 10px;">
+                        <div class="card h-100">
+                          <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                              <div class="avatar">
+                                <div class="avatar-initial bg-label-primary rounded-3">
+                                  <i class="ri-qr-code-line ri-24px"></i> 
+                                </div>
+                              </div>
+                              <h6> ${data[i].clave} </h6>
+                              <div class="d-flex align-items-center">
+                                <a href="#" id=" ${data[i].clave} " onclick="copiarTexto(this.id);"><i class="ri-file-copy-2-fill text-primary">Copiar</i></a>
+                              </div>
+                            </div>
+                            <div class="card-info ">
+                              <center>
+                                <div class="d-flex w-100 flex-wrap align-items-center justify-content-between gap-2">
+                                  <div class="me-2">
+                                    <h6 class="mb-0" style="text-align: left;"> ${data[i].descripcion} </h6>
+                                    <small class="d-flex align-items-center" style="text-align: left;">
+                                      <!--<i class="ri-time-line ri-16px"></i>-->
+                                      <span >${similares} </span>
+                                    </small>
+                                  </div>
+                                <!-- <div class="badge bg-label-success rounded-pill">Suben: <b id="lblSuben${data[i].tren}"> 0</b></div>
+                                  <div class="badge bg-label-danger rounded-pill">Bajan: <b id="lblBajan${data[i].tren}"> 0</b></div>-->
+                                </div>
+                    
+                                <!--<div class="d-flex w-100 flex-wrap align-items-center justify-content-between gap-2">
+                                  <i class="ri-group-line ri-16px">Suben reales:</i> 
+                                <a href="#" class="badge bg-label-secondary rounded-pill"><b id="lblReales${data[i].tren}">0</b></a>
+                                </div>-->
+                              </center>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    `;  
+                }
+                
+                  if(html == ""){html = "<br><br><center>No se encontraron servicios intente con una fecha o estatus diferente</center>"}
+                document.getElementById("cardCodigos").innerHTML = html ;
+
+                // seleccionarAbordajes();
+                //load.display = 'none';
+                },
+                error: function (jqXmlHttpRequest, textStatus, errorThrown) {
+                  //console.log(jqXmlHttpRequest + textStatus + errorThrown);
+                }
+            });
+        }
+
+      function copiarTexto(texto) {
+        navigator.clipboard.writeText(texto)
+          .then(() => {
+
+            msgAlert("info", "Mensaje", "¡Texto copiado al portapapeles!");
+          })
+          .catch(err => {
+            console.error('Error al copiar:', err);
+          });
+      }
+
+
+</script>
+
+  <!-- Core JS -->
+  <!-- build:js assets/vendor/js/core.js -->
+  <script src="/js/jquery.js"></script>
+  <script src="/js/popper.js"></script>
+  <script src="/js/bootstrap.js"></script>
+  <script src="/js/node-waves.js"></script>
+  <script src="/js/perfect-scrollbar.js"></script>
+  <script src="/js/hammer.js"></script>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/typeahead.js"></script>
+  <script src="/js/menu.js"></script>
+  
+  <!-- endbuild -->
+  <!-- Vendors JS -->
+  <script src="/js/popular.js"></script>
+<script src="/js/bootstrap5.js"></script>
+<script src="/js/auto-focus.js"></script>
+
+  <!-- Main JS -->
+  <script src="/js/main.js"></script>
+  <!-- Page JS -->
+  <script src="https://demos.pixinvent.com/materialize-html-admin-template/assets/js/pages-auth.js"></script>
+  
+</body>
+
+</html>
+
+<!-- beautify ignore:end -->

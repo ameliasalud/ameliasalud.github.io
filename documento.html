@@ -1,0 +1,1974 @@
+<html lang="en" class="layout-navbar-fixed layout-wide layout-menu-fixed" dir="ltr" data-theme="theme-semi-dark" data-assets-path="js/" data-template="vertical-menu-template-bordered" data-style="dark"><head>
+<script src="/dashboard/js/interfaz/cn.js?v=sandbox2"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
+
+  <title>Panel | Servicios</title>
+
+  
+  <meta name="description" content="Materialize – is the most developer friendly &amp; highly customizable Admin Dashboard Template.">
+  <meta name="keywords" content="dashboard, material, material design, bootstrap 5 dashboard, bootstrap 5 design, bootstrap 5">
+  <!-- Canonical SEO -->
+  <link rel="canonical" href="https://1.envato.market/materialize_admin">
+  
+  
+  <!-- ? PROD Only: Google Tag Manager (Default ThemeSelection: GTM-5DDHKGP, PixInvent: GTM-5J3LMKC) -->
+  
+  <!-- End Google Tag Manager -->
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/img/amelia.svg">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;ampdisplay=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/remixicon.css">
+  <link rel="stylesheet" href="css/flag-icons.css">
+  <link rel="stylesheet" href="css/node-waves.css">
+  <link rel="stylesheet" href="css/demo.css">
+  <link rel="stylesheet" href="css/perfect-scrollbar.css">
+  <link rel="stylesheet" href="css/typeahead.css"> 
+  <link rel="stylesheet" href="css/page-profile.css">
+  <script src="js/helpers.js"></script>
+      <link href="dashboard/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css" media="all">
+
+      <link href="dashboard/css/sb-admin-2.min.css" rel="stylesheet"  media="all">
+       <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<style>
+
+.container{
+    width: 100%;
+    display: flex;
+    justify-content: center ;
+    align-items: center;
+    flex-wrap: wrap;
+} 
+
+.box{
+    position: relative;
+    min-width: 250px;
+    background-color: #fff;
+    box-shadow: 2px 3px 30px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    margin: 20px;
+    position: relative;
+    border-radius: 10px;
+}
+
+.top-barD{
+    width: 90%;
+    height: 100px;
+    position: absolute;
+    top: 0px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 0px 0px 10px 10px;
+    background-image: url(img/4.jpg);
+    background-size: 100%;
+    background-repeat: no-repeat;
+}
+
+.top-barS{
+    width: 50%;
+    height: 4px;
+    background: #1cc88a ;
+    position: absolute;
+    top: 0px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 0px 0px 10px 10px;
+}
+
+.top-barI{
+    width: 50%;
+    height: 4px;
+    background: #e74a3b ;
+    position: absolute;
+    top: 0px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 0px 0px 10px 10px;
+}
+
+.top{
+    display: flex;
+    justify-content: space-between;
+    align-items:center ;
+    width: 100%;
+}
+
+.fa-check-circle{
+    color: #17b667;
+}
+
+ .heart{
+    color: rgba(155,155,155);
+}
+.heart::before{
+    content: '\f004';
+    font-family: fontawesome;
+    line-height: 30px;
+    cursor: pointer;
+    z-index: 1;
+    transition: all 0.3s;
+}
+.box .heart-btn:checked ~ .heart::before{
+    color:#e41934
+}
+.heart-btn{
+    position: absolute;
+    top: 25px;
+    right: 20px;
+    padding: 1rem;
+    display: none;
+}
+
+.content img{
+    width: 100px;
+    height: 100px;
+    border-radius:100px;
+    overflow: hidden;
+    object-fit: cover;
+    object-position: top;
+    z-index: 10;
+    margin-top: 30px;
+}
+.content{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.content strong{
+    font-weight: 500;
+    color: #141414;
+    margin-top: 10px;
+}
+.content p{
+    font-size: 0.9rem;
+    color: #7a7a7a;
+    margin: 4px 0px 1px 0px;
+    cursor: pointer;
+}
+.content p:hover{
+    text-decoration: underline;
+}
+
+.btn a i{
+    margin-right: 9px;
+}
+.btn a{
+    border-radius: 20px;
+    color: #8b8b8b;
+    padding: 8px 10px;
+    font-size: 0.9rem;
+}
+.btn a:hover{
+    color: #fff;
+    box-shadow: 2px 5px 15px rgba(80,123,252,0.05);
+    background-color: #507bfc;
+    transition: all ease 0.5s;
+}
+
+:root {
+  --star-size: 40px;
+  --star-color: #dddfeb ;
+  --star-background: #fc0;
+}
+
+.Stars {
+  --percent: calc(var(--rating) / 5 * 100%);
+  
+  display: inline-block;
+  font-size: var(--star-size);
+  font-family: Times; // make sure ★ appears correctly
+  line-height: 1;
+  &::before {
+    content: '★★★★★';
+    letter-spacing: 3px;
+    background: linear-gradient(90deg, var(--star-background) var(--percent), var(--star-color) var(--percent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+.info {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.alert-wrapper {
+   z-index:11!important;
+}
+
+
+</style>
+     
+  <style type="text/css">
+
+    .layout-navbar-fixed .layout-wrapper:not(.layout-without-menu) .layout-page{
+      padding-top: 0px!important;
+    }
+
+
+    .layout-page {
+    padding-top: 0px !important;
+    }
+    .content-wrapper {
+    padding-bottom: 60.625px !important;
+    }
+
+
+
+.tooltip {
+  position: fixed !important; /* Evita que se desplace dinámicamente */
+  transform: translateY(-10px); /* Ajusta la posición vertical */
+}
+
+.tooltip-arrow {
+  display: block;
+  position: fixed !important;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+
+
+.box{
+    position: relative;
+    min-width: 250px;
+    background-color: #fff;
+    box-shadow: 2px 3px 30px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    margin: 20px;
+    position: relative;
+    border-radius: 10px;
+}
+
+
+.top-barD{
+    width: 90%;
+    height: 100px;
+
+    position: absolute;
+    top: 0px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 0px 0px 10px 10px;
+    background-image: url(img/4.jpg);
+    background-size: 100%;
+    background-repeat: no-repeat;
+}
+
+.top-barS{
+    width: 50%;
+    height: 4px;
+    background: #1cc88a ;
+    position: absolute;
+    top: 0px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 0px 0px 10px 10px;
+}
+
+.top-barI{
+    width: 50%;
+    height: 4px;
+    background: #e74a3b ;
+    position: absolute;
+    top: 0px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 0px 0px 10px 10px;
+}
+
+
+
+.top{
+    display: flex;
+    justify-content: space-between;
+    align-items:center ;
+    width: 100%;
+}
+
+.fa-check-circle{
+    color: #17b667;
+}
+
+/* creating heart */
+ .heart{
+    color: rgba(155,155,155);
+}
+.heart::before{
+    content: '\f004';
+    font-family: fontawesome;
+    line-height: 30px;
+    cursor: pointer;
+    z-index: 1;
+    transition: all 0.3s;
+}
+.box .heart-btn:checked ~ .heart::before{
+    color:#e41934
+}
+.heart-btn{
+    position: absolute;
+    top: 25px;
+    right: 20px;
+    padding: 1rem;
+    display: none;
+}
+
+
+.content img{
+    width: 120px;
+    height: 120px;
+    border-radius:100px;
+    overflow: hidden;
+    object-fit: cover;
+    object-position: top;
+    z-index: 10;
+  
+}
+.content{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+:root {
+  --star-size: 40px;
+  --star-color: #dddfeb ;
+  --star-background: #fc0;
+}
+
+.Stars {
+  --percent: calc(var(--rating) / 5 * 100%);
+  
+  display: inline-block;
+  font-size: var(--star-size);
+  font-family: Times; // make sure ★ appears correctly
+  line-height: 1;
+  
+  &::before {
+    content: '★★★★★';
+    letter-spacing: 3px;
+    background: linear-gradient(90deg, var(--star-background) var(--percent), var(--star-color) var(--percent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+
+
+
+</style>
+  <!--! Template customizer & Theme config files MUST be included after core stylesheets and helpers.js in the <head> section -->
+  <!--? Template customizer: To hide customizer set displayCustomizer value false in config.js.  -->
+  <script src="js/template-customizer.js">
+
+  </script>
+  <style>
+    #template-customizer {
+      font-family: "Open Sans", BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol" !important;
+      font-size: inherit !important;
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100%;
+      z-index: 99999999;
+      display: -webkit-box;
+      display: -ms-flexbox;
+      display: flex;
+      -webkit-box-orient: vertical;
+      -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+      flex-direction: column;
+      width: 400px;
+      -webkit-box-shadow: 0px 8px 26px 0px rgba(38, 43, 67, .18);
+      box-shadow: 0px 8px 26px 0px rgba(38, 43, 67, .18);
+      -webkit-transition: all .2s ease-in;
+      -o-transition: all .2s ease-in;
+      transition: all .2s ease-in;
+      -webkit-transform: translateX(420px);
+      -ms-transform: translateX(420px);
+      transform: translateX(420px)
+    }
+  
+    .dark-style #template-customizer {
+      -webkit-box-shadow: 0px 8px 26px 0px rgba(16, 17, 33, .3);
+      box-shadow: 0px 8px 26px 0px rgba(16, 17, 33, .3)
+    }
+  
+    #template-customizer h5 {
+      position: relative;
+      font-size: 11px
+    }
+  
+    #template-customizer>h5 {
+      flex: 0 0 auto
+    }
+  
+    #template-customizer .disabled {
+      color: #d1d2d3 !important
+    }
+  
+    #template-customizer .form-label {
+      font-size: .9375rem;
+      font-weight: 500
+    }
+  
+    #template-customizer .form-check-label {
+      font-size: .8125rem;
+      color: var(--bs-body-color)
+    }
+  
+    #template-customizer .template-customizer-t-panel_header {
+      font-size: .9375rem
+    }
+  
+    #template-customizer.template-customizer-open {
+      -webkit-transition-delay: .1s;
+      -o-transition-delay: .1s;
+      transition-delay: .1s;
+      -webkit-transform: none !important;
+      -ms-transform: none !important;
+      transform: none !important
+    }
+  
+    #template-customizer.template-customizer-open .custom-option.checked {
+      color: var(--bs-primary);
+      border-width: 2px;
+      margin: 0
+    }
+  
+    #template-customizer .template-customizer-header a:hover {
+      color: inherit !important
+    }
+  
+    #template-customizer .template-customizer-open-btn {
+      position: absolute;
+      top: 180px;
+      left: 0;
+      z-index: -1;
+      display: block;
+      width: 38px;
+      height: 38px;
+      border-top-left-radius: 50%;
+      border-bottom-left-radius: 50%;
+      background: var(--bs-primary);
+      color: #fff !important;
+      text-align: center;
+      font-size: 18px !important;
+      line-height: 38px;
+      opacity: 1;
+      -webkit-transition: all .1s linear .2s;
+      -o-transition: all .1s linear .2s;
+      transition: all .1s linear .2s;
+      -webkit-transform: translateX(-58px);
+      -ms-transform: translateX(-58px);
+      transform: translateX(-58px)
+    }
+  
+    @media(max-width: 991.98px) {
+      #template-customizer .template-customizer-open-btn {
+        top: 145px
+      }
+    }
+  
+    .dark-style #template-customizer .template-customizer-open-btn {
+      background: var(--bs-primary)
+    }
+  
+    #template-customizer .template-customizer-open-btn::before {
+      content: "";
+      width: 22px;
+      height: 22px;
+      display: block;
+      background-size: 100% 100%;
+      position: absolute;
+      background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAAXNSR0IArs4c6QAABClJREFUaEPtmY1RFEEQhbsjUCIQIhAiUCNQIxAiECIQIxAiECIAIpAMhAiECIQI2vquZqnZvp6fhb3SK5mqq6Ju92b69bzXf6is+dI1t1+eAfztG5z1BsxsU0S+ici2iPB3vm5E5EpEDlSVv2dZswFIxv8UkZcNy+5EZGcuEHMCOBeR951uvVDVD53vVl+bE8DvDu8Pxtyo6ta/BsByg1R15Bwzqz5/LJgn34CZwfnPInI4BUB6/1hV0cSjVxcAM4PbcBZjL0XklIPN7Is3fLCkdQPpPYw/VNXj5IhPIvJWRIhSl6p60ULWBGBm30Vk123EwRxCuIzWkkjNrCZywith10ewE1Xdq4GoAjCz/RTXW44Ynt+LyBEfT43kYfbj86J3w5Q32DNcRQDpwF+dkQXDMey8xem0L3TEqB4g3PZWad8agBMRgZPeu96D1/C2Zbh3X0p80Op1xxloztN48bMQQNoc7+eLEuAoPSPiIDY4Ooo+E6ixeNXM+D3GERz2U3CIqMstLJUgJQDe+7eq6mub0NYEkLAKwEHkiBQDCZtddZCZ8d6r7JDwFkoARklHRPZUFVDVZWbwGuNrC4EfdOzFrRABh3Wnqhv+d70AEBLGFROPmeHlnM81G69UdSd6IUuM0GgUVn1uqWmg5EmMfBeEyB7Pe3txBkY+rGT8j0J+WXq/BgDkUCaqLgEAnwcRog0veMIqFAAwCy2wnw+bI2GaGboBgF9k5N0o0rUSGUb4eO0BeO9j/GYhkSHMHMTIqwGARX6p6a+nlPBl8kZuXMD9j6pKfF9aZuaFOdJCEL5D4eYb9wCYVCanrBmGyii/tIq+SLj/HQBCaM5bLzwfPqdQ6FpVHyra4IbuVbXaY7dETC2ESPNNWiIOi69CcdgSMXsh4tNSUiklMgwmC0aNd08Y5WAES6HHehM4gu97wyhBgWpgqXsrASglprDy7CwhehMZOSbK6JMSma+Fio1KltCmlBIj7gfZOGx8ppQSXrhzFnOhJ/31BDkjFHRvOd09x0mRBA9SFgxUgHpQg0q0t5ymPMlL+EnldFTfDA0NAmf+OTQ0X0sRouf7NNkYGhrOYNrxtIaGg83MNzVDSe3LXLhP7O/yrCsCz1zlWTpjWkuZAOBpX3yVnLqI1yLCOKU6qMrmP7SSrUEw54XF4WBIK5FxCMOr3lVsfGqNSmPzBXUnJTIX1jyVBq9wO6UObOpgC5GjO98vFKnTdQMZXxEsWZlDiCZMIxAbNxQOqlpVZtobejBaZNoBnRDzMFpkxvTQOD36BlrcySZuI6p1ACB6LU3wWuf5581+oHfD1vi89bz3nFUC8Nm7ZlP3nKkFbM4bWPt/MSFwklprYItwt6cmvpWJ2IVcQBCz6bLysSCv3SaANCiTsnaNRrNRqMXVVT1/BrAqz/buu/Y38Ad3KC5PARej0QAAAABJRU5ErkJggg==);
+      margin: 8px 10px
+    }
+  
+    .customizer-hide #template-customizer .template-customizer-open-btn {
+      display: none
+    }
+  
+    [dir=rtl] #template-customizer .template-customizer-open-btn {
+      border-radius: 0;
+      border-top-right-radius: 50%;
+      border-bottom-right-radius: 50%
+    }
+  
+    [dir=rtl] #template-customizer .template-customizer-open-btn::before {
+      margin-left: -2px
+    }
+  
+    #template-customizer.template-customizer-open .template-customizer-open-btn {
+      opacity: 0;
+      -webkit-transition-delay: 0s;
+      -o-transition-delay: 0s;
+      transition-delay: 0s;
+      -webkit-transform: none !important;
+      -ms-transform: none !important;
+      transform: none !important
+    }
+  
+    #template-customizer .template-customizer-inner {
+      position: relative;
+      overflow: auto;
+      -webkit-box-flex: 0;
+      -ms-flex: 0 1 auto;
+      flex: 0 1 auto;
+      opacity: 1;
+      -webkit-transition: opacity .2s;
+      -o-transition: opacity .2s;
+      transition: opacity .2s
+    }
+  
+    #template-customizer .template-customizer-inner>div:first-child>hr:first-of-type {
+      display: none !important
+    }
+  
+    #template-customizer .template-customizer-inner>div:first-child>h5:first-of-type {
+      padding-top: 0 !important
+    }
+  
+    #template-customizer .template-customizer-themes-inner {
+      position: relative;
+      opacity: 1;
+      -webkit-transition: opacity .2s;
+      -o-transition: opacity .2s;
+      transition: opacity .2s
+    }
+  
+    #template-customizer .template-customizer-theme-item {
+      display: -webkit-box;
+      display: -ms-flexbox;
+      display: flex;
+      -webkit-box-align: center;
+      align-items: center;
+      -ms-flex-align: center;
+      -webkit-box-flex: 1;
+      -ms-flex: 1 1 100%;
+      flex: 1 1 100%;
+      -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding: 0 24px;
+      width: 100%;
+      cursor: pointer
+    }
+  
+    #template-customizer .template-customizer-theme-item input {
+      position: absolute;
+      z-index: -1;
+      opacity: 0
+    }
+  
+    #template-customizer .template-customizer-theme-item input~span {
+      opacity: .25;
+      -webkit-transition: all .2s;
+      -o-transition: all .2s;
+      transition: all .2s
+    }
+  
+    #template-customizer .template-customizer-theme-item .template-customizer-theme-checkmark {
+      display: inline-block;
+      width: 6px;
+      height: 12px;
+      border-right: 1px solid;
+      border-bottom: 1px solid;
+      opacity: 0;
+      -webkit-transition: all .2s;
+      -o-transition: all .2s;
+      transition: all .2s;
+      -webkit-transform: rotate(45deg);
+      -ms-transform: rotate(45deg);
+      transform: rotate(45deg)
+    }
+  
+    [dir=rtl] #template-customizer .template-customizer-theme-item .template-customizer-theme-checkmark {
+      border-right: none;
+      border-left: 1px solid;
+      -webkit-transform: rotate(-45deg);
+      -ms-transform: rotate(-45deg);
+      transform: rotate(-45deg)
+    }
+  
+    #template-customizer .template-customizer-theme-item input:checked:not([disabled])~span,
+    #template-customizer .template-customizer-theme-item:hover input:not([disabled])~span {
+      opacity: 1
+    }
+  
+    #template-customizer .template-customizer-theme-item input:checked:not([disabled])~span .template-customizer-theme-checkmark {
+      opacity: 1
+    }
+  
+    #template-customizer .template-customizer-theme-colors span {
+      display: block;
+      margin: 0 1px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      -webkit-box-shadow: 0 0 0 1px rgba(0, 0, 0, .1) inset;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, .1) inset
+    }
+  
+    #template-customizer.template-customizer-loading .template-customizer-inner,
+    #template-customizer.template-customizer-loading-theme .template-customizer-themes-inner {
+      opacity: .2
+    }
+  
+    #template-customizer.template-customizer-loading .template-customizer-inner::after,
+    #template-customizer.template-customizer-loading-theme .template-customizer-themes-inner::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 999;
+      display: block
+    }
+
+ 
+  
+    @media(max-width: 1200px) {
+      #template-customizer {
+        display: none;
+        visibility: hidden !important
+      }
+    }
+  
+    @media(max-width: 575.98px) {
+      #template-customizer {
+        width: 300px;
+        -webkit-transform: translateX(320px);
+        -ms-transform: translateX(320px);
+        transform: translateX(320px)
+      }
+    }
+  
+    .layout-menu-100vh #template-customizer {
+      height: 100vh
+    }
+  
+    [dir=rtl] #template-customizer {
+      right: auto;
+      left: 0;
+      -webkit-transform: translateX(-420px);
+      -ms-transform: translateX(-420px);
+      transform: translateX(-420px)
+    }
+  
+    [dir=rtl] #template-customizer .template-customizer-open-btn {
+      right: 0;
+      left: auto;
+      -webkit-transform: translateX(58px);
+      -ms-transform: translateX(58px);
+      transform: translateX(58px)
+    }
+  
+    [dir=rtl] #template-customizer .template-customizer-close-btn {
+      right: auto;
+      left: 0
+    }
+  
+    #template-customizer .template-customizer-layouts-options[disabled] {
+      opacity: .5;
+      pointer-events: none
+    }
+  
+    [dir=rtl] .template-customizer-t-style_switch_light {
+      padding-right: 0 !important
+    }
+  </style> <!--? Config:  Mandatory theme config file contain global vars & default theme options, Set your preferred theme option in this file.  -->
+  <script src="js/config.js"></script>
+ 
+  
+
+
+  <style>
+        body { background: #f5f8fa; }
+        .sheet-container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .logo { height: 150px; }
+        .table-small td, .table-small th { padding: 4px !important; font-size: 12px; }
+        .graph-box {
+            height: 220px;
+            border: 1px solid #ccc;
+        }
+    </style>
+<style>
+    body { background:#f6f8fb; padding:18px; font-family: Arial, Helvetica, sans-serif; }
+    .sheet { background:#fff; padding:14px; border-radius:6px; box-shadow:0 2px 8px rgba(0,0,0,.06); max-width:1200px; margin:0 auto; }
+    .grid-wrap { position:relative;  overflow:hidden; }
+    /*.grid {
+        display: grid;
+        grid-template-columns:
+            40px 
+            40px 
+            40px 
+            repeat(24, 40px);
+        grid-auto-rows: 22px;
+        text-align:center;
+        font-size:12px;
+    }*/
+
+    .grid {
+    display: grid;
+    width: 100%;
+    grid-template-columns:
+        1fr 1fr 1fr        /* FC, FR, T° */
+        repeat(24, 1fr);   /* Horas */
+}
+
+    .cell { 
+        border:1px solid #ccc; 
+        padding:2px; 
+    }
+
+    .header { background:#eee; font-weight:bold; }
+    .overlay-canvas {
+        position:absolute;
+        top:0;
+        left:0;
+        pointer-events:none;
+    }
+    .legend {
+        margin-top:10px;
+        font-size:14px;
+    }
+    .dot-legend {
+        display:inline-block; width:12px; height:12px; border-radius:50%; margin-right:5px;
+    }
+  /*   .extras {
+    display: grid;
+    grid-template-columns:
+        40px 40px 40px 
+        repeat(24, 40px);
+    grid-auto-rows: 22px;
+    margin-top: 6px;
+}*/
+.extras {
+    display: grid;
+    width: 100%;
+    grid-template-columns:
+        1fr 1fr 1fr         /* FC / FR / T° */
+        repeat(24, 1fr);    /* horas */
+    grid-auto-rows: 22px;
+    margin-top: 6px;
+}
+
+.title-cell {
+    grid-column: 1 / span 3;
+    font-weight: bold;
+    border: 1px solid #777;
+    padding-left: 4px;
+    background: #fff;
+}
+.extras-cell {
+    border: 1px solid #ccc;
+    text-align: center;
+    font-size: 12px;
+}
+.grid-wrap {
+    width: 100%;
+    max-width: 100%; /* o el ancho de tu tabla de arriba */
+    margin: auto;
+}
+
+
+
+
+/* --- Hacer responsivo en celular --- */
+.scroll-container {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 10px;
+}
+
+/* Ocultar barra fea en iPhone/Android */
+.scroll-container::-webkit-scrollbar {
+    height: 8px;
+}
+.scroll-container::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 4px;
+}
+
+/* Asegura que las tablas NO se reduzcan */
+.grid-wrap,
+.grid,
+.extras {
+    min-width: 1200px; /* el ancho real de tus 27 columnas */
+}
+
+/* Centrado del contenido extra */
+.extras-cell,
+.title-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.marcado{
+  background-image: repeating-linear-gradient(45deg, #afabab 0, #afabab 10px,#c4b8b8 10px,#c4b8b8 20px);
+}
+
+
+</style>
+
+
+
+
+<style>
+    body{
+        font-family: Arial, Helvetica, sans-serif;
+        margin: 40px;
+        line-height: 1.6;
+        color:#222;
+    }
+
+    .logo{
+        text-align:center;
+        margin-bottom:20px;
+    }
+
+    .logo img{
+        max-width:180px;
+    }
+
+    h1{
+        text-align:center;
+        margin-bottom:0;
+    }
+
+    h2{
+        text-align:center;
+        margin-top:5px;
+        margin-bottom:30px;
+        font-weight:normal;
+    }
+
+    .seccion{
+        margin-top:35px;
+    }
+
+    .titulo-seccion{
+        font-weight:bold;
+        text-transform:uppercase;
+        margin-bottom:10px;
+    }
+
+    ol{
+        margin-left:20px;
+    }
+
+    ol ol{
+        margin-top:8px;
+    }
+
+    .firma{
+        margin-top:60px;
+        text-align:center;
+    }
+
+    .linea{
+        margin-top:60px;
+        border-top:1px solid #000;
+        width:300px;
+        margin-left:auto;
+        margin-right:auto;
+    }
+
+    @media print{
+        body{
+            margin:20px;
+        }
+    }
+
+    body{
+    text-align: justify;
+    text-justify: inter-word;
+    margin: 50px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+.datos{
+    width:100%;
+}
+
+.fila{
+    display:flex;
+    gap:40px;
+    margin-bottom:15px;
+}
+
+.campo{
+    flex:1;
+    display:flex;
+    align-items:center;
+}
+
+.campo.full{
+    flex:100%;
+}
+
+.linea-input{
+    flex:1;
+    border-bottom:1px solid #000;
+    margin-left:10px;
+}
+
+
+
+
+
+.encabezado{
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    align-items: center;
+
+}
+
+.logo-container{
+    text-align: left;
+}
+
+.logo-container img{
+    max-width: 160px;
+}
+
+.titulo-container{
+    text-align: center;
+}
+
+.titulo-container h1{
+    margin: 0;
+}
+
+
+
+
+
+.encabezado-documento{
+    position: relative;
+    width: 100%;
+    text-align: center;
+    padding: 10px 0;
+}
+
+.logo-area{
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.logo{
+    width: 160px;
+    height: auto;
+}
+
+.titulo-documento h3{
+    margin: 0;
+}
+
+
+
+
+
+    body{
+        font-family: Arial, Helvetica, sans-serif;
+        margin:0;
+        padding:30px;
+        color:#000;
+        font-size:12px;
+    }
+
+    .contenedor{
+        width:100%;
+    }
+
+    .titulo{
+        text-align:center;
+        font-size:22px;
+        font-weight:bold;
+        margin-bottom:10px;
+    }
+
+    .subtitulo{
+        font-size:13px;
+        margin-bottom:15px;
+    }
+
+    .instrucciones{
+        margin-bottom:15px;
+        line-height:1.6;
+    }
+
+    .nota{
+        margin-top:10px;
+        font-size:12px;
+    }
+
+    .tabla-info{
+        width:100%;
+        border-collapse:collapse;
+        margin-top:15px;
+        margin-bottom:20px;
+    }
+
+    .tabla-info td{
+        border:1px solid #000;
+        padding:8px;
+        vertical-align:top;
+        font-size: 12px;
+        font-weight: bold;
+    }
+
+    .label{
+        font-weight:bold;
+        font-size:12px;
+        margin-bottom:5px;
+    }
+
+    .espacio{
+        height:25px;
+    }
+
+    .tabla-asistencia{
+        width:100%;
+        border-collapse:collapse;
+        margin-top:10px;
+    }
+
+    .tabla-asistencia th{
+        border:1px solid #000;
+        padding:8px 5px;
+        text-align:center;
+        font-size:12px;
+        background: rgb(207, 198, 198);
+        font-weight: bold;
+    }
+
+    .tabla-asistencia td{
+        border:1px solid #000;
+        height:55px;
+        padding:5px;
+        vertical-align:top;
+        font-size:11px;
+    }
+
+    .comentarios{
+        margin-top:20px;
+    }
+
+    .comentarios-box{
+        border:1px solid #000;
+        height:100px;
+        margin-top:5px;
+    }
+
+    .firma-linea{
+        border-bottom:1px solid #000;
+        width:100%;
+        height:20px;
+    }
+
+    @media print{
+
+        body{
+            padding:15px;
+        }
+
+        .tabla-asistencia td{
+            height:50px;
+        }
+
+    }
+    
+
+
+
+</style>
+
+
+
+
+
+  
+<link rel="stylesheet" href="/css/amelia.css">
+<script defer src="/js/amelia-marca.js"></script>
+</head>
+
+<body>
+
+
+<!-- ?PROD Only: Google Tag Manager (noscript) (Default ThemeSelection: GTM-5DDHKGP, PixInvent: GTM-5J3LMKC) -->
+
+<!-- End Google Tag Manager (noscript) -->
+
+<!-- Layout wrapper -->
+<div class="layout-wrapper layout-content-navbar  ">
+<div class="layout-container">
+
+  
+  
+
+
+
+
+<!-- Menu -->
+
+<aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme" data-bg-class="bg-menu-theme" style="touch-action: none; user-select: none; -webkit-user-drag: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);">
+
+
+<div class="app-brand demo ">
+  <a href="index.html" class="app-brand-link">
+    <span class="amelia-marca"><img src="/img/amelia-02.png" alt="Amelia"></span>
+  </a>
+
+  <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M8.47365 11.7183C8.11707 12.0749 8.11707 12.6531 8.47365 13.0097L12.071 16.607C12.4615 16.9975 12.4615 17.6305 12.071 18.021C11.6805 18.4115 11.0475 18.4115 10.657 18.021L5.83009 13.1941C5.37164 12.7356 5.37164 11.9924 5.83009 11.5339L10.657 6.707C11.0475 6.31653 11.6805 6.31653 12.071 6.707C12.4615 7.09747 12.4615 7.73053 12.071 8.121L8.47365 11.7183Z" fill-opacity="0.9"></path>
+      <path d="M14.3584 11.8336C14.0654 12.1266 14.0654 12.6014 14.3584 12.8944L18.071 16.607C18.4615 16.9975 18.4615 17.6305 18.071 18.021C17.6805 18.4115 17.0475 18.4115 16.657 18.021L11.6819 13.0459C11.3053 12.6693 11.3053 12.0587 11.6819 11.6821L16.657 6.707C17.0475 6.31653 17.6805 6.31653 18.071 6.707C18.4615 7.09747 18.4615 7.73053 18.071 8.121L14.3584 11.8336Z" fill-opacity="0.4"></path>
+    </svg>
+  </a>
+</div>
+
+<div class="menu-inner-shadow" style="display: block;"></div>
+
+
+
+
+<ul id="dynamic-menu" class="menu-inner py-1 overflow-auto"></ul>
+
+
+
+</aside>
+<!-- / Menu -->
+
+  <!-- Layout container -->
+  <div class="layout-page window-scrolled">
+<!-- Navbar -->
+
+<nav class="layout-navbar container-fluid navbar navbar-expand-xl navbar-detached align-items-center bg-navbar-theme" id="layout-navbar">
+
+    <div class="layout-menu-toggle navbar-nav align-items-xl-center me-4 me-xl-0   d-xl-none ">
+      <a class="nav-item nav-link px-0 me-xl-6" href="javascript:void(0)">
+        <i class="ri-menu-fill ri-22px"></i>
+      </a>
+    </div>
+    
+    <div class="navbar-nav-right d-flex align-items-center" id="navbar-collapse">
+
+      <div class="navbar-nav align-items-center">
+      <div class="nav-item navbar-search-wrapper mb-0">
+      
+                        <div class="input-group">
+                          <!---
+                            <input type="text" id="txtFiltro" class="form-control bg-light border-0 small" placeholder="Buscar por Curp..." aria-label="Search" aria-describedby="basic-addon2" name="term">
+                            <input type="hidden" >
+                            <div class="input-group-append">
+                                <button class="btn btn-primary" type="submit">
+                                    <i class="fas fa-search fa-sm"></i>
+                                </button>
+                            </div>
+                            &nbsp;&nbsp;&nbsp;-->
+                            <!--<a  class="btn btn-doctorino brd-20 " href="profecional_add.html"  aria-expanded="false">
+                              Agregar </a>-->
+                              <button id="btnPdf"  class="btn btn-outline-danger d-grid ">
+                                <span class="d-flex align-items-center justify-content-center text-nowrap">
+                                  <i class="icon-base ri ri-file-pdf-fill icon-16px scaleX-n1-rtl me-2"></i>
+                                  Descargar
+                                </span>
+                              </button>
+
+                        </div>
+              
+      </div>
+    </div>
+
+<!--MENU SUPERIOR DE PERFIL DE USUARIO-->
+      <ul class="navbar-nav flex-row align-items-center ms-auto">
+
+        
+        
+        <!-- Style Switcher -->
+        <li class="nav-item dropdown-style-switcher dropdown me-1 me-xl-0">
+          <a class="nav-link btn btn-text-secondary rounded-pill btn-icon dropdown-toggle hide-arrow waves-effect waves-light" href="javascript:void(0);" data-bs-toggle="dropdown">
+            <i class="ri-22px ri-sun-line"></i>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end dropdown-styles">
+            <li>
+              <a class="dropdown-item waves-effect active" onclick="def()" href="javascript:void(0);" data-theme="light">
+                <span class="align-middle"><i class="ri-sun-line ri-22px me-3"></i>Claro</span>
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item waves-effect" href="javascript:void(0);" data-theme="dark">
+                <span class="align-middle"><i class="ri-moon-clear-line ri-22px me-3"></i>Oscuro</span>
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item waves-effect" href="javascript:void(0);" data-theme="system">
+                <span class="align-middle"><i class="ri-computer-line ri-22px me-3"></i>Sistema</span>
+              </a>
+            </li>
+          </ul>
+        </li>
+        <!-- / Style Switcher-->
+        
+        <!-- Quick links  -->
+          <li class="nav-item dropdown-shortcuts navbar-dropdown dropdown me-1 me-xl-0">
+            <a class="nav-link btn btn-text-secondary rounded-pill btn-icon dropdown-toggle hide-arrow waves-effect waves-light" href="javascript:void(0);" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+              <i class="ri-star-smile-line ri-22px"></i>
+            </a>
+            <div class="dropdown-menu dropdown-menu-end py-0">
+              <div class="dropdown-menu-header border-bottom py-50">
+                <div class="dropdown-header d-flex align-items-center py-2">
+                  <h6 class="mb-0 me-auto">Principales</h6>
+                  <a href="javascript:void(0)" class="btn btn-text-secondary rounded-pill btn-icon dropdown-shortcuts-add text-heading waves-effect waves-light" data-bs-toggle="tooltip" data-bs-placement="top" aria-label="Add shortcuts" data-bs-original-title="Add shortcuts"><i class="ri-add-line ri-24px"></i></a>
+                </div>
+              </div>
+              <div class="dropdown-shortcuts-list scrollable-container ps">
+                <div class="row row-bordered overflow-visible g-0">
+                  <div class="dropdown-shortcuts-item col">
+                    <span class="dropdown-shortcuts-icon rounded-circle mb-3">
+                      <i class="ri-pie-chart-2-line ri-26px text-heading"></i>
+                    </span>
+                    <a href="panelprincipal.html" class="stretched-link">Panel</a>
+                    <small class="mb-0">Resumen del sistema</small>
+                  </div>
+                  <div class="dropdown-shortcuts-item col">
+                    <span class="dropdown-shortcuts-icon rounded-circle mb-3">
+                      <i class="ri-file-text-line ri-26px text-heading"></i>
+                    </span>
+                    <a href="panelservicios.html" class="stretched-link">Servicios</a>
+                    <small class="mb-0">Solicitudes y asignaciones</small>
+                  </div>
+                </div>
+                <div class="row row-bordered overflow-visible g-0">
+                  <div class="dropdown-shortcuts-item col">
+                    <span class="dropdown-shortcuts-icon rounded-circle mb-3">
+                      <i class="ri-user-line ri-26px text-heading"></i>
+                    </span>
+                    <a href="addPaciente.html" class="stretched-link">Pacientes</a>
+                    <small class="mb-0">Gestión de pacientes</small>
+                  </div>
+                  <div class="dropdown-shortcuts-item col">
+                    <span class="dropdown-shortcuts-icon rounded-circle mb-3">
+                      <i class="ri-computer-line ri-26px text-heading"></i>
+                    </span>
+                    <a href="roles.html" class="stretched-link">Gestion de roles</a>
+                    <small class="mb-0">Permisos</small>
+                  </div>
+                </div>
+                <div class="row row-bordered overflow-visible g-0">
+                 
+                  <div class="dropdown-shortcuts-item col">
+                    <span class="dropdown-shortcuts-icon rounded-circle mb-3">
+                      <i class="ri-settings-4-line ri-26px text-heading"></i>
+                    </span>
+                    <a href="addempresa.html" class="stretched-link">Ajustes</a>
+                    <small class="mb-0">Account Settings</small>
+                  </div>
+                  <div class="dropdown-shortcuts-item col">
+                    <span class="dropdown-shortcuts-icon rounded-circle mb-3">
+                      <i class="ri-tv-2-line ri-26px text-heading"></i>
+                    </span>
+                    <a href="alertas.html" class="stretched-link">Alertas</a>
+                    <small class="mb-0">Useful Popups</small>
+                  </div>
+                </div>
+             
+              <div class="ps__rail-x" style="left: 0px; bottom: 0px;"><div class="ps__thumb-x" tabindex="0" style="left: 0px; width: 0px;"></div></div><div class="ps__rail-y" style="top: 0px; right: 0px;"><div class="ps__thumb-y" tabindex="0" style="top: 0px; height: 0px;"></div></div></div>
+            </div>
+          </li>
+          <!-- Quick links -->
+
+        <!-- NOTIFICACIONES -->
+        <li class="nav-item dropdown-notifications navbar-dropdown dropdown me-4 me-xl-1">
+          <a class="nav-link btn btn-text-secondary rounded-pill btn-icon dropdown-toggle hide-arrow waves-effect waves-light" href="javascript:void(0);" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+            <i class="ri-notification-2-line ri-22px"></i>
+            <span class="position-absolute top-0 start-50 translate-middle-y badge badge-dot bg-danger mt-2 border"></span>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end py-0">
+            <li class="dropdown-menu-header border-bottom py-50">
+              <div class="dropdown-header d-flex align-items-center py-2">
+                <h6 class="mb-0 me-auto">Notificaciones</h6>
+                <div class="d-flex align-items-center">
+                  <span class="badge rounded-pill bg-label-primary fs-xsmall me-2">8 nuevas</span>
+                  <a href="javascript:void(0)" class="btn btn-text-secondary rounded-pill btn-icon dropdown-notifications-all waves-effect waves-light" data-bs-toggle="tooltip" data-bs-placement="top" aria-label="Mark all as read" data-bs-original-title="Mark all as read"><i class="ri-mail-open-line text-heading ri-20px"></i></a>
+                </div>
+              </div>
+            </li>
+            <li class="dropdown-notifications-list scrollable-container ps">
+              <ul class="list-group list-group-flush">
+          <li class="list-group-item list-group-item-action dropdown-notifications-item waves-effect">
+            <div class="d-flex">
+              <div class="flex-shrink-0 me-3">
+                <div class="avatar">
+                  <img src="/img/amelia.svg" alt="" class="rounded-circle">
+                </div>
+              </div>
+              <div class="flex-grow-1">
+                <h6 class="small mb-1">Notificacion de prueba 🎉</h6>
+                <small class="mb-1 d-block text-body">Descripción de la notificación</small>
+                <small class="text-muted">20/02/2026</small>
+              </div>
+              <div class="flex-shrink-0 dropdown-notifications-actions">
+                <a href="javascript:void(0)" class="dropdown-notifications-read"><span class="badge badge-dot"></span></a>
+                <a href="javascript:void(0)" class="dropdown-notifications-archive"><span class="ri-close-line ri-20px"></span></a>
+              </div>
+            </div>
+          </li>
+
+        </ul>
+            <div class="ps__rail-x" style="left: 0px; bottom: 0px;"><div class="ps__thumb-x" tabindex="0" style="left: 0px; width: 0px;"></div></div><div class="ps__rail-y" style="top: 0px; right: 0px;"><div class="ps__thumb-y" tabindex="0" style="top: 0px; height: 0px;"></div></div></li>
+            <li class="border-top">
+              <div class="d-grid p-4">
+                <a class="btn btn-primary btn-sm d-flex waves-effect waves-light" href="javascript:void(0);">
+                  <small class="align-middle">Ver todas las notificaciones</small>
+                </a>
+              </div>
+            </li>
+          </ul>
+        </li>
+        <!--/ Notification -->
+
+        <!-- User -->
+        <li class="nav-item navbar-dropdown dropdown-user dropdown">
+          <a class="nav-link dropdown-toggle hide-arrow" href="javascript:void(0);" data-bs-toggle="dropdown">
+            <div class="avatar avatar-online">
+              <img src="img/avatar.png" alt="" class="rounded-circle">
+            </div>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li>
+              <a class="dropdown-item waves-effect" href="addempresa.html">
+                <div class="d-flex">
+                  <div class="flex-shrink-0 me-2">
+                    <div class="avatar avatar-online">
+                      <img src="img/avatar.png" alt="" class="rounded-circle">
+                    </div>
+                  </div>
+                  <div class="flex-grow-1">
+                    <span class="fw-medium d-block small" id="lblNameUser">Arturo Morales Villavicencio</span>
+                    <small class="text-muted">Usuario</small>
+                  </div>
+                </div>
+              </a>
+            </li>
+            <li>
+              <div class="dropdown-divider"></div>
+            </li>
+            <li>
+              <a class="dropdown-item waves-effect" href="perfiladmin.html">
+                <i class="ri-user-3-line ri-22px me-3"></i><span class="align-middle">Mi Perfil</span>
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item waves-effect" href="addempresa.html">
+                <i class="ri-settings-4-line ri-22px me-3"></i><span class="align-middle">Ajustes</span>
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item waves-effect" href="facturacion.html">
+                <span class="d-flex align-items-center align-middle">
+                  <i class="flex-shrink-0 ri-file-text-line ri-22px me-3"></i>
+                  <span class="flex-grow-1 align-middle">Facturación</span>
+                  <!--<span class="flex-shrink-0 badge badge-center rounded-pill bg-danger">4</span>-->
+                </span>
+              </a>
+            </li>
+            <li>
+              <div class="dropdown-divider"></div>
+            </li>
+          
+       
+            <li>
+              <div class="d-grid px-4 pt-2 pb-1">
+                <a class="btn btn-sm btn-danger d-flex waves-effect waves-light" href="#" onclick="cerrar()">
+                  <small class="align-middle">Cerrar sesión</small>
+                  <i class="ri-logout-box-r-line ms-2 ri-16px"></i>
+                </a>
+              </div>
+            </li>
+          </ul>
+        </li>
+        <!--/ User -->
+        
+
+
+      </ul>
+    </div>
+
+  
+
+</nav>
+
+<!-- / Navbar -->
+
+    
+
+    <!-- Content wrapper -->
+  <div class="content-wrapper">
+        <!-- Content -->
+       
+
+        <div class="flex-grow-1 container-p-y container-fluid">
+          
+  <div class="row invoice-preview">
+    <!-- Invoice -->
+    <div class="col-xl-12 col-md-8 col-12 mb-md-0 mb-6">
+      <div >
+        
+        <!--AQUI VA LA HOJA -->
+        <div >
+   
+
+
+          <div class="sheet-container">
+
+   <!-- ENCABEZADO -->
+    <div class="encabezado-documento">
+        <div class="logo-area">
+            <img src="" id="imgProveedor" class="logo">
+        </div>
+        <div class="titulo-documento">
+            <h3 style="color: #0e215c;"><strong>Identificación Oficial</strong></h3>
+        </div>
+    </div>
+
+    <br><br>
+<br>
+
+
+<div class="subtitulo" style="color: #0e215c; font-size: 20px;">
+        <strong>Nombre del proveedor: <span id="lblProveedor"></span></strong>
+    </div>
+
+    <div class="instrucciones" style="color: #0e215c;">
+
+       
+        Con el propósito de validar la identidad de la persona que recibe y autoriza el servicio, 
+        se anexan las imágenes de la identificación oficial vigente del paciente o, en su caso, del familiar responsable.<br>
+
+La documentación presentada será utilizada únicamente para fines de verificación, 
+control administrativo y comprobación de la prestación del servicio, conforme a las disposiciones aplicables en materia de protección de datos personales.<br>
+
+
+
+    </div>
+  
+
+    
+
+
+ <table class="tabla-info">
+        <tr style="background-color: rgb(207, 198, 198);">
+            <td colspan="3">
+                <div class="label" style="color: #0e215c;">
+                    Nombre del Asegurado
+                </div>
+            </td>
+        </tr>
+        <tr>
+            <td width="33%">
+                <div class="label" style="color: #0e215c;">
+                    Apellido Paterno
+                </div>
+                <div class="espacio"></div>
+                <span id="lblApellidoPaterno"></span>
+            </td>
+            <td width="33%">
+                <div class="label" style="color: #0e215c;">
+                    Apellido Materno
+                </div>
+                <div class="espacio"></div>
+                <span id="lblApellidoMaterno"></span>
+            </td>
+            <td width="34%">
+                <div class="label" style="color: #0e215c;">
+                    Nombre(s)
+                </div>
+                <div class="espacio"></div>
+                <span id="lblNombrePaciente"></span>
+                
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <div class="label" style="color: #0e215c;">
+                    Descripción del servicio autorizado
+                </div>
+                <div class="espacio"></div>
+                <span id="lblDescripcionServicio"></span>
+            </td>
+            <td>
+                <div class="label" style="color: #0e215c;">
+                    Periodo Autorizado
+                </div>
+                <div class="espacio"></div>
+                <span id="lblPeriodo"></span>
+            </td>
+        </tr>
+    </table>
+
+
+
+    <table class="tabla-asistencia">
+        <thead >
+            <tr >
+                <th width="10%" class="tablaheader" >
+                    Frente
+                </th>
+                <th width="10%" style="background-color: rgb(207, 198, 198); color: #0e215c;">
+                    Reverso
+                </th>
+                <th width="10%" style="background-color: rgb(207, 198, 198); color: #0e215c;">
+                  Firma
+              </th>
+            </tr>
+        </thead>
+        <tbody id="tablaAsistencias">
+          <tr>
+            <td style="text-align: center;"><img src="" width="300" id="imgCredencialFrente"></td>
+            <td style="text-align: center;"><img src="" width="300" id="imgCredencialReverso"></td>
+            <td style="text-align:center; vertical-align:middle;">
+              <img src="" width="200" id="imgConsentimiento">
+          </td>
+          </tr>
+        </tbody>
+
+    </table>
+
+    
+   
+
+
+   
+
+
+    <style>
+
+.tipos-responsable input[type="checkbox"]{
+    transform: scale(2);
+    cursor: pointer;
+}
+
+.tipos-responsable{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    width:100%;
+    margin-top:20px;
+    gap:10px;
+    padding: 10px;
+}
+
+.tipos-responsable label{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+</style>
+
+    
+</div>
+
+
+
+    </div>
+</div>
+        <!--AQUI FINALIZA LA HOJA-->
+
+      </div>
+    </div>
+ 
+  </div>
+
+  <!-- Offcanvas -->
+  <!-- Send Invoice Sidebar -->
+<div class="offcanvas offcanvas-end" id="sendInvoiceOffcanvas" aria-hidden="true">
+  <div class="offcanvas-header border-bottom">
+    <h5 class="offcanvas-title">Send Invoice</h5>
+    <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body flex-grow-1">
+    <form>
+      <div class="form-floating form-floating-outline mb-5">
+        <input type="text" class="form-control" id="invoice-from" value="shelbyComapny@email.com" placeholder="company@email.com">
+        <label for="invoice-from">From</label>
+      </div>
+      <div class="form-floating form-floating-outline mb-5">
+        <input type="text" class="form-control" id="invoice-to" value="qConsolidated@email.com" placeholder="company@email.com">
+        <label for="invoice-to">To</label>
+      </div>
+      <div class="form-floating form-floating-outline mb-5">
+        <input type="text" class="form-control" id="invoice-subject" value="Invoice of purchased Admin Templates" placeholder="Invoice regarding goods">
+        <label for="invoice-subject">Subject</label>
+      </div>
+      <div class="form-floating form-floating-outline mb-5">
+        <textarea class="form-control" name="invoice-message" id="invoice-message" style="height: 190px;">          Dear Queen Consolidated, Thank you for your business, always a pleasure to work with you! We have generated a new invoice in the amount of $95.59 We would appreciate payment of this invoice by 05/11/2021</textarea>
+        <label for="invoice-message">Message</label>
+      </div>
+      <div class="mb-5">
+        <span class="badge bg-label-primary rounded-pill">
+          <i class="icon-base ri ri-links-line icon-14px me-1"></i>
+          <span class="align-middle">Invoice Attached</span>
+        </span>
+      </div>
+      <div class="mb-4 d-flex flex-wrap">
+        <button type="button" class="btn btn-primary me-4 waves-effect waves-light" data-bs-dismiss="offcanvas">Send</button>
+        <button type="button" class="btn btn-outline-secondary waves-effect" data-bs-dismiss="offcanvas">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+<!-- /Send Invoice Sidebar -->
+
+  <!-- Add Payment Sidebar -->
+<div class="offcanvas offcanvas-end" id="addPaymentOffcanvas" aria-hidden="true">
+  <div class="offcanvas-header border-bottom">
+    <h5 class="offcanvas-title">Add Payment</h5>
+    <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body flex-grow-1">
+    <div class="d-flex justify-content-between bg-lighter p-2 mb-5">
+      <p class="mb-0">Invoice Balance:</p>
+      <p class="fw-medium mb-0">$5000.00</p>
+    </div>
+    <form>
+      <div class="input-group input-group-merge mb-5">
+        <span class="input-group-text">$</span>
+        <div class="form-floating form-floating-outline">
+          <input type="text" id="invoiceAmount" name="invoiceAmount" class="form-control invoice-amount" placeholder="100">
+          <label for="invoiceAmount">Payment Amount</label>
+        </div>
+      </div>
+      <div class="form-floating form-floating-outline mb-5">
+        <div class="flatpickr-wrapper"><input id="payment-date" class="form-control invoice-date flatpickr-input" type="text" readonly="readonly"><div class="flatpickr-calendar animate static" tabindex="-1"><div class="flatpickr-months"><span class="flatpickr-prev-month"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 17 17"><g></g><path d="M5.207 8.471l7.146 7.147-0.707 0.707-7.853-7.854 7.854-7.853 0.707 0.707-7.147 7.146z"></path></svg></span><div class="flatpickr-month"><div class="flatpickr-current-month"><span class="cur-month">December </span><div class="numInputWrapper"><input class="numInput cur-year" type="number" tabindex="-1" aria-label="Year"><span class="arrowUp"></span><span class="arrowDown"></span></div></div></div><span class="flatpickr-next-month"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 17 17"><g></g><path d="M13.207 8.472l-7.854 7.854-0.707-0.707 7.146-7.146-7.146-7.148 0.707-0.707 7.854 7.854z"></path></svg></span></div><div class="flatpickr-innerContainer"><div class="flatpickr-rContainer"><div class="flatpickr-weekdays"><div class="flatpickr-weekdaycontainer">
+      <span class="flatpickr-weekday">
+        Sun</span><span class="flatpickr-weekday">Mon</span><span class="flatpickr-weekday">Tue</span><span class="flatpickr-weekday">Wed</span><span class="flatpickr-weekday">Thu</span><span class="flatpickr-weekday">Fri</span><span class="flatpickr-weekday">Sat
+      </span>
+      </div></div><div class="flatpickr-days" tabindex="-1"><div class="dayContainer"><span class="flatpickr-day prevMonthDay" aria-label="November 30, 2025" tabindex="-1">30</span><span class="flatpickr-day" aria-label="December 1, 2025" tabindex="-1">1</span><span class="flatpickr-day" aria-label="December 2, 2025" tabindex="-1">2</span><span class="flatpickr-day" aria-label="December 3, 2025" tabindex="-1">3</span><span class="flatpickr-day" aria-label="December 4, 2025" tabindex="-1">4</span><span class="flatpickr-day" aria-label="December 5, 2025" tabindex="-1">5</span><span class="flatpickr-day" aria-label="December 6, 2025" tabindex="-1">6</span><span class="flatpickr-day" aria-label="December 7, 2025" tabindex="-1">7</span><span class="flatpickr-day" aria-label="December 8, 2025" tabindex="-1">8</span><span class="flatpickr-day" aria-label="December 9, 2025" tabindex="-1">9</span><span class="flatpickr-day" aria-label="December 10, 2025" tabindex="-1">10</span><span class="flatpickr-day" aria-label="December 11, 2025" tabindex="-1">11</span><span class="flatpickr-day today selected" aria-label="December 12, 2025" aria-current="date" tabindex="-1">12</span><span class="flatpickr-day" aria-label="December 13, 2025" tabindex="-1">13</span><span class="flatpickr-day" aria-label="December 14, 2025" tabindex="-1">14</span><span class="flatpickr-day" aria-label="December 15, 2025" tabindex="-1">15</span><span class="flatpickr-day" aria-label="December 16, 2025" tabindex="-1">16</span><span class="flatpickr-day" aria-label="December 17, 2025" tabindex="-1">17</span><span class="flatpickr-day" aria-label="December 18, 2025" tabindex="-1">18</span><span class="flatpickr-day" aria-label="December 19, 2025" tabindex="-1">19</span><span class="flatpickr-day" aria-label="December 20, 2025" tabindex="-1">20</span><span class="flatpickr-day" aria-label="December 21, 2025" tabindex="-1">21</span><span class="flatpickr-day" aria-label="December 22, 2025" tabindex="-1">22</span><span class="flatpickr-day" aria-label="December 23, 2025" tabindex="-1">23</span><span class="flatpickr-day" aria-label="December 24, 2025" tabindex="-1">24</span><span class="flatpickr-day" aria-label="December 25, 2025" tabindex="-1">25</span><span class="flatpickr-day" aria-label="December 26, 2025" tabindex="-1">26</span><span class="flatpickr-day" aria-label="December 27, 2025" tabindex="-1">27</span><span class="flatpickr-day" aria-label="December 28, 2025" tabindex="-1">28</span><span class="flatpickr-day" aria-label="December 29, 2025" tabindex="-1">29</span><span class="flatpickr-day" aria-label="December 30, 2025" tabindex="-1">30</span><span class="flatpickr-day" aria-label="December 31, 2025" tabindex="-1">31</span><span class="flatpickr-day nextMonthDay" aria-label="January 1, 2026" tabindex="-1">1</span><span class="flatpickr-day nextMonthDay" aria-label="January 2, 2026" tabindex="-1">2</span><span class="flatpickr-day nextMonthDay" aria-label="January 3, 2026" tabindex="-1">3</span><span class="flatpickr-day nextMonthDay" aria-label="January 4, 2026" tabindex="-1">4</span><span class="flatpickr-day nextMonthDay" aria-label="January 5, 2026" tabindex="-1">5</span><span class="flatpickr-day nextMonthDay" aria-label="January 6, 2026" tabindex="-1">6</span><span class="flatpickr-day nextMonthDay" aria-label="January 7, 2026" tabindex="-1">7</span><span class="flatpickr-day nextMonthDay" aria-label="January 8, 2026" tabindex="-1">8</span><span class="flatpickr-day nextMonthDay" aria-label="January 9, 2026" tabindex="-1">9</span><span class="flatpickr-day nextMonthDay" aria-label="January 10, 2026" tabindex="-1">10</span></div></div></div></div></div></div>
+        <label for="payment-date">Payment Date</label>
+      </div>
+      <div class="form-floating form-floating-outline mb-5">
+        <select class="form-select" id="payment-method">
+          <option value="" selected="" disabled="">Select payment method</option>
+          <option value="Cash">Cash</option>
+          <option value="Bank Transfer">Bank Transfer</option>
+          <option value="Debit Card">Debit Card</option>
+          <option value="Credit Card">Credit Card</option>
+          <option value="Paypal">Paypal</option>
+        </select>
+        <label for="payment-method">Payment Method</label>
+      </div>
+      <div class="form-floating form-floating-outline mb-5">
+        <textarea class="form-control" id="payment-note" style="height: 62px;"></textarea>
+        <label for="payment-note">Internal Payment Note</label>
+      </div>
+      <div class="d-flex flex-wrap">
+        <button type="button" class="btn btn-primary me-4 waves-effect waves-light" data-bs-dismiss="offcanvas">Send</button>
+        <button type="button" class="btn btn-outline-secondary waves-effect" data-bs-dismiss="offcanvas">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+<!-- /Add Payment Sidebar -->
+
+  <!-- /Offcanvas -->
+
+        </div>
+
+
+
+        <!-- / Content -->
+          <!-- Footer -->
+          <footer class="content-footer footer bg-footer-theme">
+          <div class="container-xxl">
+            <div class="footer-container d-flex align-items-center justify-content-between py-4 flex-md-row flex-column">
+              <div class="text-body mb-2 mb-md-0">
+                © <script>
+                document.write(new Date().getFullYear())
+
+                </script> 
+                <span class="text-danger"> by <a href="/" target="_blank" class="footer-link"><i class="tf-icons ri-heart-fill"></i></span>Amelia</a>
+              </div>
+              <div class="d-none d-lg-inline-block">
+                
+                <a href="/" class="footer-link me-4" target="_blank">Licencia</a>
+                <a href="/politica.html" target="_blank" class="footer-link me-4">Política de privacidad</a>
+                
+                <!--<a href="https://demos.pixinvent.com/materialize-html-admin-template/documentation/" target="_blank" class="footer-link me-4">Documentation</a>-->
+                
+                
+                <a href="soporte.html" target="_blank" class="footer-link d-none d-sm-inline-block">Soporte</a>
+                
+              </div>
+            </div>
+          </div>
+          </footer>
+          <!-- / Footer -->
+        <div class="content-backdrop fade"></div>
+  </div>
+      <!-- Content wrapper -->
+
+
+
+    </div>
+    <!-- / Layout page -->
+  </div>
+
+  
+  
+  <!-- Overlay -->
+  <div class="layout-overlay layout-menu-toggle"></div>
+  
+  
+  <!-- Drag Target Area To SlideIn Menu On Small Screens -->
+  <div class="drag-target" style="touch-action: pan-y; user-select: none; -webkit-user-drag: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"></div>
+  
+</div>
+<!-- / Layout wrapper -->
+
+
+
+
+
+
+<!-- Core JS -->
+<!-- build:js assets/vendor/js/core.js -->
+<script src="js/jquery.js"></script>
+<script src="js/popper.js"></script>
+<script src="js/bootstrap.js"></script>
+<script src="js/node-waves.js"></script>
+<script src="js/perfect-scrollbar.js"></script>
+<script src="js/hammer.js"></script>
+
+<script src="js/typeahead.js"></script>
+<script src="js/menu.js"></script>
+
+
+
+<!-- endbuild -->
+
+<!-- Vendors JS -->
+
+
+
+<!-- Main JS -->
+<script src="js/main.js"></script>
+
+<script src="dashboard/js/interfaz/menu-amelia.js?v=2"></script>
+<script src="dashboard/js/vue.js"></script>
+
+      <script src="dashboard/js/interfaz/menu-amelia.js?v=2"></script>
+   
+      <script src="dashboard/js/interfaz/qrcode.min.js"></script>
+
+      <script src="/js/jquery-3.7.1.min.js"></script>
+      <script src="/dashboard/vendor/datatables/jquery.dataTables.min.js"></script>
+      <script src="/dashboard/vendor/datatables/dataTables.bootstrap4.min.js"></script>
+                        
+      <script src="dashboard/js/cute-alert.js"></script>
+      <script src="dashboard/js/notis.js"></script>
+
+    
+
+
+          <script>
+
+               $(document).ready(function () {
+                const hoy = new Date().toISOString().split('T')[0];
+                $("#txtFecha").val(hoy);
+                document.getElementById("imgProveedor").src = localStorage.getItem("imgProveedor");
+                console.log("Imagen: "+localStorage.getItem("imgProveedor"));
+                info();
+            });
+
+
+document.getElementById("btnPdf").addEventListener("click", async () => {
+
+    const { jsPDF } = window.jspdf;
+
+    const hoja = document.querySelector(".sheet-container");
+
+    html2canvas(hoja, {
+        scale: 2,
+        useCORS: true
+    }).then(canvas => {
+
+        const imgData = canvas.toDataURL("image/png");
+        const pdf = new jsPDF("p", "mm", "letter");
+
+        let pageWidth = pdf.internal.pageSize.getWidth();
+        let pageHeight = pdf.internal.pageSize.getHeight();
+
+        let imgWidth = pageWidth;
+        let imgHeight = canvas.height * imgWidth / canvas.width;
+
+        let position = 0;
+
+        // margen superior
+        let margenTop = 10;
+
+        while (position < imgHeight) {
+
+            pdf.addImage(
+                imgData,
+                "PNG",
+                0,
+                (position * -1) + margenTop,
+                imgWidth,
+                imgHeight
+            );
+
+            position += pageHeight;
+
+            if (position < imgHeight)
+                pdf.addPage();
+        }
+
+        pdf.save("LISTA DE ASISTENCIA ENFERMERIA.pdf");
+    });
+
+});
+
+
+function info(){
+  const params = new URLSearchParams(window.location.search);
+  let user = params.get("idServicio");
+  var idserv = localStorage.getItem("idServicioHoja");
+  $("#loading").show();
+    $.ajax({
+        type: "GET",
+        url: cn + "Infouserapp&User=" + user,
+        success: function (result) {
+          console.log(result);
+          result = result.split("<");
+          result = result[0];
+            var dato = result.split('|');     
+            $("#lblNombrePaciente").text(dato[0]);
+            $("#lblApellidoPaterno").text(dato[1]);
+            $("#lblApellidoMaterno").text(dato[2]);
+            
+            $("#lblDomicilioPaciente").text(dato[35]);
+            $("#txtFecha").text(localStorage.getItem("fechaInicioServicio"));  
+            $("#lblPeriodo").text(localStorage.getItem("fechaInicioServicio") + " - "+localStorage.getItem("fechaFinServicio"));  
+            $("#lblDescripcionServicio").text(localStorage.getItem("descripcionServicio"));  
+            seleccionarConsentimiento(idserv,user); 
+                  
+        },
+        error: function (jqXmlHttpRequest, textStatus, errorThrown) {   
+        }
+    });
+}
+
+
+function seleccionarConsentimiento(servicio,paciente) {
+  $("#loading").show();
+
+  var prof = "";
+   $.ajax({
+    type: "GET",
+    url: cn + "SeleccionarConsentimiento&ids=" + servicio+ "&Paciente=" + paciente + "&Profesional=" + prof + "&Fecha=",
+    success: function (result) {
+     
+      var res = JSON.parse(result);
+      $("#loading").hide(); 
+      if(result != "[]"){
+
+      
+
+      document.getElementById("lblProveedor").innerHTML = res[0].Proveedor;
+        
+         document.getElementById("imgCredencialFrente").onerror = function () {
+                    this.onerror = null;
+                    this.src = "img/inef.PNG";
+                };
+
+        document.getElementById("imgCredencialFrente").src =
+            "/" + res[0].identificacionresponsablef;
+
+        document.getElementById("imgCredencialReverso").onerror = function () {
+            this.onerror = null;
+            this.src = "img/inet.PNG";
+        };
+
+        document.getElementById("imgCredencialReverso").src =
+            "/" + res[0].identificacionresponsabler;
+
+            document.getElementById("imgCredencialReverso").onerror = function () {
+            this.onerror = null;
+            this.src = "img/inet.PNG";
+        };
+
+        document.getElementById("imgCredencialReverso").src =
+            "/" + res[0].identificacionresponsabler;
+
+
+
+            document.getElementById("imgConsentimiento").onerror = function () {
+    this.onerror = null;
+    this.src = "img/nofirmado.png";
+};
+
+document.getElementById("imgConsentimiento").src = res[0].consentimiento;
+
+
+
+            
+
+
+      }
+    },
+    error: function (jqXmlHttpRequest, textStatus, errorThrown) {
+      console.error("Error:", textStatus, errorThrown);
+    }
+  });
+}
+
+
+
+
+
+</script>
+
+</body>
+</html>

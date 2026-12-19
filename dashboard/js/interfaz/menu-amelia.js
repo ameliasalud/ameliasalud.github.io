@@ -37,7 +37,7 @@ function leerToken() {
 }
 
 document.addEventListener("DOMContentLoaded", function () {
-     fetch("menu.html")
+     fetch("menu.html?v=2")
       .then(response => response.text())
       .then(html => {
         const menu = document.getElementById("dynamic-menu");
@@ -49,7 +49,7 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 if(document.getElementById("lblNameUser")){
-    document.getElementById("lblNameUser").innerHTML = localStorage.getItem("nombre") +" "+localStorage.getItem("Apellido");
+    document.getElementById("lblNameUser").textContent = localStorage.getItem("nombre") +" "+localStorage.getItem("Apellido");
 }
 
 function servicios(){

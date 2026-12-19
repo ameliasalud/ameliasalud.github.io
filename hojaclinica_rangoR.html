@@ -1,0 +1,3806 @@
+<html lang="en" class="layout-navbar-fixed layout-wide light-style layout-menu-fixed layout-menu-collapsed" dir="ltr" data-theme="theme-semi-dark" data-assets-path="js/" data-template="vertical-menu-template-bordered" data-style="dark"><head>
+<script src="/dashboard/js/interfaz/cn.js?v=sandbox2"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
+
+  <title>Panel | Servicios</title>
+
+  
+  <meta name="description" content="Materialize – is the most developer friendly &amp; highly customizable Admin Dashboard Template.">
+  <meta name="keywords" content="dashboard, material, material design, bootstrap 5 dashboard, bootstrap 5 design, bootstrap 5">
+  <!-- Canonical SEO -->
+  <link rel="canonical" href="https://1.envato.market/materialize_admin">
+  
+  
+  <!-- ? PROD Only: Google Tag Manager (Default ThemeSelection: GTM-5DDHKGP, PixInvent: GTM-5J3LMKC) -->
+  
+  <!-- End Google Tag Manager -->
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/img/amelia.svg">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;ampdisplay=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/remixicon.css">
+  <link rel="stylesheet" href="css/flag-icons.css">
+  <link rel="stylesheet" href="css/node-waves.css">
+  <link rel="stylesheet" href="css/demo.css">
+  <link rel="stylesheet" href="css/perfect-scrollbar.css">
+  <link rel="stylesheet" href="css/typeahead.css"> 
+  <link rel="stylesheet" href="css/page-profile.css">
+  <script src="js/helpers.js"></script>
+      <link href="dashboard/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css" media="all">
+
+      <link href="dashboard/css/sb-admin-2.min.css" rel="stylesheet"  media="all">
+       <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<link href="dashboard/css/style-alert.css" rel="stylesheet" media="all">
+
+
+      <style>
+
+   
+.container{
+    width: 100%;
+    display: flex;
+    justify-content: center ;
+    align-items: center;
+    flex-wrap: wrap;
+} 
+
+.box{
+    position: relative;
+    min-width: 250px;
+    background-color: #fff;
+    box-shadow: 2px 3px 30px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    margin: 20px;
+    position: relative;
+    border-radius: 10px;
+}
+
+
+.top-barD{
+    width: 90%;
+    height: 100px;
+
+    position: absolute;
+    top: 0px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 0px 0px 10px 10px;
+    background-image: url(img/4.jpg);
+    background-size: 100%;
+    background-repeat: no-repeat;
+}
+
+.top-barS{
+    width: 50%;
+    height: 4px;
+    background: #1cc88a ;
+    position: absolute;
+    top: 0px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 0px 0px 10px 10px;
+}
+
+.top-barI{
+    width: 50%;
+    height: 4px;
+    background: #e74a3b ;
+    position: absolute;
+    top: 0px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 0px 0px 10px 10px;
+}
+
+
+
+.top{
+    display: flex;
+    justify-content: space-between;
+    align-items:center ;
+    width: 100%;
+}
+
+.fa-check-circle{
+    color: #17b667;
+}
+
+/* creating heart */
+ .heart{
+    color: rgba(155,155,155);
+}
+.heart::before{
+    content: '\f004';
+    font-family: fontawesome;
+    line-height: 30px;
+    cursor: pointer;
+    z-index: 1;
+    transition: all 0.3s;
+}
+.box .heart-btn:checked ~ .heart::before{
+    color:#e41934
+}
+.heart-btn{
+    position: absolute;
+    top: 25px;
+    right: 20px;
+    padding: 1rem;
+    display: none;
+}
+
+
+.content img{
+    width: 100px;
+    height: 100px;
+    border-radius:100px;
+    overflow: hidden;
+    object-fit: cover;
+    object-position: top;
+    z-index: 10;
+    margin-top: 30px;
+}
+.content{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.content strong{
+    font-weight: 500;
+    color: #141414;
+    margin-top: 10px;
+}
+.content p{
+    font-size: 0.9rem;
+    color: #7a7a7a;
+    margin: 4px 0px 1px 0px;
+    cursor: pointer;
+}
+.content p:hover{
+    text-decoration: underline;
+}
+
+
+.btn a i{
+    margin-right: 9px;
+}
+.btn a{
+    border-radius: 20px;
+    color: #8b8b8b;
+    padding: 8px 10px;
+    font-size: 0.9rem;
+}
+.btn a:hover{
+    color: #fff;
+    box-shadow: 2px 5px 15px rgba(80,123,252,0.05);
+    background-color: #507bfc;
+    transition: all ease 0.5s;
+}
+
+
+
+:root {
+  --star-size: 40px;
+  --star-color: #dddfeb ;
+  --star-background: #fc0;
+}
+
+.Stars {
+  --percent: calc(var(--rating) / 5 * 100%);
+  
+  display: inline-block;
+  font-size: var(--star-size);
+  font-family: Times; // make sure ★ appears correctly
+  line-height: 1;
+  
+  &::before {
+    content: '★★★★★';
+    letter-spacing: 3px;
+    background: linear-gradient(90deg, var(--star-background) var(--percent), var(--star-color) var(--percent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+
+.info {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.alert-wrapper {
+
+   z-index:11!important;
+}
+
+
+</style>
+     
+  <style type="text/css">
+    .layout-menu-fixed .layout-navbar-full .layout-menu,
+    .layout-menu-fixed-offcanvas .layout-navbar-full .layout-menu {
+    top: 64px !important;
+    }
+    .layout-page {
+    padding-top: 64px !important;
+    }
+    .content-wrapper {
+    padding-bottom: 60.625px !important;
+    }
+
+
+
+.tooltip {
+  position: fixed !important; /* Evita que se desplace dinámicamente */
+  transform: translateY(-10px); /* Ajusta la posición vertical */
+}
+
+.tooltip-arrow {
+  display: block;
+  position: fixed !important;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+
+
+.box{
+    position: relative;
+    min-width: 250px;
+    background-color: #fff;
+    box-shadow: 2px 3px 30px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    margin: 20px;
+    position: relative;
+    border-radius: 10px;
+}
+
+
+.top-barD{
+    width: 90%;
+    height: 100px;
+
+    position: absolute;
+    top: 0px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 0px 0px 10px 10px;
+    background-image: url(img/4.jpg);
+    background-size: 100%;
+    background-repeat: no-repeat;
+}
+
+.top-barS{
+    width: 50%;
+    height: 4px;
+    background: #1cc88a ;
+    position: absolute;
+    top: 0px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 0px 0px 10px 10px;
+}
+
+.top-barI{
+    width: 50%;
+    height: 4px;
+    background: #e74a3b ;
+    position: absolute;
+    top: 0px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 0px 0px 10px 10px;
+}
+
+
+
+.top{
+    display: flex;
+    justify-content: space-between;
+    align-items:center ;
+    width: 100%;
+}
+
+.fa-check-circle{
+    color: #17b667;
+}
+
+/* creating heart */
+ .heart{
+    color: rgba(155,155,155);
+}
+.heart::before{
+    content: '\f004';
+    font-family: fontawesome;
+    line-height: 30px;
+    cursor: pointer;
+    z-index: 1;
+    transition: all 0.3s;
+}
+.box .heart-btn:checked ~ .heart::before{
+    color:#e41934
+}
+.heart-btn{
+    position: absolute;
+    top: 25px;
+    right: 20px;
+    padding: 1rem;
+    display: none;
+}
+
+
+.content img{
+    width: 120px;
+    height: 120px;
+    border-radius:100px;
+    overflow: hidden;
+    object-fit: cover;
+    object-position: top;
+    z-index: 10;
+  
+}
+.content{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+:root {
+  --star-size: 40px;
+  --star-color: #dddfeb ;
+  --star-background: #fc0;
+}
+
+.Stars {
+  --percent: calc(var(--rating) / 5 * 100%);
+  
+  display: inline-block;
+  font-size: var(--star-size);
+  font-family: Times; // make sure ★ appears correctly
+  line-height: 1;
+  
+  &::before {
+    content: '★★★★★';
+    letter-spacing: 3px;
+    background: linear-gradient(90deg, var(--star-background) var(--percent), var(--star-color) var(--percent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+
+
+
+</style>
+  <!--! Template customizer & Theme config files MUST be included after core stylesheets and helpers.js in the <head> section -->
+  <!--? Template customizer: To hide customizer set displayCustomizer value false in config.js.  -->
+  <script src="js/template-customizer.js">
+
+  </script>
+  <style>
+    #template-customizer {
+      font-family: "Open Sans", BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol" !important;
+      font-size: inherit !important;
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100%;
+      z-index: 99999999;
+      display: -webkit-box;
+      display: -ms-flexbox;
+      display: flex;
+      -webkit-box-orient: vertical;
+      -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+      flex-direction: column;
+      width: 400px;
+      -webkit-box-shadow: 0px 8px 26px 0px rgba(38, 43, 67, .18);
+      box-shadow: 0px 8px 26px 0px rgba(38, 43, 67, .18);
+      -webkit-transition: all .2s ease-in;
+      -o-transition: all .2s ease-in;
+      transition: all .2s ease-in;
+      -webkit-transform: translateX(420px);
+      -ms-transform: translateX(420px);
+      transform: translateX(420px)
+    }
+  
+    .dark-style #template-customizer {
+      -webkit-box-shadow: 0px 8px 26px 0px rgba(16, 17, 33, .3);
+      box-shadow: 0px 8px 26px 0px rgba(16, 17, 33, .3)
+    }
+  
+    #template-customizer h5 {
+      position: relative;
+      font-size: 11px
+    }
+  
+    #template-customizer>h5 {
+      flex: 0 0 auto
+    }
+  
+    #template-customizer .disabled {
+      color: #d1d2d3 !important
+    }
+  
+    #template-customizer .form-label {
+      font-size: .9375rem;
+      font-weight: 500
+    }
+  
+    #template-customizer .form-check-label {
+      font-size: .8125rem;
+      color: var(--bs-body-color)
+    }
+  
+    #template-customizer .template-customizer-t-panel_header {
+      font-size: .9375rem
+    }
+  
+    #template-customizer.template-customizer-open {
+      -webkit-transition-delay: .1s;
+      -o-transition-delay: .1s;
+      transition-delay: .1s;
+      -webkit-transform: none !important;
+      -ms-transform: none !important;
+      transform: none !important
+    }
+  
+    #template-customizer.template-customizer-open .custom-option.checked {
+      color: var(--bs-primary);
+      border-width: 2px;
+      margin: 0
+    }
+  
+    #template-customizer .template-customizer-header a:hover {
+      color: inherit !important
+    }
+  
+    #template-customizer .template-customizer-open-btn {
+      position: absolute;
+      top: 180px;
+      left: 0;
+      z-index: -1;
+      display: block;
+      width: 38px;
+      height: 38px;
+      border-top-left-radius: 50%;
+      border-bottom-left-radius: 50%;
+      background: var(--bs-primary);
+      color: #fff !important;
+      text-align: center;
+      font-size: 18px !important;
+      line-height: 38px;
+      opacity: 1;
+      -webkit-transition: all .1s linear .2s;
+      -o-transition: all .1s linear .2s;
+      transition: all .1s linear .2s;
+      -webkit-transform: translateX(-58px);
+      -ms-transform: translateX(-58px);
+      transform: translateX(-58px)
+    }
+  
+    @media(max-width: 991.98px) {
+      #template-customizer .template-customizer-open-btn {
+        top: 145px
+      }
+    }
+  
+    .dark-style #template-customizer .template-customizer-open-btn {
+      background: var(--bs-primary)
+    }
+  
+    #template-customizer .template-customizer-open-btn::before {
+      content: "";
+      width: 22px;
+      height: 22px;
+      display: block;
+      background-size: 100% 100%;
+      position: absolute;
+      background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAAXNSR0IArs4c6QAABClJREFUaEPtmY1RFEEQhbsjUCIQIhAiUCNQIxAiECIQIxAiECIAIpAMhAiECIQI2vquZqnZvp6fhb3SK5mqq6Ju92b69bzXf6is+dI1t1+eAfztG5z1BsxsU0S+ici2iPB3vm5E5EpEDlSVv2dZswFIxv8UkZcNy+5EZGcuEHMCOBeR951uvVDVD53vVl+bE8DvDu8Pxtyo6ta/BsByg1R15Bwzqz5/LJgn34CZwfnPInI4BUB6/1hV0cSjVxcAM4PbcBZjL0XklIPN7Is3fLCkdQPpPYw/VNXj5IhPIvJWRIhSl6p60ULWBGBm30Vk123EwRxCuIzWkkjNrCZywith10ewE1Xdq4GoAjCz/RTXW44Ynt+LyBEfT43kYfbj86J3w5Q32DNcRQDpwF+dkQXDMey8xem0L3TEqB4g3PZWad8agBMRgZPeu96D1/C2Zbh3X0p80Op1xxloztN48bMQQNoc7+eLEuAoPSPiIDY4Ooo+E6ixeNXM+D3GERz2U3CIqMstLJUgJQDe+7eq6mub0NYEkLAKwEHkiBQDCZtddZCZ8d6r7JDwFkoARklHRPZUFVDVZWbwGuNrC4EfdOzFrRABh3Wnqhv+d70AEBLGFROPmeHlnM81G69UdSd6IUuM0GgUVn1uqWmg5EmMfBeEyB7Pe3txBkY+rGT8j0J+WXq/BgDkUCaqLgEAnwcRog0veMIqFAAwCy2wnw+bI2GaGboBgF9k5N0o0rUSGUb4eO0BeO9j/GYhkSHMHMTIqwGARX6p6a+nlPBl8kZuXMD9j6pKfF9aZuaFOdJCEL5D4eYb9wCYVCanrBmGyii/tIq+SLj/HQBCaM5bLzwfPqdQ6FpVHyra4IbuVbXaY7dETC2ESPNNWiIOi69CcdgSMXsh4tNSUiklMgwmC0aNd08Y5WAES6HHehM4gu97wyhBgWpgqXsrASglprDy7CwhehMZOSbK6JMSma+Fio1KltCmlBIj7gfZOGx8ppQSXrhzFnOhJ/31BDkjFHRvOd09x0mRBA9SFgxUgHpQg0q0t5ymPMlL+EnldFTfDA0NAmf+OTQ0X0sRouf7NNkYGhrOYNrxtIaGg83MNzVDSe3LXLhP7O/yrCsCz1zlWTpjWkuZAOBpX3yVnLqI1yLCOKU6qMrmP7SSrUEw54XF4WBIK5FxCMOr3lVsfGqNSmPzBXUnJTIX1jyVBq9wO6UObOpgC5GjO98vFKnTdQMZXxEsWZlDiCZMIxAbNxQOqlpVZtobejBaZNoBnRDzMFpkxvTQOD36BlrcySZuI6p1ACB6LU3wWuf5581+oHfD1vi89bz3nFUC8Nm7ZlP3nKkFbM4bWPt/MSFwklprYItwt6cmvpWJ2IVcQBCz6bLysSCv3SaANCiTsnaNRrNRqMXVVT1/BrAqz/buu/Y38Ad3KC5PARej0QAAAABJRU5ErkJggg==);
+      margin: 8px 10px
+    }
+  
+    .customizer-hide #template-customizer .template-customizer-open-btn {
+      display: none
+    }
+  
+    [dir=rtl] #template-customizer .template-customizer-open-btn {
+      border-radius: 0;
+      border-top-right-radius: 50%;
+      border-bottom-right-radius: 50%
+    }
+  
+    [dir=rtl] #template-customizer .template-customizer-open-btn::before {
+      margin-left: -2px
+    }
+  
+    #template-customizer.template-customizer-open .template-customizer-open-btn {
+      opacity: 0;
+      -webkit-transition-delay: 0s;
+      -o-transition-delay: 0s;
+      transition-delay: 0s;
+      -webkit-transform: none !important;
+      -ms-transform: none !important;
+      transform: none !important
+    }
+  
+    #template-customizer .template-customizer-inner {
+      position: relative;
+      overflow: auto;
+      -webkit-box-flex: 0;
+      -ms-flex: 0 1 auto;
+      flex: 0 1 auto;
+      opacity: 1;
+      -webkit-transition: opacity .2s;
+      -o-transition: opacity .2s;
+      transition: opacity .2s
+    }
+  
+    #template-customizer .template-customizer-inner>div:first-child>hr:first-of-type {
+      display: none !important
+    }
+  
+    #template-customizer .template-customizer-inner>div:first-child>h5:first-of-type {
+      padding-top: 0 !important
+    }
+  
+    #template-customizer .template-customizer-themes-inner {
+      position: relative;
+      opacity: 1;
+      -webkit-transition: opacity .2s;
+      -o-transition: opacity .2s;
+      transition: opacity .2s
+    }
+  
+    #template-customizer .template-customizer-theme-item {
+      display: -webkit-box;
+      display: -ms-flexbox;
+      display: flex;
+      -webkit-box-align: center;
+      align-items: center;
+      -ms-flex-align: center;
+      -webkit-box-flex: 1;
+      -ms-flex: 1 1 100%;
+      flex: 1 1 100%;
+      -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding: 0 24px;
+      width: 100%;
+      cursor: pointer
+    }
+  
+    #template-customizer .template-customizer-theme-item input {
+      position: absolute;
+      z-index: -1;
+      opacity: 0
+    }
+  
+    #template-customizer .template-customizer-theme-item input~span {
+      opacity: .25;
+      -webkit-transition: all .2s;
+      -o-transition: all .2s;
+      transition: all .2s
+    }
+  
+    #template-customizer .template-customizer-theme-item .template-customizer-theme-checkmark {
+      display: inline-block;
+      width: 6px;
+      height: 12px;
+      border-right: 1px solid;
+      border-bottom: 1px solid;
+      opacity: 0;
+      -webkit-transition: all .2s;
+      -o-transition: all .2s;
+      transition: all .2s;
+      -webkit-transform: rotate(45deg);
+      -ms-transform: rotate(45deg);
+      transform: rotate(45deg)
+    }
+  
+    [dir=rtl] #template-customizer .template-customizer-theme-item .template-customizer-theme-checkmark {
+      border-right: none;
+      border-left: 1px solid;
+      -webkit-transform: rotate(-45deg);
+      -ms-transform: rotate(-45deg);
+      transform: rotate(-45deg)
+    }
+  
+    #template-customizer .template-customizer-theme-item input:checked:not([disabled])~span,
+    #template-customizer .template-customizer-theme-item:hover input:not([disabled])~span {
+      opacity: 1
+    }
+  
+    #template-customizer .template-customizer-theme-item input:checked:not([disabled])~span .template-customizer-theme-checkmark {
+      opacity: 1
+    }
+  
+    #template-customizer .template-customizer-theme-colors span {
+      display: block;
+      margin: 0 1px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      -webkit-box-shadow: 0 0 0 1px rgba(0, 0, 0, .1) inset;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, .1) inset
+    }
+  
+    #template-customizer.template-customizer-loading .template-customizer-inner,
+    #template-customizer.template-customizer-loading-theme .template-customizer-themes-inner {
+      opacity: .2
+    }
+  
+    #template-customizer.template-customizer-loading .template-customizer-inner::after,
+    #template-customizer.template-customizer-loading-theme .template-customizer-themes-inner::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 999;
+      display: block
+    }
+
+ 
+  
+    @media(max-width: 1200px) {
+      #template-customizer {
+        display: none;
+        visibility: hidden !important
+      }
+    }
+  
+    @media(max-width: 575.98px) {
+      #template-customizer {
+        width: 300px;
+        -webkit-transform: translateX(320px);
+        -ms-transform: translateX(320px);
+        transform: translateX(320px)
+      }
+    }
+  
+    .layout-menu-100vh #template-customizer {
+      height: 100vh
+    }
+  
+    [dir=rtl] #template-customizer {
+      right: auto;
+      left: 0;
+      -webkit-transform: translateX(-420px);
+      -ms-transform: translateX(-420px);
+      transform: translateX(-420px)
+    }
+  
+    [dir=rtl] #template-customizer .template-customizer-open-btn {
+      right: 0;
+      left: auto;
+      -webkit-transform: translateX(58px);
+      -ms-transform: translateX(58px);
+      transform: translateX(58px)
+    }
+  
+    [dir=rtl] #template-customizer .template-customizer-close-btn {
+      right: auto;
+      left: 0
+    }
+  
+    #template-customizer .template-customizer-layouts-options[disabled] {
+      opacity: .5;
+      pointer-events: none
+    }
+  
+    [dir=rtl] .template-customizer-t-style_switch_light {
+      padding-right: 0 !important
+    }
+  </style> <!--? Config:  Mandatory theme config file contain global vars & default theme options, Set your preferred theme option in this file.  -->
+  <script src="js/config.js"></script>
+ 
+  
+
+
+  <style>
+        body { background: #f5f8fa; }
+        .sheet-container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .logo { height: 150px; }
+        .table-small td, .table-small th { padding: 4px !important; font-size: 14px; color: #000; }
+        .graph-box {
+            height: 220px;
+            border: 1px solid #ccc;
+        }
+    </style>
+<style>
+    body { background:#f6f8fb; padding:18px; font-family: Arial, Helvetica, sans-serif; }
+    .sheet { background:#fff; padding:14px; border-radius:6px; box-shadow:0 2px 8px rgba(0,0,0,.06); max-width:1200px; margin:0 auto; }
+    .grid-wrap { position:relative;  overflow:hidden; }
+    /*.grid {
+        display: grid;
+        grid-template-columns:
+            40px 
+            40px 
+            40px 
+            repeat(24, 40px);
+        grid-auto-rows: 22px;
+        text-align:center;
+        font-size:12px;
+    }*/
+
+    .grid {
+    display: grid;
+    width: 100%;
+    grid-template-columns:
+        1fr 1fr 1fr        /* FC, FR, T° */
+        repeat(24, 1fr);   /* Horas */
+}
+
+    .cell { 
+        border:1px solid #000; 
+        padding:2px; 
+        color: #000;
+    }
+
+    .header { background:#eee; font-weight:bold; }
+    .overlay-canvas {
+        position:absolute;
+        top:0;
+        left:0;
+        pointer-events:none;
+    }
+    .legend {
+        margin-top:10px;
+        font-size:14px;
+    }
+    .dot-legend {
+        display:inline-block; width:12px; height:12px; border-radius:50%; margin-right:5px;
+    }
+  /*   .extras {
+    display: grid;
+    grid-template-columns:
+        40px 40px 40px 
+        repeat(24, 40px);
+    grid-auto-rows: 22px;
+    margin-top: 6px;
+}*/
+.extras {
+    display: grid;
+    width: 100%;
+    grid-template-columns:
+        1fr 1fr 1fr         /* FC / FR / T° */
+        repeat(24, 1fr);    /* horas */
+    grid-auto-rows: 22px;
+    margin-top: 6px;
+}
+
+.title-cell {
+    grid-column: 1 / span 3;
+    font-weight: bold;
+    border: 1px solid #777;
+    padding-left: 4px;
+    background: #fff;
+}
+.extras-cell {
+    border: 1px solid #000;
+    text-align: center;
+    font-size: 12px;
+}
+.grid-wrap {
+    width: 100%;
+    max-width: 100%; /* o el ancho de tu tabla de arriba */
+    margin: auto;
+}
+
+
+
+
+/* --- Hacer responsivo en celular --- */
+.scroll-container {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 10px;
+}
+
+/* Ocultar barra fea en iPhone/Android */
+.scroll-container::-webkit-scrollbar {
+    height: 8px;
+}
+.scroll-container::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 4px;
+}
+
+/* Asegura que las tablas NO se reduzcan */
+.grid-wrap,
+.grid,
+.extras {
+    min-width: 1200px; /* el ancho real de tus 27 columnas */
+}
+
+/* Centrado del contenido extra */
+.extras-cell,
+.title-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #000;
+}
+
+.marcado{
+  background-image: repeating-linear-gradient(45deg, #afabab 0, #afabab 10px,#c4b8b8 10px,#c4b8b8 20px);
+}
+
+
+
+.mt-2 {
+    margin-top: .1rem !important;
+    margin-bottom: 0px!important;
+}
+
+.table.table-bordered,
+.table.table-bordered th,
+.table.table-bordered td {
+    border: 1px solid #000 !important;
+}
+
+.modo-pdf .salto-pdf {
+    height: 70px; /* ajusta hasta que caiga en la página 2 */
+}
+
+
+
+.table-liquidos{
+
+    width:100%;
+}
+
+.table-liquidos th,
+.table-liquidos td{
+    text-align:center;
+    vertical-align:middle;
+}
+
+.table-liquidos th:first-child,
+.table-liquidos td:first-child{
+    width:160px;
+    text-align:left;
+}
+
+.table-liquidos th:not(:first-child),
+.table-liquidos td:not(:first-child){
+    width:40px;
+}
+
+
+
+
+
+
+
+
+#visorResumen{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100vw;
+    height:100vh;
+    background:#f5f5f5;
+    z-index:999999;
+    overflow:auto;
+}
+
+#imgResumen{
+    width:100%;
+    height:auto;
+    display:block;
+}
+
+
+</style>
+
+
+  
+<style>
+#hojasVista { width:100%; overflow-x:auto; }
+#progresoHojas { display:none !important; }
+@media print { #progresoHojas { display:none !important; } #hojasVista .hoja-vista-pagina { box-shadow:none; margin:0; padding:0; } }
+.hoja-vista-pagina { background:#fff; margin:18px auto; padding:12px; max-width:1324px; overflow-x:auto; box-shadow:0 2px 10px rgba(0,0,0,.12); }
+.hoja-vista-titulo { font-weight:bold; font-size:16px; margin:0 0 8px; color:#222; }
+.hoja-vista-imagen { display:block; width:100%; height:auto; }
+</style>
+<link rel="stylesheet" href="/css/amelia.css">
+<script defer src="/js/amelia-marca.js"></script>
+</head>
+
+<body>
+
+  <div id="visorResumen" style="display:none;">
+    <img id="imgResumen">
+</div>
+
+<!-- ?PROD Only: Google Tag Manager (noscript) (Default ThemeSelection: GTM-5DDHKGP, PixInvent: GTM-5J3LMKC) -->
+
+<!-- End Google Tag Manager (noscript) -->
+
+<!-- Layout wrapper -->
+<div class="layout-wrapper layout-content-navbar  ">
+<div class="layout-container">
+
+  
+  
+
+
+
+
+<!-- Menu -->
+
+<aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme" data-bg-class="bg-menu-theme" style="touch-action: none; user-select: none; -webkit-user-drag: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);">
+
+
+<div class="app-brand demo ">
+  <a href="index.html" class="app-brand-link">
+    <span class="amelia-marca"><img src="/img/amelia-02.png" alt="Amelia"></span>
+  </a>
+
+  <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M8.47365 11.7183C8.11707 12.0749 8.11707 12.6531 8.47365 13.0097L12.071 16.607C12.4615 16.9975 12.4615 17.6305 12.071 18.021C11.6805 18.4115 11.0475 18.4115 10.657 18.021L5.83009 13.1941C5.37164 12.7356 5.37164 11.9924 5.83009 11.5339L10.657 6.707C11.0475 6.31653 11.6805 6.31653 12.071 6.707C12.4615 7.09747 12.4615 7.73053 12.071 8.121L8.47365 11.7183Z" fill-opacity="0.9"></path>
+      <path d="M14.3584 11.8336C14.0654 12.1266 14.0654 12.6014 14.3584 12.8944L18.071 16.607C18.4615 16.9975 18.4615 17.6305 18.071 18.021C17.6805 18.4115 17.0475 18.4115 16.657 18.021L11.6819 13.0459C11.3053 12.6693 11.3053 12.0587 11.6819 11.6821L16.657 6.707C17.0475 6.31653 17.6805 6.31653 18.071 6.707C18.4615 7.09747 18.4615 7.73053 18.071 8.121L14.3584 11.8336Z" fill-opacity="0.4"></path>
+    </svg>
+  </a>
+</div>
+
+<div class="menu-inner-shadow" style="display: block;"></div>
+
+
+
+
+<ul id="dynamic-menu" class="menu-inner py-1 overflow-auto"></ul>
+
+
+
+</aside>
+<!-- / Menu -->
+
+  <!-- Layout container -->
+  <div class="layout-page window-scrolled">
+<!-- Navbar -->
+
+<nav class="layout-navbar container-fluid navbar navbar-expand-xl navbar-detached align-items-center bg-navbar-theme" id="layout-navbar">
+
+    <div class="layout-menu-toggle navbar-nav align-items-xl-center me-4 me-xl-0   d-xl-none ">
+      <a class="nav-item nav-link px-0 me-xl-6" href="javascript:void(0)">
+        <i class="ri-menu-fill ri-22px"></i>
+      </a>
+    </div>
+    
+    <div class="navbar-nav-right d-flex align-items-center" id="navbar-collapse">
+
+      <div class="navbar-nav align-items-center">
+      <div class="nav-item navbar-search-wrapper mb-0">
+      
+                        <div class="input-group">
+                            <input type="date" id="txtFechaInicio" class="form-control bg-light border-0 small" aria-label="Fecha inicial" title="Fecha inicial">
+                            <input type="date" id="txtFechaFin" class="form-control bg-light border-0 small" aria-label="Fecha final" title="Fecha final">
+                            <input type="hidden" id="txtFecha" >
+                            <div class="input-group-append">
+                                <button class="btn btn-primary" id="btnBuscar" type="button" onclick="listarRangoRegistro()">
+                                    <i class="fas fa-search fa-sm"></i>
+                                </button>
+                            </div>
+                            &nbsp;&nbsp;&nbsp;
+                            <!--<a  class="btn btn-doctorino brd-20 " href="profecional_add.html"  aria-expanded="false">
+                              Agregar </a>-->
+                              <button id="btnPdf"  class="btn btn-outline-danger d-grid ">
+                                <span class="d-flex align-items-center justify-content-center text-nowrap">
+                                  <i class="icon-base ri ri-file-pdf-fill icon-16px scaleX-n1-rtl me-2"></i>
+                                  Descargar
+                                </span>
+                              </button>
+
+                        </div>
+                        <div id="estadoProceso" role="status" aria-live="polite" style="display:none;width:100%;padding:5px 2px 0;font-size:12px;line-height:1.35;color:#526273;white-space:normal;"></div>
+              
+      </div>
+    </div>
+
+<!--MENU SUPERIOR DE PERFIL DE USUARIO-->
+      <ul class="navbar-nav flex-row align-items-center ms-auto">
+
+        
+        
+        <!-- Style Switcher -->
+        <li class="nav-item dropdown-style-switcher dropdown me-1 me-xl-0">
+          <a class="nav-link btn btn-text-secondary rounded-pill btn-icon dropdown-toggle hide-arrow waves-effect waves-light" href="javascript:void(0);" data-bs-toggle="dropdown">
+            <i class="ri-22px ri-sun-line"></i>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end dropdown-styles">
+            <li>
+              <a class="dropdown-item waves-effect active" onclick="def()" href="javascript:void(0);" data-theme="light">
+                <span class="align-middle"><i class="ri-sun-line ri-22px me-3"></i>Claro</span>
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item waves-effect" href="javascript:void(0);" data-theme="dark">
+                <span class="align-middle"><i class="ri-moon-clear-line ri-22px me-3"></i>Oscuro</span>
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item waves-effect" href="javascript:void(0);" data-theme="system">
+                <span class="align-middle"><i class="ri-computer-line ri-22px me-3"></i>Sistema</span>
+              </a>
+            </li>
+          </ul>
+        </li>
+        <!-- / Style Switcher-->
+        
+        <!-- Quick links  -->
+          <li class="nav-item dropdown-shortcuts navbar-dropdown dropdown me-1 me-xl-0">
+            <a class="nav-link btn btn-text-secondary rounded-pill btn-icon dropdown-toggle hide-arrow waves-effect waves-light" href="javascript:void(0);" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+              <i class="ri-star-smile-line ri-22px"></i>
+            </a>
+            <div class="dropdown-menu dropdown-menu-end py-0">
+              <div class="dropdown-menu-header border-bottom py-50">
+                <div class="dropdown-header d-flex align-items-center py-2">
+                  <h6 class="mb-0 me-auto">Principales</h6>
+                  <a href="javascript:void(0)" class="btn btn-text-secondary rounded-pill btn-icon dropdown-shortcuts-add text-heading waves-effect waves-light" data-bs-toggle="tooltip" data-bs-placement="top" aria-label="Add shortcuts" data-bs-original-title="Add shortcuts"><i class="ri-add-line ri-24px"></i></a>
+                </div>
+              </div>
+              <div class="dropdown-shortcuts-list scrollable-container ps">
+                <div class="row row-bordered overflow-visible g-0">
+                  <div class="dropdown-shortcuts-item col">
+                    <span class="dropdown-shortcuts-icon rounded-circle mb-3">
+                      <i class="ri-pie-chart-2-line ri-26px text-heading"></i>
+                    </span>
+                    <a href="panelprincipal.html" class="stretched-link">Panel</a>
+                    <small class="mb-0">Resumen del sistema</small>
+                  </div>
+                  <div class="dropdown-shortcuts-item col">
+                    <span class="dropdown-shortcuts-icon rounded-circle mb-3">
+                      <i class="ri-file-text-line ri-26px text-heading"></i>
+                    </span>
+                    <a href="panelservicios.html" class="stretched-link">Servicios</a>
+                    <small class="mb-0">Solicitudes y asignaciones</small>
+                  </div>
+                </div>
+                <div class="row row-bordered overflow-visible g-0">
+                  <div class="dropdown-shortcuts-item col">
+                    <span class="dropdown-shortcuts-icon rounded-circle mb-3">
+                      <i class="ri-user-line ri-26px text-heading"></i>
+                    </span>
+                    <a href="addPaciente.html" class="stretched-link">Pacientes</a>
+                    <small class="mb-0">Gestión de pacientes</small>
+                  </div>
+                  <div class="dropdown-shortcuts-item col">
+                    <span class="dropdown-shortcuts-icon rounded-circle mb-3">
+                      <i class="ri-computer-line ri-26px text-heading"></i>
+                    </span>
+                    <a href="roles.html" class="stretched-link">Gestion de roles</a>
+                    <small class="mb-0">Permisos</small>
+                  </div>
+                </div>
+                <div class="row row-bordered overflow-visible g-0">
+                 
+                  <div class="dropdown-shortcuts-item col">
+                    <span class="dropdown-shortcuts-icon rounded-circle mb-3">
+                      <i class="ri-settings-4-line ri-26px text-heading"></i>
+                    </span>
+                    <a href="addempresa.html" class="stretched-link">Ajustes</a>
+                    <small class="mb-0">Account Settings</small>
+                  </div>
+                  <div class="dropdown-shortcuts-item col">
+                    <span class="dropdown-shortcuts-icon rounded-circle mb-3">
+                      <i class="ri-tv-2-line ri-26px text-heading"></i>
+                    </span>
+                    <a href="alertas.html" class="stretched-link">Alertas</a>
+                    <small class="mb-0">Useful Popups</small>
+                  </div>
+                </div>
+             
+              <div class="ps__rail-x" style="left: 0px; bottom: 0px;"><div class="ps__thumb-x" tabindex="0" style="left: 0px; width: 0px;"></div></div><div class="ps__rail-y" style="top: 0px; right: 0px;"><div class="ps__thumb-y" tabindex="0" style="top: 0px; height: 0px;"></div></div></div>
+            </div>
+          </li>
+          <!-- Quick links -->
+
+        <!-- NOTIFICACIONES -->
+        <li class="nav-item dropdown-notifications navbar-dropdown dropdown me-4 me-xl-1">
+          <a class="nav-link btn btn-text-secondary rounded-pill btn-icon dropdown-toggle hide-arrow waves-effect waves-light" href="javascript:void(0);" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+            <i class="ri-notification-2-line ri-22px"></i>
+            <span class="position-absolute top-0 start-50 translate-middle-y badge badge-dot bg-danger mt-2 border"></span>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end py-0">
+            <li class="dropdown-menu-header border-bottom py-50">
+              <div class="dropdown-header d-flex align-items-center py-2">
+                <h6 class="mb-0 me-auto">Notificaciones</h6>
+                <div class="d-flex align-items-center">
+                  <span class="badge rounded-pill bg-label-primary fs-xsmall me-2">8 nuevas</span>
+                  <a href="javascript:void(0)" class="btn btn-text-secondary rounded-pill btn-icon dropdown-notifications-all waves-effect waves-light" data-bs-toggle="tooltip" data-bs-placement="top" aria-label="Mark all as read" data-bs-original-title="Mark all as read"><i class="ri-mail-open-line text-heading ri-20px"></i></a>
+                </div>
+              </div>
+            </li>
+            <li class="dropdown-notifications-list scrollable-container ps">
+              <ul class="list-group list-group-flush">
+          <li class="list-group-item list-group-item-action dropdown-notifications-item waves-effect">
+            <div class="d-flex">
+              <div class="flex-shrink-0 me-3">
+                <div class="avatar">
+                  <img src="/img/amelia.svg" alt="" class="rounded-circle">
+                </div>
+              </div>
+              <div class="flex-grow-1">
+                <h6 class="small mb-1">Notificacion de prueba 🎉</h6>
+                <small class="mb-1 d-block text-body">Descripción de la notificación</small>
+                <small class="text-muted">20/02/2026</small>
+              </div>
+              <div class="flex-shrink-0 dropdown-notifications-actions">
+                <a href="javascript:void(0)" class="dropdown-notifications-read"><span class="badge badge-dot"></span></a>
+                <a href="javascript:void(0)" class="dropdown-notifications-archive"><span class="ri-close-line ri-20px"></span></a>
+              </div>
+            </div>
+          </li>
+
+        </ul>
+            <div class="ps__rail-x" style="left: 0px; bottom: 0px;"><div class="ps__thumb-x" tabindex="0" style="left: 0px; width: 0px;"></div></div><div class="ps__rail-y" style="top: 0px; right: 0px;"><div class="ps__thumb-y" tabindex="0" style="top: 0px; height: 0px;"></div></div></li>
+            <li class="border-top">
+              <div class="d-grid p-4">
+                <a class="btn btn-primary btn-sm d-flex waves-effect waves-light" href="javascript:void(0);">
+                  <small class="align-middle">Ver todas las notificaciones</small>
+                </a>
+              </div>
+            </li>
+          </ul>
+        </li>
+        <!--/ Notification -->
+
+        <!-- User -->
+        <li class="nav-item navbar-dropdown dropdown-user dropdown">
+          <a class="nav-link dropdown-toggle hide-arrow" href="javascript:void(0);" data-bs-toggle="dropdown">
+            <div class="avatar avatar-online">
+              <img src="img/avatar.png" alt="" class="rounded-circle">
+            </div>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li>
+              <a class="dropdown-item waves-effect" href="addempresa.html">
+                <div class="d-flex">
+                  <div class="flex-shrink-0 me-2">
+                    <div class="avatar avatar-online">
+                      <img src="img/avatar.png" alt="" class="rounded-circle">
+                    </div>
+                  </div>
+                  <div class="flex-grow-1">
+                    <span class="fw-medium d-block small" id="lblNameUser">Arturo Morales Villavicencio</span>
+                    <small class="text-muted">Usuario</small>
+                  </div>
+                </div>
+              </a>
+            </li>
+            <li>
+              <div class="dropdown-divider"></div>
+            </li>
+            <li>
+              <a class="dropdown-item waves-effect" href="perfiladmin.html">
+                <i class="ri-user-3-line ri-22px me-3"></i><span class="align-middle">Mi Perfil</span>
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item waves-effect" href="addempresa.html">
+                <i class="ri-settings-4-line ri-22px me-3"></i><span class="align-middle">Ajustes</span>
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item waves-effect" href="facturacion.html">
+                <span class="d-flex align-items-center align-middle">
+                  <i class="flex-shrink-0 ri-file-text-line ri-22px me-3"></i>
+                  <span class="flex-grow-1 align-middle">Facturación</span>
+                  <!--<span class="flex-shrink-0 badge badge-center rounded-pill bg-danger">4</span>-->
+                </span>
+              </a>
+            </li>
+            <li>
+              <div class="dropdown-divider"></div>
+            </li>
+          
+       
+            <li>
+              <div class="d-grid px-4 pt-2 pb-1">
+                <a class="btn btn-sm btn-danger d-flex waves-effect waves-light" href="#" onclick="cerrar()">
+                  <small class="align-middle">Cerrar sesión</small>
+                  <i class="ri-logout-box-r-line ms-2 ri-16px"></i>
+                </a>
+              </div>
+            </li>
+          </ul>
+        </li>
+        <!--/ User -->
+        
+
+
+      </ul>
+    </div>
+
+  
+
+</nav>
+
+<!-- / Navbar -->
+
+    
+
+    <!-- Content wrapper -->
+  <div class="content-wrapper">
+        <!-- Content -->
+       
+
+        <div class="flex-grow-1 container-p-y container-fluid">
+          
+  <div class="row invoice-preview">
+    <!-- Invoice -->
+    <div class="col-xl-12 col-md-8 col-12 mb-md-0 mb-6">
+      <div >
+        
+        <!--AQUI VA LA HOJA -->
+        <div >
+    <div class="sheet-container" id="plantillaHoja">
+
+        <!-- ENCABEZADO -->
+        <div class="row mb-4" style="margin-bottom: -1rem !important;">
+            <div class="col-3">
+              <center>
+              <img src="" id="imgProveedor" style="margin-top: -25px;" class="logo" >
+              </center>
+              <h5 class="fw-bold">BITÁCORA DE ENFERMERÍA</h5>
+            </div>
+            <div class="col-9 ">
+                <table class="table table-bordered table-small mt-2" style="font-size: 16px!important;">
+                  <tr>
+                    <td colspan="2"><b>FECHA: <span id="lblFechaHoja"></span></b></td>
+                    <td colspan="2"><b>TURNO:</b></td>
+                    <td><b>DIURNO</b></td>
+                    <td style="text-align: center;color:blue;font-weight: bold;"></td>
+                    <td><b>NOCTURNO</b></td>
+                    <td style="text-align: center;color:blue;font-weight: bold;">&nbsp;</td>
+                  </tr>
+                  <tr>
+                    <td colspan="2"><b>NOMBRE DEL PACIENTE:</b></td>
+                    <td colspan="6"><span style="text-align: center;color:blue;font-weight: bold;" id="lblNombrePaciente"></span></td>
+                  </tr>
+                  <tr>
+                    <td><b>EDAD:</b></td>
+                    <td style="text-align: center;"><span style="text-align: center;color:blue;font-weight: bold;" id="lblEdadPaciente"></span></td>
+                    <td><b>SEXO:</b></td>
+                    <td><span style="text-align: center;color:blue;font-weight: bold;" id="lblGeneroPaciente"></span></td>
+                    <td colspan="4"><b>FECHA DE NACIMIENTO:</b> <span style="text-align: center;color:blue;font-weight: bold;" id="lblFechaNacimientoPaciente"></span></td>
+                  </tr>
+                  <tr>
+                    <td><b>DOMICILIO:</b></td>
+                    <td colspan="7"><span style="text-align: center;color:blue;font-weight: bold;" id="lblDomicilioPaciente"></span></td>
+                  </tr>
+                  <tr>
+                    <td><b>DIAGNOSTICO:</b></td>
+                    <td colspan="7"><span style="text-align: center;color:blue;font-weight: bold;" id="lblDiagnostico"></span></td>
+                  </tr>
+                  <tr>
+                    <td><b>ALERGIAS:</b></td>
+                    <td colspan="7"><span style="text-align: center;color:blue;font-weight: bold;" id="lblAlergias"></span></td>
+                  </tr>
+                </table>
+            </div>
+        </div>
+
+       
+
+
+   <!-- Control de Líquidos -->
+  <div class="card mb-3">
+
+   
+
+      <div class="scroll-container">
+          <div id="gridWrap" class="grid-wrap">
+              <center><div id="grid" class="grid"></div></center>
+              <canvas id="overlay" class="overlay-canvas"></canvas>
+          </div>
+          <div id="extras" class="grid extras"></div>
+          <table class="table table-bordered table-small mt-2">
+            <tbody>
+              <tr>
+                    <td style="width: 142px; text-align: center;"><b>LIQUIDOS PARENTERALES Y HEMODERIVADOS</b></td>
+                    <td style="width: 50%;"><span style="text-align: center;color:blue;font-weight: bold;" id="lblParenteralesHemoderivadosMatutino"></span></td>
+                    <td style="width: 50%;"><span style="text-align: center;color:blue;font-weight: bold;" id="lblParenteralesHemoderivadosVespertino"></span></td>
+                </tr>
+                <tr>
+                    <td style="width: 142px; text-align: center;"><b>DIETA</b></td>
+                    <td style="width: 50%;"><span style="text-align: center;color:blue;font-weight: bold;" id="lblDietaMatutino">Normal</span></td>
+                    <td style="width: 50%;"><sapn style="text-align: center;color:blue;font-weight: bold;" id="lblDietaVespertino"></sapn></td>
+                </tr>
+            </tbody>
+          </table>
+
+      </div>
+    
+   
+  </div>
+
+    <!-- MEDICAMENTOS -->
+<div id="tablaMedicacion"></div>
+
+    
+
+
+    
+          <!-- Tratamientos -->
+   
+        <table class="table table-bordered table-small mt-2">
+            <thead class="table-light">
+                <tr>
+                    <th colspan="5" style="text-align: center;">Tratamientos / Nebulizaciones</th>
+              
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>&ensp;</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>&ensp;</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>&ensp;</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>&ensp;</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+            </tbody>
+        </table>
+
+         <!-- Procedimientos Invasivos -->
+        <table class="table table-bordered table-small mt-2">
+
+            <thead class="table-light">
+                <tr>
+                    <th colspan="12" style="text-align: center;">Procedimientos Invasivos(Señala cual tiene)</th>
+              
+                </tr>
+            </thead>
+
+            <tr>
+                <th>CATETER PERIFÉRICO</th>
+                <th>&nbsp;</th>
+                <th>CALIBRE</th>
+                <th>PICC</th>
+                <th colspan="4">FECHA DE INSTALACIÓN</th>
+                <th colspan="3">CURACIÓN</th>
+                <th>PERMEABLE</th>
+            </tr>
+
+            <tr>
+                <td>CVC</td>
+                <td>&nbsp;</td>
+                <td>PORTH A CATH</td>
+                <td></td>
+                <th>No. DE AGUJA</th>
+                <th>RETORNO</th>
+                <th>SI</th>
+                <th>NO</th>
+                <th>EN USO</th>
+                <th>SI</th>
+                <th>NO</th>
+                <th>FECHA DE HEPARINIZACIÓN</th>
+            </tr>
+
+            <tr>
+                <td>SONDA NASO / OROGÁSTRICA</td>
+                <td>&nbsp;</td>
+                <td>F INST / F INST</td>
+                <td>CALIBRE</td>
+                <td colspan="8">OBSERVACIÓN:</td>
+            </tr>
+
+            <tr>
+                <td>SONDA FOLEY</td>
+                <td>&nbsp;</td>
+                <td>CURACIÓN F</td>
+                <td>CALIBRE</td>
+                <td colspan="8">OBSERVACIÓN:</td>
+            </tr>
+
+            <tr>
+                <td>TRAQUEOSTOMÍA</td>
+                <td></td>
+                <td>INST F / INST</td>
+                <td>CALIBRE</td>
+                <td colspan="8">OBSERVACIÓN:</td>
+            </tr>
+
+            <tr>
+                <td>COLOSTOMÍAS</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>CALIBRE</td>
+                <td colspan="8">OBSERVACIÓN:</td>
+            </tr>
+
+            <tr>
+                <td>GASTROSTOMÍA</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>CALIBRE</td>
+                <td colspan="8">OBSERVACIÓN:</td>
+            </tr>
+
+        </table>
+
+
+
+<div class="salto-pdf"></div>
+
+<div id="tablaLiquidos"></div>
+
+
+
+
+  <div class="row">
+
+  <!-- Valoración de Enfermería -->
+  <div class="col-5">
+    <div class="card mb-5">
+   
+      <br>
+        <table  class="table table-bordered table-small mt-2">
+           
+          <thead>
+            <tr>
+                    <th colspan="4" style="text-align: center;">Valoración de Enfermería</th>
+              
+                </tr>
+     
+          </thead>
+          
+
+          <tbody>
+
+    <!-- ========================================= -->
+    <!-- ESTADO DE CONCIENCIA -->
+    <!-- ========================================= -->
+
+    <tr>
+        <th colspan="4" style="text-align:center">
+            ESTADO DE CONCIENCIA
+        </th>
+    </tr>
+
+    <tr>
+        <td>T/D</td>
+        <td class="celdaValoracion" id="tdConcienteMatutino">CONSCIENTE</td>
+        <td class="celdaValoracion" id="tdInconcienteMatutino">INCONSCIENTE</td>
+        <td class="celdaValoracion" id="tdSedadoMatutino">SEDADO</td>
+    </tr>
+
+    <tr>
+        <td>T/N</td>
+        <td class="celdaValoracion" id="tdConcienteVespertino">CONSCIENTE</td>
+        <td class="celdaValoracion" id="tdInconcienteVespertino">INCONSCIENTE</td>
+        <td class="celdaValoracion" id="tdSedadoVespertino">SEDADO</td>
+    </tr>
+
+    <!-- ========================================= -->
+    <!-- POSICION -->
+    <!-- ========================================= -->
+
+    <tr>
+        <th colspan="4" style="text-align:center">
+            POSICIÓN
+        </th>
+    </tr>
+    <tr>
+        <td>T/D</td>
+        <td class="celdaValoracion" id="tdFowlerMatutino">FOWLER</td>
+        <td class="celdaValoracion" id="tdSemifowlerMatutino">SEMIFOWLER</td>
+        <td class="celdaValoracion" id="tdOtroMatutino">OTRO</td>
+    </tr>
+    <tr>
+        <td>T/N</td>
+        <td class="celdaValoracion" id="tdFowlerVespertino">FOWLER</td>
+        <td class="celdaValoracion" id="tdSemifowlerVespertino">SEMIFOWLER</td>
+        <td class="celdaValoracion" id="tdOtroVespertino">OTRO</td>
+    </tr>
+    <!-- ========================================= -->
+    <!-- RIESGO DE CAIDAS -->
+    <!-- ========================================= -->
+    <tr>
+        <th colspan="4" style="text-align:center">
+            RIESGO DE CAIDAS
+        </th>
+    </tr>
+    <tr>
+        <td>T/D</td>
+        <td class="celdaValoracion" id="tdBajoMatutino">BAJO</td>
+        <td class="celdaValoracion" id="tdMedioMatutino">MEDIO</td>
+        <td class="celdaValoracion" id="tdAltoMatutino">ALTO</td>
+    </tr>
+    <tr>
+        <td>T/N</td>
+        <td class="celdaValoracion" id="tdBajoVespertino">BAJO</td>
+        <td class="celdaValoracion" id="tdMedioVespertino">MEDIO</td>
+        <td class="celdaValoracion" id="tdAltoVespertino">ALTO</td>
+    </tr>
+    <!-- ========================================= -->
+    <!-- OXIGENO -->
+    <!-- ========================================= -->
+    <tr>
+        <th colspan="4" style="text-align:center">
+            INTERVENCIONES DE OXIGENO
+        </th>
+    </tr>
+
+    <tr>
+        <td rowspan="2">T/D</td>
+        <td class="celdaValoracion" id="tdCipapMatutino">CI-PAP</td>
+        <td class="celdaValoracion" id="tdPuntaMatutino">PUNTA</td>
+        <td class="celdaValoracion" id="tdPalmoMatutino">PALMO</td>
+    </tr>
+    <tr>
+        <td class="celdaValoracion" id="tdBipapMatutino">BI-PAP</td>
+        <td class="celdaValoracion" id="tdMascarillaMatutino">MASCARILLA</td>
+        <td class="celdaValoracion" id="tdVentiladorMatutino">VENTILADOR</td>
+    </tr>
+    <tr>
+        <td rowspan="2">T/N</td>
+        <td class="celdaValoracion" id="tdCipapVespertino">CI-PAP</td>
+        <td class="celdaValoracion" id="tdPuntaVespertino">PUNTA</td>
+        <td class="celdaValoracion" id="tdPalmoVespertino">PALMO</td>
+    </tr>
+    <tr>
+        <td class="celdaValoracion" id="tdBipapVespertino">BI-PAP</td>
+        <td class="celdaValoracion" id="tdMascarillaVespertino">MASCARILLA</td>
+        <td class="celdaValoracion" id="tdVentiladorVespertino">VENTILADOR</td>
+    </tr>
+    <!-- ========================================= -->
+    <!-- HIGIENE -->
+    <!-- ========================================= -->
+    <tr>
+        <th colspan="4" style="text-align:center">
+            HIGIENE
+        </th>
+    </tr>
+    <tr>
+        <td>T/D</td>
+        <td class="celdaValoracion" id="tdRegaderaMatutino">REGADERA</td>
+        <td class="celdaValoracion" id="tdEsponjaMatutino">ESPONJA</td>
+        <td class="celdaValoracion" id="tdOtroMatutino">OTRO</td>
+    </tr>
+    <tr>
+        <td>T/N</td>
+        <td class="celdaValoracion" id="tdRegaderaVespertino">REGADERA</td>
+        <td class="celdaValoracion" id="tdEsponjaVespertino">ESPONJA</td>
+        <td class="celdaValoracion" id="tdOtroVespertino">OTRO</td>
+    </tr>
+    <!-- ========================================= -->
+    <!-- REPOSO -->
+    <!-- ========================================= -->
+    <tr>
+        <th colspan="4" style="text-align:center">
+            REPOSO Y SUEÑO
+        </th>
+    </tr>
+    <tr>
+        <td>T/D</td>
+        <td class="celdaValoracion" id="tdInsomnioMatutino">INSOMNIO</td>
+        <td class="celdaValoracion" id="tdFisiologicoMatutino">FISIOLOGICO</td>
+        <td class="celdaValoracion" id="tdInducidoMatutino">INDUCIDO</td>
+    </tr>
+    <tr>
+        <td>T/N</td>
+        <td class="celdaValoracion" id="tdInsomnioVespertino">INSOMNIO</td>
+        <td class="celdaValoracion" id="tdFisiologicoVespertino">FISIOLOGICO</td>
+        <td class="celdaValoracion" id="tdInducidoVespertino">INDUCIDO</td>
+    </tr>
+    <!-- ========================================= -->
+    <!-- AUTOESTIMA -->
+    <!-- ========================================= -->
+    <tr>
+        <th colspan="4" style="text-align:center">
+            AUTOESTIMA
+        </th>
+    </tr>
+    <tr>
+        <td>T/D</td>
+        <td class="celdaValoracion" id="tdCooperadorMatutino">COOPERADOR</td>
+        <td class="celdaValoracion" id="tdDeprimidoMatutino">DEPRIMIDO</td>
+        <td class="celdaValoracion" id="tdOtroMatutino">OTRO</td>
+    </tr>
+    <tr>
+        <td>T/N</td>
+        <td class="celdaValoracion" id="tdCooperadorVespertino">COOPERADOR</td>
+        <td class="celdaValoracion" id="tdDeprimidoVespertino">DEPRIMIDO</td>
+        <td class="celdaValoracion" id="tdOtroVespertino">OTRO</td>
+    </tr>
+    <!-- ========================================= -->
+    <!-- COMUNICACION -->
+    <!-- ========================================= -->
+    <tr>
+        <th colspan="4" style="text-align:center">
+            COMUNICACIÓN
+        </th>
+    </tr>
+
+    <tr>
+        <td rowspan="2">T/D</td>
+        <td class="celdaValoracion" id="tdClaroMatutino">HABLA CLARO</td>
+        <td class="celdaValoracion" id="tdConfundidoMatutino">CONFUNDIDO</td>
+        <td class="celdaValoracion" id="tdAuditivoMatutino">APAR AUDITIVO</td>
+    </tr>
+    <tr>
+        <td id="tdAfasicoMatutino">AFASICO</td>
+        <td colspan="2" id="tdOtroComMatutino">OTRO</td>
+    </tr>
+
+    <tr>
+        <td rowspan="2">T/N</td>
+        <td class="celdaValoracion" id="tdClaroVespertino">HABLA CLARO</td>
+        <td class="celdaValoracion" id="tdConfundidoVespertino">CONFUNDIDO</td>
+        <td class="celdaValoracion" id="tdAuditivoVespertino">APAR AUDITIVO</td>
+    </tr>
+    <tr>
+        <td id="tdAfasicoVespertino">AFASICO</td>
+        <td colspan="2" id="tdOtroComVespertino">OTRO</td>
+    </tr>
+    <!-- ========================================= -->
+    <!-- TERAPIA -->
+    <!-- ========================================= -->
+    <tr>
+        <th colspan="4" style="text-align:center">
+            TERAPIA OCUPACIONAL
+        </th>
+    </tr>
+    <tr>
+        <td>T/D</td>
+        <td colspan="3" id="tdTerapiaMatutino">
+            CUAL:
+            <span style="color:blue;font-weight: bold;" id="lblTerapiaMatutino"></span>
+        </td>
+    </tr>
+    <tr>
+        <td>T/N</td>
+        <td colspan="3" id="tdTerapiaVespertino">
+            CUAL:
+            <span style="color:blue;font-weight: bold;" id="lblTerapiaVespertino"></span>
+        </td>
+    </tr>
+
+</tbody>
+
+
+          <tbody  id="divNombreFirmaProfesionales">
+            <tr >
+              <td colspan="4">
+                <textarea name="" style="width: 100%; border: none;" id=""></textarea>
+              </td>
+            </tr>
+            <tr>
+              <td colspan="4" style="text-align: center;">NOMBRE Y FIRMA ENFERMERO TURNO DIURNO</td>
+            </tr>
+
+            <tr >
+              <td colspan="4">
+                <textarea name="" style="width: 100%; border: none;" id=""></textarea>
+              </td>
+            </tr>
+            <tr>
+              <td colspan="4" style="text-align: center;">NOMBRE Y FIRMA ENFERMERO TURNO NOCTURNO</td>
+            </tr>
+
+            </tbody >
+
+        </table>
+    
+      
+    </div>
+  </div>
+
+  <!-- Reporte de Enfermería -->
+  <div class="col-7">
+    <div class="card mb-3">
+      <br>
+        <table  class="table table-bordered table-small mt-2">
+          <thead>
+            <tr>
+                <th colspan="4" style="text-align: center;">REPORTE DE ENFERMERIA DIARIO</th>
+            </tr>
+          </thead>
+        </table>
+        <div id="txtReporteEnfermeria" style="width: 100%; height: 900px; border: 1px solid #000; padding: 10px; text-align:justify;"></div>
+        <!--<textarea class="form-control" id="txtReporteEnfermeria" style="border-color: #000;" rows="46"></textarea>-->
+    </div>
+  </div>
+
+  
+
+</div>
+
+
+
+  <!-- Tratamientos -->
+        <table class="pie-clinico">
+            <tbody>
+                <tr>
+                    <td style="text-align: justify; vertical-align: bottom; font-size: 13px;">
+                    Este registro clínico fue emitido mediante el sistema Amelia®.
+                    Su información se encuentra protegida, forma parte del expediente clínico del paciente y conserva 
+                    plena validez conforme a las políticas internas de documentación. En caso de incidencias o 
+                    uso indebido de la información, es importante comunicarse con el proveedor que le brindó el 
+                    servicio de enfermería. Si tiene alguna duda u opinión, envíenos un correo a: demo@example.invalid
+                    </td>
+                    <td>&ensp;&ensp;</td>
+                    <td style="text-align: center;">
+                      <img src="/img/qr.png" width="100px" style="display: none;">
+                      <img src="data:image/png;base64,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" width="200px">
+                    </td>
+                   
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+        <!--AQUI FINALIZA LA HOJA-->
+
+      </div>
+    </div>
+    <!-- /Invoice -->
+
+    <!-- Invoice Actions 
+    <div class="col-xl-2 col-md-4 col-12 invoice-actions">
+      <div class="card">
+        <div class="card-body">
+          <button class="btn btn-primary d-grid w-100 mb-4 waves-effect waves-light" data-bs-toggle="offcanvas" data-bs-target="#sendInvoiceOffcanvas">
+            <span class="d-flex align-items-center justify-content-center text-nowrap"><i class="icon-base ri ri-send-plane-line icon-16px scaleX-n1-rtl me-2"></i>Enviar por correo</span>
+          </button>
+          <button id="btnPdfInterno" class="btn btn-outline-danger d-grid w-100 mb-4 waves-effect">
+            <span class="d-flex align-items-center justify-content-center text-nowrap"><i class="icon-base ri ri-file-pdf-fill icon-16px scaleX-n1-rtl me-2"></i>Descargar</span>
+          </button>
+          <div class="d-flex mb-4" style="display: none;">
+            <a class="btn btn-outline-secondary d-grid w-100 me-4 waves-effect" target="_blank" href="./app-invoice-print.html"> Print </a>
+            <a href="./app-invoice-edit.html" class="btn btn-outline-secondary d-grid w-100 waves-effect"> Edit </a>
+          </div>
+          <button class="btn btn-success d-grid w-100 waves-effect waves-light" data-bs-toggle="offcanvas" data-bs-target="#addPaymentOffcanvas">
+            <span class="d-flex align-items-center justify-content-center text-nowrap"><i class="icon-base ri ri-money-dollar-circle-line icon-16px scaleX-n1-rtl me-2"></i>Add Payment</span>
+          </button>
+        </div>
+      </div>
+    </div>-->
+    <!-- /Invoice Actions -->
+  </div>
+
+  <!-- Offcanvas -->
+  <!-- Send Invoice Sidebar -->
+<div class="offcanvas offcanvas-end" id="sendInvoiceOffcanvas" aria-hidden="true">
+  <div class="offcanvas-header border-bottom">
+    <h5 class="offcanvas-title">Send Invoice</h5>
+    <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body flex-grow-1">
+    <form>
+      <div class="form-floating form-floating-outline mb-5">
+        <input type="text" class="form-control" id="invoice-from" value="shelbyComapny@email.com" placeholder="company@email.com">
+        <label for="invoice-from">From</label>
+      </div>
+      <div class="form-floating form-floating-outline mb-5">
+        <input type="text" class="form-control" id="invoice-to" value="qConsolidated@email.com" placeholder="company@email.com">
+        <label for="invoice-to">To</label>
+      </div>
+      <div class="form-floating form-floating-outline mb-5">
+        <input type="text" class="form-control" id="invoice-subject" value="Invoice of purchased Admin Templates" placeholder="Invoice regarding goods">
+        <label for="invoice-subject">Subject</label>
+      </div>
+      <div class="form-floating form-floating-outline mb-5">
+        <textarea class="form-control" name="invoice-message" id="invoice-message" style="height: 190px;">          Dear Queen Consolidated, Thank you for your business, always a pleasure to work with you! We have generated a new invoice in the amount of $95.59 We would appreciate payment of this invoice by 05/11/2021</textarea>
+        <label for="invoice-message">Message</label>
+      </div>
+      <div class="mb-5">
+        <span class="badge bg-label-primary rounded-pill">
+          <i class="icon-base ri ri-links-line icon-14px me-1"></i>
+          <span class="align-middle">Invoice Attached</span>
+        </span>
+      </div>
+      <div class="mb-4 d-flex flex-wrap">
+        <button type="button" class="btn btn-primary me-4 waves-effect waves-light" data-bs-dismiss="offcanvas">Send</button>
+        <button type="button" class="btn btn-outline-secondary waves-effect" data-bs-dismiss="offcanvas">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+<!-- /Send Invoice Sidebar -->
+
+  <!-- Add Payment Sidebar -->
+<div class="offcanvas offcanvas-end" id="addPaymentOffcanvas" aria-hidden="true">
+  <div class="offcanvas-header border-bottom">
+    <h5 class="offcanvas-title">Add Payment</h5>
+    <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body flex-grow-1">
+    <div class="d-flex justify-content-between bg-lighter p-2 mb-5">
+      <p class="mb-0">Invoice Balance:</p>
+      <p class="fw-medium mb-0">$5000.00</p>
+    </div>
+    <form>
+      <div class="input-group input-group-merge mb-5">
+        <span class="input-group-text">$</span>
+        <div class="form-floating form-floating-outline">
+          <input type="text" id="invoiceAmount" name="invoiceAmount" class="form-control invoice-amount" placeholder="100">
+          <label for="invoiceAmount">Payment Amount</label>
+        </div>
+      </div>
+      <div class="form-floating form-floating-outline mb-5">
+        <div class="flatpickr-wrapper"><input id="payment-date" class="form-control invoice-date flatpickr-input" type="text" readonly="readonly"><div class="flatpickr-calendar animate static" tabindex="-1"><div class="flatpickr-months"><span class="flatpickr-prev-month"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 17 17"><g></g><path d="M5.207 8.471l7.146 7.147-0.707 0.707-7.853-7.854 7.854-7.853 0.707 0.707-7.147 7.146z"></path></svg></span><div class="flatpickr-month"><div class="flatpickr-current-month"><span class="cur-month">December </span><div class="numInputWrapper"><input class="numInput cur-year" type="number" tabindex="-1" aria-label="Year"><span class="arrowUp"></span><span class="arrowDown"></span></div></div></div><span class="flatpickr-next-month"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 17 17"><g></g><path d="M13.207 8.472l-7.854 7.854-0.707-0.707 7.146-7.146-7.146-7.148 0.707-0.707 7.854 7.854z"></path></svg></span></div><div class="flatpickr-innerContainer"><div class="flatpickr-rContainer"><div class="flatpickr-weekdays"><div class="flatpickr-weekdaycontainer">
+      <span class="flatpickr-weekday">
+        Sun</span><span class="flatpickr-weekday">Mon</span><span class="flatpickr-weekday">Tue</span><span class="flatpickr-weekday">Wed</span><span class="flatpickr-weekday">Thu</span><span class="flatpickr-weekday">Fri</span><span class="flatpickr-weekday">Sat
+      </span>
+      </div></div><div class="flatpickr-days" tabindex="-1"><div class="dayContainer"><span class="flatpickr-day prevMonthDay" aria-label="November 30, 2025" tabindex="-1">30</span><span class="flatpickr-day" aria-label="December 1, 2025" tabindex="-1">1</span><span class="flatpickr-day" aria-label="December 2, 2025" tabindex="-1">2</span><span class="flatpickr-day" aria-label="December 3, 2025" tabindex="-1">3</span><span class="flatpickr-day" aria-label="December 4, 2025" tabindex="-1">4</span><span class="flatpickr-day" aria-label="December 5, 2025" tabindex="-1">5</span><span class="flatpickr-day" aria-label="December 6, 2025" tabindex="-1">6</span><span class="flatpickr-day" aria-label="December 7, 2025" tabindex="-1">7</span><span class="flatpickr-day" aria-label="December 8, 2025" tabindex="-1">8</span><span class="flatpickr-day" aria-label="December 9, 2025" tabindex="-1">9</span><span class="flatpickr-day" aria-label="December 10, 2025" tabindex="-1">10</span><span class="flatpickr-day" aria-label="December 11, 2025" tabindex="-1">11</span><span class="flatpickr-day today selected" aria-label="December 12, 2025" aria-current="date" tabindex="-1">12</span><span class="flatpickr-day" aria-label="December 13, 2025" tabindex="-1">13</span><span class="flatpickr-day" aria-label="December 14, 2025" tabindex="-1">14</span><span class="flatpickr-day" aria-label="December 15, 2025" tabindex="-1">15</span><span class="flatpickr-day" aria-label="December 16, 2025" tabindex="-1">16</span><span class="flatpickr-day" aria-label="December 17, 2025" tabindex="-1">17</span><span class="flatpickr-day" aria-label="December 18, 2025" tabindex="-1">18</span><span class="flatpickr-day" aria-label="December 19, 2025" tabindex="-1">19</span><span class="flatpickr-day" aria-label="December 20, 2025" tabindex="-1">20</span><span class="flatpickr-day" aria-label="December 21, 2025" tabindex="-1">21</span><span class="flatpickr-day" aria-label="December 22, 2025" tabindex="-1">22</span><span class="flatpickr-day" aria-label="December 23, 2025" tabindex="-1">23</span><span class="flatpickr-day" aria-label="December 24, 2025" tabindex="-1">24</span><span class="flatpickr-day" aria-label="December 25, 2025" tabindex="-1">25</span><span class="flatpickr-day" aria-label="December 26, 2025" tabindex="-1">26</span><span class="flatpickr-day" aria-label="December 27, 2025" tabindex="-1">27</span><span class="flatpickr-day" aria-label="December 28, 2025" tabindex="-1">28</span><span class="flatpickr-day" aria-label="December 29, 2025" tabindex="-1">29</span><span class="flatpickr-day" aria-label="December 30, 2025" tabindex="-1">30</span><span class="flatpickr-day" aria-label="December 31, 2025" tabindex="-1">31</span><span class="flatpickr-day nextMonthDay" aria-label="January 1, 2026" tabindex="-1">1</span><span class="flatpickr-day nextMonthDay" aria-label="January 2, 2026" tabindex="-1">2</span><span class="flatpickr-day nextMonthDay" aria-label="January 3, 2026" tabindex="-1">3</span><span class="flatpickr-day nextMonthDay" aria-label="January 4, 2026" tabindex="-1">4</span><span class="flatpickr-day nextMonthDay" aria-label="January 5, 2026" tabindex="-1">5</span><span class="flatpickr-day nextMonthDay" aria-label="January 6, 2026" tabindex="-1">6</span><span class="flatpickr-day nextMonthDay" aria-label="January 7, 2026" tabindex="-1">7</span><span class="flatpickr-day nextMonthDay" aria-label="January 8, 2026" tabindex="-1">8</span><span class="flatpickr-day nextMonthDay" aria-label="January 9, 2026" tabindex="-1">9</span><span class="flatpickr-day nextMonthDay" aria-label="January 10, 2026" tabindex="-1">10</span></div></div></div></div></div></div>
+        <label for="payment-date">Payment Date</label>
+      </div>
+      <div class="form-floating form-floating-outline mb-5">
+        <select class="form-select" id="payment-method">
+          <option value="" selected="" disabled="">Select payment method</option>
+          <option value="Cash">Cash</option>
+          <option value="Bank Transfer">Bank Transfer</option>
+          <option value="Debit Card">Debit Card</option>
+          <option value="Credit Card">Credit Card</option>
+          <option value="Paypal">Paypal</option>
+        </select>
+        <label for="payment-method">Payment Method</label>
+      </div>
+      <div class="form-floating form-floating-outline mb-5">
+        <textarea class="form-control" id="payment-note" style="height: 62px;"></textarea>
+        <label for="payment-note">Internal Payment Note</label>
+      </div>
+      <div class="d-flex flex-wrap">
+        <button type="button" class="btn btn-primary me-4 waves-effect waves-light" data-bs-dismiss="offcanvas">Send</button>
+        <button type="button" class="btn btn-outline-secondary waves-effect" data-bs-dismiss="offcanvas">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+<!-- /Add Payment Sidebar -->
+
+  <!-- /Offcanvas -->
+
+        </div>
+
+
+
+        <!-- / Content -->
+          <!-- Footer -->
+          <footer class="content-footer footer bg-footer-theme">
+          <div class="container-xxl">
+            <div class="footer-container d-flex align-items-center justify-content-between py-4 flex-md-row flex-column">
+              <div class="text-body mb-2 mb-md-0">
+                © <script>
+                document.write(new Date().getFullYear())
+
+                </script> 
+                <span class="text-danger"> by <a href="/" target="_blank" class="footer-link"><i class="tf-icons ri-heart-fill"></i></span>Amelia</a>
+              </div>
+              <div class="d-none d-lg-inline-block">
+                
+                <a href="/" class="footer-link me-4" target="_blank">Licencia</a>
+                <a href="/politica.html" target="_blank" class="footer-link me-4">Política de privacidad</a>
+                
+                <!--<a href="https://demos.pixinvent.com/materialize-html-admin-template/documentation/" target="_blank" class="footer-link me-4">Documentation</a>-->
+                
+                
+                <a href="soporte.html" target="_blank" class="footer-link d-none d-sm-inline-block">Soporte</a>
+                
+              </div>
+            </div>
+          </div>
+          </footer>
+          <!-- / Footer -->
+        <div class="content-backdrop fade"></div>
+  </div>
+      <!-- Content wrapper -->
+
+
+
+    </div>
+    <!-- / Layout page -->
+  </div>
+
+  
+  
+  <!-- Overlay -->
+  <div class="layout-overlay layout-menu-toggle"></div>
+  
+  
+  <!-- Drag Target Area To SlideIn Menu On Small Screens -->
+  <div class="drag-target" style="touch-action: pan-y; user-select: none; -webkit-user-drag: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"></div>
+  
+</div>
+<!-- / Layout wrapper -->
+
+
+
+
+
+
+<!-- Core JS -->
+<!-- build:js assets/vendor/js/core.js -->
+<script src="js/jquery.js"></script>
+<script src="js/popper.js"></script>
+<script src="js/bootstrap.js"></script>
+<script src="js/node-waves.js"></script>
+<script src="js/perfect-scrollbar.js"></script>
+<script src="js/hammer.js"></script>
+
+<script src="js/typeahead.js"></script>
+<script src="js/menu.js"></script>
+
+
+
+<!-- endbuild -->
+
+<!-- Vendors JS -->
+<!-- Main JS -->
+<script src="js/main.js"></script>
+<script src="dashboard/js/interfaz/menu-amelia.js?v=2"></script>
+<script src="dashboard/js/vue.js"></script>
+<script src="dashboard/js/interfaz/menu-amelia.js?v=2"></script>
+<script src="dashboard/js/interfaz/qrcode.min.js"></script>
+<script src="/js/jquery-3.7.1.min.js"></script>
+<script src="/dashboard/vendor/datatables/jquery.dataTables.min.js"></script>
+<script src="/dashboard/vendor/datatables/dataTables.bootstrap4.min.js"></script>
+                        
+
+  <script>
+
+
+window.addEventListener("load", async () => {
+
+    const params =
+        new URLSearchParams(
+            window.location.search
+        );
+
+    if (
+        params.get("Resumen") === "1"
+    ) {
+
+        setTimeout(async () => {
+
+            await generarVistaPrevia();
+
+        }, 1500);
+
+    }
+
+});
+    
+
+    var soapiedata = "";
+
+$(document).ready(function () {
+   const hoy = new Date();
+
+const fecha =
+    hoy.getFullYear() + "-" +
+    String(hoy.getMonth() + 1).padStart(2, '0') + "-" +
+    String(hoy.getDate()).padStart(2, '0');
+
+$("#txtFechaInicio").val(fecha);
+    $("#txtFechaFin").val(fecha);
+    $("#txtFecha").val(fecha);
+    document.getElementById("imgProveedor").src = localStorage.getItem("imgProveedor");
+    listarRangoRegistro();
+});
+
+
+let hojasGeneradas = [];
+
+function fechaLocalDesdeISO(iso) {
+    const p = iso.split("-").map(Number);
+    return new Date(p[0], p[1] - 1, p[2], 12, 0, 0);
+}
+function formatoFechaISO(fecha) {
+    return fecha.getFullYear() + "-" + String(fecha.getMonth()+1).padStart(2,"0") + "-" + String(fecha.getDate()).padStart(2,"0");
+}
+
+function clonarHojaParaVista(fecha) {
+    const original = document.getElementById("plantillaHoja");
+    const clon = original.cloneNode(true);
+    clon.removeAttribute("id");
+    clon.style.display = "block";
+    clon.style.width = "1300px";
+    clon.style.height = "auto";
+    clon.style.maxWidth = "none";
+    clon.style.margin = "0 auto";
+
+    // Copia valores actuales de controles que cloneNode no conserva siempre.
+    const origenControles = original.querySelectorAll("input, textarea, select");
+    const clonControles = clon.querySelectorAll("input, textarea, select");
+    origenControles.forEach((control, i) => {
+        const destino = clonControles[i];
+        if (!destino) return;
+        if (control.tagName === "SELECT") destino.selectedIndex = control.selectedIndex;
+        else if (control.type === "checkbox" || control.type === "radio") destino.checked = control.checked;
+        else destino.value = control.value;
+    });
+
+    // Copia el dibujo de canvas a una imagen para que se vea en la vista HTML.
+    const canvasOriginal = original.querySelector("#overlay");
+    const canvasClon = clon.querySelector("#overlay");
+    if (canvasOriginal && canvasClon) {
+        try {
+            const imagen = document.createElement("img");
+            imagen.src = canvasOriginal.toDataURL("image/png");
+            imagen.alt = "Gráfica de signos vitales";
+            imagen.className = canvasClon.className;
+            imagen.setAttribute("style", canvasClon.getAttribute("style") || "");
+            imagen.style.width = canvasOriginal.offsetWidth + "px";
+            imagen.style.height = canvasOriginal.offsetHeight + "px";
+            canvasClon.replaceWith(imagen);
+        } catch (e) { console.warn("No se pudo copiar la gráfica para la vista HTML", e); }
+    }
+
+    // cloneNode conserva las fuentes de las imágenes existentes en la plantilla.
+    return { fecha, elemento: clon };
+}
+
+async function listarRangoRegistro() {
+    const inicio = document.getElementById("txtFechaInicio").value;
+    const fin = document.getElementById("txtFechaFin").value;
+    if (!inicio || !fin) return alert("Selecciona la fecha inicial y la fecha final.");
+    if (inicio > fin) return alert("La fecha inicial no puede ser posterior a la fecha final.");
+
+    const fechaInicio = fechaLocalDesdeISO(inicio);
+    const fechaFin = fechaLocalDesdeISO(fin);
+    const cantidad = Math.round((fechaFin - fechaInicio) / 86400000) + 1;
+    if (cantidad > 31) return alert("Selecciona un periodo máximo de 31 días por consulta.");
+
+    const plantilla = document.getElementById("plantillaHoja");
+    if (!plantilla) return alert("No se encontró la plantilla de la hoja clínica.");
+
+    let visor = document.getElementById("hojasVista");
+    if (!visor) {
+        visor = document.createElement("div");
+        visor.id = "hojasVista";
+        plantilla.parentNode.insertBefore(visor, plantilla.nextSibling);
+    }
+    const estado = document.getElementById("estadoProceso");
+    const btnBuscar = document.getElementById("btnBuscar");
+    const botonesPdf = Array.from(document.querySelectorAll('[id="btnPdf"]'));
+    const textoBuscarOriginal = btnBuscar ? btnBuscar.innerHTML : "";
+    const textosPdfOriginales = botonesPdf.map(b => b.innerHTML);
+
+    visor.innerHTML = "";
+    visor.style.display = cantidad === 1 ? "none" : "block";
+    plantilla.style.display = "block";
+    hojasGeneradas = [];
+
+    const mostrarEstado = (mensaje, tipo = "normal") => {
+        if (!estado) return;
+        estado.style.display = mensaje ? "block" : "none";
+        estado.style.color = tipo === "error" ? "#b42318" : tipo === "success" ? "#18794e" : "#526273";
+        estado.textContent = mensaje;
+    };
+
+    if (btnBuscar) { btnBuscar.disabled = true; btnBuscar.innerHTML = "Preparando..."; }
+    botonesPdf.forEach(b => { b.disabled = true; b.title = "Primero prepara el periodo"; });
+
+    try {
+        let indice = 0;
+        for (let fecha = new Date(fechaInicio); fecha <= fechaFin; fecha.setDate(fecha.getDate() + 1)) {
+            indice++;
+            const iso = formatoFechaISO(fecha);
+            if (btnBuscar) btnBuscar.innerHTML = "Preparando " + indice + "/" + cantidad;
+            mostrarEstado("Preparando registro " + indice + " de " + cantidad + " · " + iso + "…");
+            await new Promise(resolve => requestAnimationFrame(resolve));
+
+            const yaEstaEnPlantilla = window.__rangoFechaCompleta === iso &&
+                (($("#lblFechaHoja").text() || "").trim() === iso);
+            if (!yaEstaEnPlantilla) {
+                $("#txtFecha").val(iso);
+                const carga = await listarSignosRegistro(true);
+                if (!carga || !carga.ok) {
+                    const apartados = carga && carga.errores ? carga.errores.join(", ") : "consultas del registro";
+                    throw new Error("No se completaron " + apartados + " para " + iso + ".");
+                }
+                window.__rangoFechaCompleta = iso;
+            }
+
+            if (cantidad === 1) {
+                hojasGeneradas.push({ fecha: iso, elemento: plantilla });
+            } else {
+                const registro = clonarHojaParaVista(iso);
+                hojasGeneradas.push(registro);
+                const paginaVista = document.createElement("div");
+                paginaVista.className = "hoja-vista-pagina";
+                const titulo = document.createElement("div");
+                titulo.className = "hoja-vista-titulo";
+                titulo.textContent = "Registro del " + iso;
+                paginaVista.appendChild(titulo);
+                paginaVista.appendChild(registro.elemento);
+                visor.appendChild(paginaVista);
+                if (indice === 1) visor.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+            mostrarEstado("Registro " + indice + " de " + cantidad + " preparado · " + iso + " ✓");
+            await new Promise(resolve => requestAnimationFrame(resolve));
+        }
+
+        if (cantidad > 1) plantilla.style.display = "none";
+        botonesPdf.forEach(b => { b.disabled = false; b.title = "Descargar PDF"; });
+        mostrarEstado((cantidad === 1 ? "Registro listo" : cantidad + " registros listos") + " · PDF de " + (cantidad * 2) + " páginas disponible.", "success");
+        if (typeof msgToast === "function") msgToast("success", cantidad === 1 ? "Registro listo" : cantidad + " registros listos");
+    } catch (error) {
+        console.error("Error preparando el periodo clínico:", error);
+        hojasGeneradas = [];
+        visor.innerHTML = "";
+        visor.style.display = "none";
+        plantilla.style.display = "block";
+        botonesPdf.forEach(b => { b.disabled = true; b.title = "Primero prepara el periodo"; });
+        mostrarEstado("No se pudo completar el periodo: " + error.message, "error");
+        alert("No se pudo preparar el registro clínico.\n\n" + error.message);
+    } finally {
+        if (btnBuscar) {
+            btnBuscar.disabled = false;
+            btnBuscar.innerHTML = textoBuscarOriginal || '<i class="fas fa-search fa-sm"></i>';
+            btnBuscar.title = "Buscar periodo";
+        }
+        botonesPdf.forEach((b, i) => { if (b.innerHTML.indexOf("Descargar") >= 0 || textosPdfOriginales[i]) {
+            if (!b.disabled) b.innerHTML = textosPdfOriginales[i];
+        }});
+    }
+}
+
+
+async function descargarPDFMultiple() {
+    if (!hojasGeneradas.length) {
+        alert("Primero pulsa Buscar para preparar el periodo clínico.");
+        return;
+    }
+    if (!window.jspdf || !window.jspdf.jsPDF) {
+        alert("No se pudo cargar la librería PDF. Recarga la página e inténtalo de nuevo.");
+        return;
+    }
+
+    const botonesPdf = Array.from(document.querySelectorAll('[id="btnPdf"]'));
+    const btnBuscar = document.getElementById("btnBuscar");
+    const estado = document.getElementById("estadoProceso");
+    const textosPdfOriginales = botonesPdf.map(b => b.innerHTML);
+    const textoBuscarOriginal = btnBuscar ? btnBuscar.innerHTML : "";
+    const mostrarEstado = (mensaje, tipo = "normal") => {
+        if (!estado) return;
+        estado.style.display = mensaje ? "block" : "none";
+        estado.style.color = tipo === "error" ? "#b42318" : tipo === "success" ? "#18794e" : "#526273";
+        estado.textContent = mensaje;
+    };
+
+    botonesPdf.forEach(b => { b.disabled = true; });
+    if (btnBuscar) btnBuscar.disabled = true;
+    document.body.classList.add("modo-pdf");
+
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "letter", compress: true });
+    const anchoPagina = 215.9;
+    const altoPagina = 279.4;
+    const margen = 4;
+    const anchoUtil = anchoPagina - margen * 2;
+    let paginaAgregada = false;
+
+    function recortarCanvas(origen, y, alto) {
+        const recorte = document.createElement("canvas");
+        recorte.width = origen.width;
+        recorte.height = Math.max(1, Math.min(alto, origen.height - y));
+        const contexto = recorte.getContext("2d");
+        contexto.fillStyle = "#ffffff";
+        contexto.fillRect(0, 0, recorte.width, recorte.height);
+        contexto.drawImage(origen, 0, y, origen.width, recorte.height, 0, 0, origen.width, recorte.height);
+        return recorte;
+    }
+
+    function canvasAJpeg(canvas, calidad = 0.88) {
+        const datos = canvas.toDataURL("image/jpeg", calidad);
+        canvas.width = 1;
+        canvas.height = 1;
+        return datos;
+    }
+
+    try {
+        for (let i = 0; i < hojasGeneradas.length; i++) {
+            const registro = hojasGeneradas[i];
+            const hoja = registro.elemento;
+            botonesPdf.forEach(b => { b.innerHTML = "PDF " + (i + 1) + "/" + hojasGeneradas.length; });
+            mostrarEstado("Generando PDF · registro " + (i + 1) + " de " + hojasGeneradas.length + " · " + registro.fecha + "…");
+            await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+
+            const anchoOriginal = hoja.style.width;
+            const altoOriginal = hoja.style.height;
+            const reporte = hoja.querySelector("#txtReporteEnfermeria");
+            const alturaReporteOriginal = reporte ? reporte.style.height : "";
+            const overflowReporteOriginal = reporte ? reporte.style.overflow : "";
+            const canvasGrafica = hoja.querySelector("canvas#overlay");
+            const displayCanvasOriginal = canvasGrafica ? canvasGrafica.style.display : "";
+            let imagenGraficaTemporal = null;
+
+            try {
+                hoja.style.width = "1300px";
+                hoja.style.height = "auto";
+                if (reporte) {
+                    reporte.style.height = "520px";
+                    reporte.style.overflow = "hidden";
+                }
+
+                // Solo las hojas que todavía contienen el canvas vivo necesitan este reemplazo.
+                if (canvasGrafica) {
+                    imagenGraficaTemporal = document.createElement("img");
+                    imagenGraficaTemporal.src = canvasGrafica.toDataURL("image/png");
+                    imagenGraficaTemporal.style.position = "absolute";
+                    imagenGraficaTemporal.style.left = canvasGrafica.offsetLeft + "px";
+                    imagenGraficaTemporal.style.top = canvasGrafica.offsetTop + "px";
+                    imagenGraficaTemporal.style.width = canvasGrafica.offsetWidth + "px";
+                    imagenGraficaTemporal.style.height = canvasGrafica.offsetHeight + "px";
+                    imagenGraficaTemporal.style.pointerEvents = "none";
+                    canvasGrafica.parentNode.appendChild(imagenGraficaTemporal);
+                    canvasGrafica.style.display = "none";
+                }
+
+                await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+                const marcador = hoja.querySelector(".salto-pdf");
+                const pie = hoja.querySelector(".pie-clinico") || Array.from(hoja.querySelectorAll("table")).find(t =>
+                    (t.innerText || "").includes("Este registro clínico fue emitido mediante el sistema Amelia")
+                );
+                if (!marcador) throw new Error("No se encontró el separador de la segunda página en " + registro.fecha + ".");
+                if (!pie) throw new Error("No se encontró el pie institucional en " + registro.fecha + ".");
+
+                // Una sola captura rasterizada por registro. El pie y las dos páginas se recortan de ella.
+                const canvasCompleto = await html2canvas(hoja, {
+                    scale: 1.15,
+                    useCORS: true,
+                    allowTaint: true,
+                    backgroundColor: "#ffffff",
+                    windowWidth: 1300,
+                    windowHeight: hoja.scrollHeight,
+                    width: hoja.scrollWidth,
+                    height: hoja.scrollHeight,
+                    scrollX: 0,
+                    scrollY: 0,
+                    logging: false
+                });
+
+                const hojaRect = hoja.getBoundingClientRect();
+                const marcadorRect = marcador.getBoundingClientRect();
+                const pieRect = pie.getBoundingClientRect();
+                const factor = canvasCompleto.width / Math.max(1, hoja.scrollWidth);
+                const corteCSS = Math.max(1, marcadorRect.top - hojaRect.top);
+                const inicioPagina2CSS = Math.max(corteCSS, marcadorRect.bottom - hojaRect.top);
+                const inicioPieCSS = Math.max(inicioPagina2CSS + 1, pieRect.top - hojaRect.top);
+                const pxCorte = Math.max(1, Math.min(canvasCompleto.height - 1, Math.round(corteCSS * factor)));
+                const pxInicioPagina2 = Math.max(pxCorte, Math.min(canvasCompleto.height - 1, Math.round(inicioPagina2CSS * factor)));
+                const pxInicioPie = Math.max(pxInicioPagina2 + 1, Math.min(canvasCompleto.height - 1, Math.round(inicioPieCSS * factor)));
+                const pxAltoPie = Math.max(1, Math.min(canvasCompleto.height - pxInicioPie, Math.round(pieRect.height * factor)));
+
+                const pagina1 = recortarCanvas(canvasCompleto, 0, pxCorte);
+                const contenidoPagina2 = recortarCanvas(canvasCompleto, pxInicioPagina2, Math.max(1, pxInicioPie - pxInicioPagina2));
+                const piePagina2 = recortarCanvas(canvasCompleto, pxInicioPie, pxAltoPie);
+                // Guarda proporciones antes de liberar los lienzos para reducir memoria.
+                const proporcionPie = piePagina2.width / Math.max(1, piePagina2.height);
+                const proporcionContenido = contenidoPagina2.width / Math.max(1, contenidoPagina2.height);
+                canvasCompleto.width = 1;
+                canvasCompleto.height = 1;
+
+                const imagenPagina1 = canvasAJpeg(pagina1, 0.88);
+                const imagenContenido2 = canvasAJpeg(contenidoPagina2, 0.88);
+                const imagenPie2 = canvasAJpeg(piePagina2, 0.9);
+
+                if (paginaAgregada) pdf.addPage("letter", "portrait");
+                pdf.addImage(imagenPagina1, "JPEG", margen, margen, anchoUtil, altoPagina - margen * 2, undefined, "FAST");
+                paginaAgregada = true;
+
+                pdf.addPage("letter", "portrait");
+                const gapPie = 3;
+                const pieAncho = anchoUtil;
+                const pieAlto = Math.min(18, pieAncho / Math.max(1, proporcionPie));
+                const pieX = margen;
+                const pieY = altoPagina - margen - pieAlto;
+
+                // Usa el ancho imprimible completo siempre que el contenido quepa.
+                const altoDisponible = pieY - gapPie - margen;
+                let contenidoAncho = anchoUtil;
+                let contenidoAlto = contenidoAncho / proporcionContenido;
+                if (contenidoAlto > altoDisponible) {
+                    contenidoAlto = altoDisponible;
+                    contenidoAncho = contenidoAlto * proporcionContenido;
+                }
+                const contenidoX = margen + (anchoUtil - contenidoAncho) / 2;
+                pdf.addImage(imagenContenido2, "JPEG", contenidoX, margen, contenidoAncho, contenidoAlto, undefined, "FAST");
+                pdf.addImage(imagenPie2, "JPEG", pieX, pieY, pieAncho, pieAlto, undefined, "FAST");
+            } finally {
+                if (canvasGrafica) {
+                    canvasGrafica.style.display = displayCanvasOriginal;
+                    if (typeof drawAll === "function") drawAll();
+                }
+                if (imagenGraficaTemporal) imagenGraficaTemporal.remove();
+                hoja.style.width = anchoOriginal;
+                hoja.style.height = altoOriginal;
+                if (reporte) {
+                    reporte.style.height = alturaReporteOriginal;
+                    reporte.style.overflow = overflowReporteOriginal;
+                }
+            }
+            await new Promise(resolve => requestAnimationFrame(resolve));
+        }
+
+        const inicio = document.getElementById("txtFechaInicio").value;
+        const fin = document.getElementById("txtFechaFin").value;
+        mostrarEstado("PDF terminado · " + hojasGeneradas.length + " registros · " + (hojasGeneradas.length * 2) + " páginas. Descargando…", "success");
+        pdf.save("HojaDeRegistro_" + inicio + "_a_" + fin + ".pdf");
+        if (typeof msgToast === "function") msgToast("success", "PDF generado correctamente");
+        mostrarEstado("PDF listo · " + hojasGeneradas.length + " registros · " + (hojasGeneradas.length * 2) + " páginas.", "success");
+    } catch (error) {
+        console.error("Error al generar PDF:", error);
+        mostrarEstado("No se pudo generar el PDF: " + error.message, "error");
+        alert("No se pudo completar el PDF.\n\n" + error.message);
+    } finally {
+        document.body.classList.remove("modo-pdf");
+        botonesPdf.forEach((b, i) => {
+            b.disabled = false;
+            b.innerHTML = textosPdfOriginales[i];
+        });
+        if (btnBuscar) {
+            btnBuscar.disabled = false;
+            btnBuscar.innerHTML = textoBuscarOriginal;
+        }
+    }
+}
+
+document.querySelectorAll('[id="btnPdf"]').forEach(boton => {
+    if (boton.dataset.pdfMultipleBound === "1") return;
+    boton.dataset.pdfMultipleBound = "1";
+    boton.addEventListener("click", descargarPDFMultiple);
+});
+
+async function generarVistaPrevia() {
+
+    document.body.classList.add("modo-pdf");
+
+    window.scrollTo(0, 0);
+
+    const hoja = document.querySelector(".sheet-container");
+
+    const alturaOriginal = hoja.style.height;
+    const anchoOriginal = hoja.style.width;
+
+    hoja.style.width = "1300px";
+    hoja.style.height = hoja.scrollHeight + "px";
+
+    let canvasGrafica = document.getElementById("overlay");
+    let imgTemporal = null;
+
+    if (canvasGrafica) {
+
+        const imgGrafica =
+            canvasGrafica.toDataURL("image/png");
+
+        imgTemporal =
+            document.createElement("img");
+
+        imgTemporal.src = imgGrafica;
+
+        imgTemporal.style.position = "absolute";
+        imgTemporal.style.left =
+            canvasGrafica.offsetLeft + "px";
+
+        imgTemporal.style.top =
+            canvasGrafica.offsetTop + "px";
+
+        imgTemporal.style.width =
+            canvasGrafica.offsetWidth + "px";
+
+        imgTemporal.style.height =
+            canvasGrafica.offsetHeight + "px";
+
+        canvasGrafica.parentNode.appendChild(
+            imgTemporal
+        );
+
+        canvasGrafica.style.display = "none";
+    }
+
+    try {
+
+        const canvas =
+            await html2canvas(hoja, {
+                scale: 1.2, // mucho menos memoria
+                useCORS: true,
+                allowTaint: true,
+                windowWidth: hoja.scrollWidth,
+                windowHeight: hoja.scrollHeight,
+                height: hoja.scrollHeight
+            });
+
+        const imagen =
+            canvas.toDataURL(
+                "image/jpeg",
+                0.60
+            );
+
+        document.querySelector(
+            ".sheet-container"
+        ).style.display = "none";
+
+        document.getElementById(
+            "imgResumen"
+        ).src = imagen;
+
+        document.getElementById(
+            "visorResumen"
+        ).style.display = "block";
+
+    }
+    finally {
+
+        if (canvasGrafica) {
+
+            canvasGrafica.style.display = "";
+
+            if (
+                typeof drawAll === "function"
+            ) {
+                drawAll();
+            }
+        }
+
+        if (imgTemporal) {
+            imgTemporal.remove();
+        }
+
+        hoja.style.height =
+            alturaOriginal;
+
+        hoja.style.width =
+            anchoOriginal;
+
+        document.body.classList.remove(
+            "modo-pdf"
+        );
+    }
+}
+
+
+
+</script>
+
+
+<script>
+
+function llenarGrafica(datosGrafica, datosExt){
+
+const escalaFC = [170,160,150,140,130,120,110,100,90,80,70,60,50];
+const escalaFR = [36,32,30,28,26,24,22,20,18,16,14,12,10];
+const escalaT  = [52,50,48,46,44,42,40,38,36,34,32,30,28];
+const columnasHoras = [];
+for (let h=8; h<=24; h++) columnasHoras.push(h);
+for (let h=1; h<=7; h++) columnasHoras.push(h);
+const grid = document.getElementById("grid");
+grid.innerHTML = `
+    <div class="cell header" style="background:blue; color:#fff">FC</div>
+    <div class="cell header" style="background:green; color:#fff">FR</div>
+    <div class="cell header" style="background:red; color:#fff">T°</div>
+    ${columnasHoras.map(h => `<div class="cell header">${h}</div>`).join("")}
+`;
+const totalFilas = Math.max(escalaFC.length, escalaFR.length, escalaT.length);
+for (let i=0; i<totalFilas; i++) {
+    grid.innerHTML += `
+        <div class="cell">${escalaFC[i] ?? ""}</div>
+        <div class="cell">${escalaFR[i] ?? ""}</div>
+        <div class="cell">${escalaT[i]  ?? ""}</div>
+        ${columnasHoras.map(()=>`<div class="cell"></div>`).join("")}
+    `;
+}
+const overlay = document.getElementById("overlay");
+const gridWrap = document.getElementById("gridWrap");
+function fitCanvas() {
+    const box = gridWrap.getBoundingClientRect();
+    overlay.width  = box.width;
+    overlay.height = box.height;
+    overlay.style.width  = box.width + "px";
+    overlay.style.height = box.height + "px";
+
+    gridWrap.style.borderColor = "#000";
+}
+fitCanvas();
+function getMetrics() {
+    const colWidth = 40;
+    const leftWidth = 40*3;
+    const rowHeight = 22;
+    return { colWidth, leftWidth, rowHeight };
+}
+
+
+function getMetrics() {
+
+    const cell = document.querySelector("#grid .cell");
+
+    const rowHeight = cell.offsetHeight;
+    const colWidth = cell.offsetWidth;
+
+    const leftWidth = colWidth * 3;
+
+    return { colWidth, leftWidth, rowHeight };
+}
+
+function yFromScale(valor, escala){
+
+    const { rowHeight } = getMetrics();
+
+    let idx = escala.indexOf(valor);
+
+    if(idx === -1){
+        let cercano = escala.reduce((prev, curr)=>
+            Math.abs(curr - valor) < Math.abs(prev - valor) ? curr : prev
+        );
+        idx = escala.indexOf(cercano);
+    }
+
+    const headerOffset = rowHeight; // fila del encabezado
+
+    return headerOffset + (idx * rowHeight) + rowHeight/2;
+}
+
+
+function yFC(fc){
+    return yFromScale(fc, escalaFC);
+}
+
+function yFR(fr){
+    return yFromScale(fr, escalaFR);
+}
+
+function yT(t){
+    return yFromScale(t, escalaT);
+}
+
+
+
+
+function xHora(h) {
+
+const m = getMetrics();
+
+h = Number(h);
+
+if(h === 0){
+    h = 24;
+}
+
+const colIndex = columnasHoras.indexOf(h);
+
+return m.leftWidth + colIndex * m.colWidth + m.colWidth / 2;
+}
+
+
+
+
+const datos = datosGrafica;
+
+function dibujarSerie(ctx, arr, color, mapY) {
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    arr.forEach((p, i) => {
+        const x = xHora(p.hora);
+        const y = mapY(p);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+    arr.forEach(p => {
+        const x = xHora(p.hora);
+        const y = mapY(p);
+        ctx.beginPath();
+        ctx.arc(x, y, 4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.font = "12px Arial";
+        ctx.fillStyle = color;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "bottom";
+        ctx.fillText(p.y, x, y - 6);  // ajustar -6 px sobre el punto
+    });
+}
+function drawAll() {
+    const ctx = overlay.getContext("2d");
+    ctx.clearRect(0,0,overlay.width,overlay.height);
+
+    /*
+    dibujarSerie(ctx, datos.map(d=>({hora:d.hora, y:d.fc})), "blue",  p => yFromScale(p.y, escalaFC));
+    dibujarSerie(ctx, datos.map(d=>({hora:d.hora, y:d.fr})), "green", p => yFromScale(p.y, escalaFR));
+    dibujarSerie(ctx, datos.map(d=>({hora:d.hora, y:d.temp})), "red", p => yFromScale(p.y, escalaT));
+    */
+
+    //ESTA CORRECION PARA LOS SIGNOS DE LA GRAFICA APLICAR A LA TABLA INFERIOR
+
+    dibujarSerie(ctx, datos
+    .map(d => ({
+        hora: d.hora,
+        y: (d.fc === "null" || d.fc === null) ? null : Number(d.fc)
+    }))
+    .filter(p => p.y !== null && !isNaN(p.y)),
+"blue",  p => yFromScale(p.y, escalaFC));
+
+dibujarSerie(ctx, datos
+    .map(d => ({
+        hora: d.hora,
+        y: (d.fr === "null" || d.fr === null) ? null : Number(d.fr)
+    }))
+    .filter(p => p.y !== null && !isNaN(p.y)),
+"green", p => yFromScale(p.y, escalaFR));
+
+dibujarSerie(ctx, datos
+    .map(d => ({
+        hora: d.hora,
+        y: (d.temp === "null" || d.temp === null) ? null : Number(d.temp)
+    }))
+    .filter(p => p.y !== null && !isNaN(p.y)),
+"red", p => yFromScale(p.y, escalaT));
+
+
+}
+drawAll();
+const extras = document.getElementById("extras");
+const datosExtras = datosExt;
+function crearFilaExtra(titulo, valores) {
+    let html = `<div class="title-cell">${titulo}</div>`;
+    for (let i = 0; i < 24; i++) {
+        html += `<div class="extras-cell">${valores[i] || ""}</div>`;
+    }
+    return html;
+}
+extras.innerHTML = `
+    ${crearFilaExtra("T/A",   datosExtras.TA)}
+    ${crearFilaExtra("SpO₂",  datosExtras.SpO2)}
+    ${crearFilaExtra("Glucosa",  datosExtras.DxTx)}
+`;
+}
+
+function listarSignosRegistro(silencioso = false) {
+    return new Promise((resolve, reject) => {
+        soapie = "";
+        if (!silencioso && typeof msgToast === "function") msgToast("cargando", "Cargando");
+
+        const params = new URLSearchParams(window.location.search);
+        const idu = params.get("idServicio");
+        const fecha = $("#txtFecha").val();
+        const idActual = String(idu || "");
+
+        if (window.__amahCacheIdServicio !== idActual) {
+            window.__amahCacheIdServicio = idActual;
+            window.__amahPacienteCargado = false;
+            window.__amahAlergiasCargadas = false;
+        }
+
+        $.ajax({
+            type: "GET",
+            
+            timeout: 20000,url: cn + "SelecionarSignosVitalesRegistro&id=" + idu + "&Filtro=btnFiltroSignos&FechaIni=" + fecha + "&FechaFin=" + fecha,
+            success: function (result) {
+                try {
+                    soapie = soapie + result;
+                    const textoJSON = String(result || "[]").split("<")[0].trim() || "[]";
+                    const signos = JSON.parse(textoJSON);
+                    $("#lblFechaHoja").text(fecha);
+
+                    const tareas = [];
+                    const agregarTarea = (nombre, promesa, alExito) => {
+                        if (!promesa || typeof promesa.then !== "function") {
+                            tareas.push({ nombre, promesa: Promise.resolve().then(alExito) });
+                            return;
+                        }
+                        tareas.push({ nombre, promesa: Promise.resolve(promesa).then(() => {
+                            if (alExito) alExito();
+                        }) });
+                    };
+
+                    if (!window.__amahPacienteCargado) {
+                        agregarTarea("datos del paciente", info(idu), () => { window.__amahPacienteCargado = true; });
+                    }
+                    if (!window.__amahAlergiasCargadas) {
+                        agregarTarea("alergias", listarAlergias(idu), () => { window.__amahAlergiasCargadas = true; });
+                    }
+                    agregarTarea("control de líquidos", listarLiquidosRegistro(idu, fecha, fecha));
+                    agregarTarea("medicación", listarMedicacion(idu));
+                    agregarTarea("reporte de enfermería", seleccionarReporteEnfermeria(idu));
+                    agregarTarea("parenterales y dieta", seleccionarHemoderivadosDieta(idu));
+                    agregarTarea("perfil del paciente", seleccionarPerfilPacienteHoja(idu));
+                    agregarTarea("firmas del servicio", listarInfoServicio());
+
+                    llenarGrafica(transformarDatos(signos), construirExtras(signos));
+
+                    Promise.allSettled(tareas.map(t => t.promesa)).then(resultados => {
+                        const errores = [];
+                        resultados.forEach((r, i) => {
+                            if (r.status === "rejected") {
+                                errores.push(tareas[i].nombre);
+                                console.error("Error cargando " + tareas[i].nombre + " para " + fecha, r.reason);
+                            }
+                        });
+                        requestAnimationFrame(() => requestAnimationFrame(() => resolve({ ok: errores.length === 0, errores, fecha })));
+                    });
+                } catch (error) {
+                    reject(error);
+                }
+            },
+            error: function (xhr, estado, error) {
+                reject(new Error("No se pudieron consultar los signos vitales de " + fecha + ". " + (error || estado || "")));
+            }
+        });
+    });
+}
+
+function transformarDatos(signos) {
+
+    return signos.map(x => {
+
+        let hora = parseInt(x.hora.split(":")[0]);
+
+        return {
+            hora: hora,
+            fc: parseInt(x.frecuenciaCardiaca),
+            fr: parseInt(x.frecuenciaRespiratoria),
+            temp: parseFloat(
+                x.temperatura.toString().replace(",", ".")
+            )
+        };
+
+    });
+
+}
+
+function construirExtras(signos){
+
+   
+
+    const extras = {
+        TA: new Array(24).fill(""),
+        SpO2: new Array(24).fill(""),
+        DxTx: new Array(24).fill(""),
+        Liquidos: [],
+        Dieta: []
+    };
+
+    signos.forEach(x => {
+
+        if(!x.hora) return;
+
+        // obtener solo la hora
+        const hora = parseInt(x.hora.split(":")[0]);
+
+        // tu tabla inicia en 8
+        //const index = hora - 8;
+        let index;
+
+        if(hora >= 8){
+            index = hora - 8;
+        }else{
+            index = hora + 16;
+        }
+
+        if(index >= 0 && index < 24){
+
+          if(x.tensionArterialAlta == "null"){
+            x.tensionArterialAlta = "";
+          }
+          if(x.tensionArterialBaja == "null"){
+            x.tensionArterialBaja = "";
+          }
+          if(x.saturacionOxigeno == "null"){
+            x.saturacionOxigeno = "";
+          }
+          else{
+             x.saturacionOxigeno =  x.saturacionOxigeno; + "%"
+          }
+          if(x.glucosa == "null"){
+            x.glucosa = "";
+          }
+
+            extras.TA[index] =
+                x.tensionArterialAlta + "/" + x.tensionArterialBaja;
+
+            extras.SpO2[index] =
+                x.saturacionOxigeno;
+
+                extras.DxTx[index] =
+                x.glucosa ;
+
+        }
+
+    });
+
+    return extras;
+}
+
+function info(user){
+  $("#loading").show();
+    return $.ajax({
+        type: "GET",
+        
+            timeout: 20000,url: cn + "Infouserapp&User=" + user,
+        success: function (result) {
+          result = result.split("<");
+          result = result[0];
+            var dato = result.split('|');     
+            $("#lblNombrePaciente").text(dato[0] +' '+ dato[1] + ' ' + dato[2]);
+            $("#lblEdadPaciente").text(dato[43]);
+            if(dato[29] == "H"){
+              dato[29] = "Masculino";
+            }else{
+              dato[29] = "Femenino";
+            }
+            $("#lblGeneroPaciente").text(dato[29]);
+            $("#lblFechaNacimientoPaciente").text(dato[30]);
+            $("#lblDomicilioPaciente").text(dato[35]);
+            $("#lblDiagnostico").text(dato[38]);
+           
+
+            /*
+            localStorage.setItem("nombre", dato[0]);  //cambiar
+            localStorage.setItem("emailPaciente", dato[17]);
+            localStorage.setItem("Apellido", dato[1] + ' ' + dato[2]);
+            localStorage.setItem("matricula", dato[12]);  
+            localStorage.setItem("telefono", dato[13]); 
+            localStorage.setItem("semestre", dato[11]); 
+            localStorage.setItem("nss", dato[15]);   
+            localStorage.setItem("carrera", dato[10]); 
+            localStorage.setItem("curp", dato[14]); 
+            //localStorage.setItem("rol", dato[9]);
+            localStorage.setItem("usuario", user);
+            localStorage.setItem("Nombre", dato[0]);
+            localStorage.setItem("iduPaciente", dato[21]);
+            localStorage.setItem("cp", dato[22]);
+            localStorage.setItem("lat", dato[23]);
+            localStorage.setItem("lon", dato[24]);
+            localStorage.setItem("nomcargo", dato[25]);
+            localStorage.setItem("fotoav", dato[26]);
+            localStorage.setItem("cedula", dato[27]);
+            localStorage.setItem("firma", dato[28]);
+            localStorage.setItem("genero", dato[29]);
+            localStorage.setItem("nacimiento", dato[30]);
+            localStorage.setItem("ine", dato[31]);
+            localStorage.setItem("pais", dato[32]);
+            localStorage.setItem("estado", dato[33]);
+            localStorage.setItem("ciudad", dato[34]);
+            localStorage.setItem("direccion", dato[35]);
+            localStorage.setItem("idmedikit", dato[36]);
+            localStorage.setItem("rfc", dato[8]);
+
+            var prog = "100";
+            var cu = localStorage.getItem("curp");
+            var em = localStorage.getItem("email");
+            var cp = localStorage.getItem("cp");
+            var ge = localStorage.getItem("genero");
+            var ine = localStorage.getItem("ine");
+            var na = localStorage.getItem("nacimiento");
+            var rfc = localStorage.getItem("rfc");
+            var n = localStorage.getItem("nombre");
+            var email= localStorage.getItem("email");
+            var ap = localStorage.getItem("Apellido");
+            var tel = localStorage.getItem("telefono"); 
+            var id = localStorage.getItem("iduPaciente");  
+            ap = ap.split(' ');
+            document.getElementById("lblFirstName").value = n;
+            document.getElementById("lblLastName").value = ap[0];
+            document.getElementById("lblMaterno").value = ap[1];
+            document.getElementById("lblEmail").value = email;
+            document.getElementById("lblMobile").value = tel;
+            document.getElementById("lblNombre").innerHTML = "<b>" + n + " " + ap[0] + " " + ap[1] + "</b>";
+            document.getElementById("lblGenero").innerHTML = dato[29];
+            document.getElementById("lblEdad").innerHTML = "Edad: " + "<b>"+ dato[43] + "</b>";
+            document.getElementById("lblId").innerHTML = "ID: <b> cmh_" + id + "</b>";
+            document.getElementById("lblCurp").value = cu;
+            document.getElementById("lblBirthdate").value = na;
+            document.getElementById("lblGender").value = ge;
+            document.getElementById("lblIne").value = ine;
+            document.getElementById("lblRfc").value = rfc;
+            document.getElementById("lblDiagnostico").innerHTML = dato[38];
+            document.getElementById("lblPerfilPaciente").innerHTML = dato[42];
+            document.getElementById("lblEvalDolor").innerHTML = dato[39];
+*/
+
+
+
+        
+  
+  
+        },
+        error: function (jqXmlHttpRequest, textStatus, errorThrown) {   
+        }
+    });
+}
+
+function listarAlergias(idu){
+
+     return $.ajax({
+       type: "GET",
+       
+            timeout: 20000,url: cn + "SelecionarAlergias&id="+idu, 
+        success: function (result) {
+   
+          if(result != "[]"){
+              result = result.split("<");
+              result = result[0];
+              var x = result.replace(/\\r\\n/g, '');   
+              var data = JSON.parse(x);  
+              var html = "";  
+              for (var i = 0; i < data.length; i++) {
+                  if(i > 0){
+                      html += ", ";
+                  }
+                  html += data[i].alergia;
+              }
+              $("#lblAlergias").text(html);
+          } else {
+              $("#lblAlergias").text("");
+          }
+       },
+       error: function (jqXmlHttpRequest, textStatus, errorThrown) {
+       }
+ });
+}
+
+
+function listarLiquidosRegistro(idu, fechaini, fechafin){
+     
+      return $.ajax({
+        type: "GET",
+        
+            timeout: 20000,url: cn + "SelecionarLiquidosRegistro&id="+idu+"&Filtro=btnFiltrosLiquidos&FechaIni="+fechaini+"&FechaFin="+fechafin, 
+          success: function (result) {
+            soapie = soapie + result;
+          if (result != "[]") {
+            result = result.split("<");
+            result = result[0];
+            var x = result.replace(/\\r\\n/g, '');
+            var data = JSON.parse(x);
+            generarTablaLiquidos(data);
+          }
+          else{
+            generarTablaLiquidos([]);
+          }
+        },
+        error: function (jqXmlHttpRequest, textStatus, errorThrown) {
+        }
+  });
+}
+
+function generarTablaLiquidos(data){
+
+    const horas = [];
+    for (let h=8; h<=23; h++) horas.push(h.toString().padStart(2,'0'));
+    for (let h=0; h<=7; h++) horas.push(h.toString().padStart(2,'0'));
+    const ingresos = [
+        {label:"ORAL", id:"oral"},
+        {label:"DIETA", id:"dieta"},
+        {label:"VIA INTRAVENOSA", id:"intravenosa"},
+        {label:"SONDA", id:"sonda"},
+        {label:"NPT", id:"npt"},
+        {label:"HEMODERIVADOS", id:"hemoderivados"},
+        {label:"OTROS", id:"otros"}
+    ];
+
+    const egresos = [
+        {label:"URESIS", id:"uresis"},
+        {label:"EVACUACIÓN", id:"evacuacion"},
+        {label:"SANGRADO", id:"sangrado"},
+        {label:"VOMITO", id:"vomito"},
+        {label:"DRENES", id:"drenes"},
+        {label:"PERD INSENCIBLE", id:"perdinsensible"},
+        {label:"OTROS", id:"otros"}
+    ];
+
+    let html = `<table class="table table-bordered table-small mt-2 table-liquidos">`;
+
+    html += `<thead class="table-light">
+                <tr>
+                    <th colspan="25" style="text-align: center;">CONTROL DE LIQUIDOS</th>
+              
+                </tr>
+            </thead><tr><th>INGRESOS</th>`;
+    horas.forEach(h => html += `<th>${h}</th>`);
+    html += `</tr>`;
+
+    ingresos.forEach(via=>{
+        html += `<tr>`;
+        html += `<th>${via.label}</th>`;
+
+        horas.forEach(h=>{
+            html += `<td style="text-align: center;color:blue;font-weight: bold;" id="ingresos-${via.id}-${h}"></td>`;
+        });
+
+        html += `</tr>`;
+    });
+
+    html += `<tr><th>EGRESOS</th>`;
+    horas.forEach(h => html += `<th>${h}</th>`);
+    html += `</tr>`;
+
+    egresos.forEach(via=>{
+        html += `<tr>`;
+        html += `<th>${via.label}</th>`;
+
+        horas.forEach(h=>{
+            html += `<td style="text-align: center;color:blue;font-weight: bold;" id="egresos-${via.id}-${h}"></td>`;
+        });
+
+        html += `</tr>`;
+    });
+
+    html += `
+<tr>
+<td rowspan="2" style="text-align:center; vertical-align: middle;"">BALANCE POR TURNO</td>
+<td colspan="8" style="text-align: center;color:blue;font-weight: bold;" id="turno1"></td>
+<td colspan="8" style="text-align: center;color:blue;font-weight: bold;" id="turno2"></td>
+<td colspan="8" style="text-align: center;color:blue;font-weight: bold;" id="turno3"></td>
+</tr>
+<tr>
+<th colspan="8" style="text-align: center;color:blue;font-weight: bold;" id="turno1b"></th>
+<th colspan="8" style="text-align: center;color:blue;font-weight: bold;" id="turno2b"></th>
+<th colspan="8" style="text-align: center;color:blue;font-weight: bold;" id="turno3b"></th>
+</tr>
+`;
+
+    html += `</table>`;
+
+    document.getElementById("tablaLiquidos").innerHTML = html;
+
+document.querySelectorAll("#tablaLiquidos td[id]").forEach(td=>{
+    td.innerText = "";
+});
+
+let ingresosTurno = [0,0,0];
+let egresosTurno = [0,0,0];
+
+    // 🔵 pintar datos
+    data.forEach(item => {
+
+    let hora = parseInt(item.hora.substring(0,2));
+
+    let tipo = item.tipo.toLowerCase();
+    let via  = item.via.toLowerCase().replace(/\s/g,'');
+
+    let horaTxt = hora.toString().padStart(2,'0');
+
+    let idCelda = `${tipo}-${via}-${horaTxt}`;
+
+    let celda = document.getElementById(idCelda);
+
+    if(celda){
+
+        let valorActual = parseFloat(celda.innerText || 0);
+        let cantidad = parseFloat(item.cantidad);
+
+        celda.innerText = valorActual + cantidad;
+
+    }
+
+    // determinar turno
+    let turno = 0;
+
+    if(hora >= 8 && hora <= 15) turno = 0;
+    else if(hora >= 16 && hora <= 23) turno = 1;
+    else turno = 2;
+
+    if(tipo === "ingresos")
+        ingresosTurno[turno] += parseFloat(item.cantidad);
+    else
+        egresosTurno[turno] += parseFloat(item.cantidad);
+
+});
+  
+
+  for(let i=0;i<3;i++){
+
+      let balance = ingresosTurno[i] - egresosTurno[i];
+
+      document.getElementById("turno"+(i+1)).innerHTML =
+          `Ingresos: ${ingresosTurno[i]} ml<br>Egresos: ${egresosTurno[i]} ml`;
+
+      document.getElementById("turno"+(i+1)+"b").innerHTML =
+          `<b>Balance: ${balance} ml</b>`;
+
+  }
+
+}
+
+
+function listarMedicacion(idu){
+  var fecha = document.getElementById("txtFecha").value;
+  return $.ajax({
+      type: "GET",
+      
+            timeout: 20000,url: cn + "SelecionarMedicacionRegistro&id="+idu+"&Fecha="+ fecha, 
+      success: function (result) {
+        soapie = soapie + result;
+        
+        let data = [];
+        if(result != ""){
+            result = result.split("<");
+            result = result[0];
+            let x = result.replace(/\\r\\n/g,'');
+            data = JSON.parse(x);
+        }
+        // 🔹 filtrar solo los realizados
+        let realizados = data.filter(m => 
+           m.estatus && m.estatus.trim().toLowerCase() === "realizado"
+        );
+        //generarTablaMedicacion(realizados);
+        generarTablaMedicacion(data);
+      },
+      error: function () {
+      }
+  });
+}
+
+
+
+function generarTablaMedicacion(data){
+
+let html = `
+<table class="table table-bordered table-small mt-2">
+    <thead class="table-light">
+        <tr>
+            
+            <th style="width:55%;">Medicación</th>
+            <th style="width:8%;">Dosis</th>
+            <th style="width:8%;">Vía</th>
+            <th style="width:10%;">Frecuencia</th>
+            <th style="width:17%;">Horario</th>
+        </tr>
+    </thead>
+    <tbody>
+`;
+
+// Agrupar medicamentos
+let medicamentosAgrupados = {};
+
+data.forEach(item => {
+
+    let llave =
+        item.medicamento + "|" +
+        item.dosis + "|" +
+        item.via + "|" +
+        item.frecuencia;
+
+    if(!medicamentosAgrupados[llave]){
+
+        medicamentosAgrupados[llave] = {
+            medicamento: item.medicamento,
+            dosis: item.dosis,
+            via: item.via,
+            frecuencia: item.frecuencia,
+            horarios: []
+        };
+    }
+    let textoHorario = "";
+    if(item.estatus?.toLowerCase() === "noaplico"){
+        textoHorario =
+            item.hora.substring(0,5) +
+            " - N/A";
+    }
+    else if(item.estatus?.toLowerCase() === "pendiente"){
+        textoHorario =
+            item.hora.substring(0,5) +
+            " - P";
+    }
+    else if(item.hora){
+        textoHorario =
+            item.hora.substring(0,5) +
+            " - A";
+    }
+    else{
+        textoHorario = "PRN";
+    }
+    medicamentosAgrupados[llave].horarios.push({
+        texto: textoHorario,
+        estatus: item.estatus?.toLowerCase() || ""
+    });
+});
+
+const listaMedicamentos =
+    Object.values(medicamentosAgrupados);
+
+// Mostrar mínimo 20 filas
+const totalFilas =
+    Math.max(15, listaMedicamentos.length);
+
+for(let i = 0; i < totalFilas; i++){
+
+    const item = listaMedicamentos[i];
+
+    if(item){
+
+       
+
+      let horariosHtml = item.horarios.map(h => {
+      let claseBadge = "btn-outline-primary";
+      if(h.estatus === "noaplico"){
+          claseBadge = "btn-outline-danger";
+      }
+      else if(h.estatus === "pendiente"){
+          claseBadge = "btn-outline-warning";
+      }
+      return `
+          <div class="btn ${claseBadge}" style="padding:2px">
+              <b>${h.texto}</b>
+          </div><br>
+      `;
+      }).join('');
+      
+        html += `
+        <tr>
+            <td style="color:blue;font-weight:bold;">
+                ${i+1}.${item.medicamento}
+            </td>
+
+            <td style="
+                text-align:center;
+                color:blue;
+                font-weight:bold;
+            ">
+                ${item.dosis}
+            </td>
+
+            <td style="
+                text-align:center;
+                color:blue;
+                font-weight:bold;
+            ">
+                ${item.via}
+            </td>
+
+            <td style="
+                text-align:center;
+                color:blue;
+                font-weight:bold;
+            ">
+                c/${item.frecuencia} hrs
+            </td>
+
+            <td style="text-align:center;">
+                ${horariosHtml}
+            </td>
+        </tr>
+        `;
+    }
+    else{
+
+        // Filas vacías para mantener estructura
+        html += `
+        <tr>
+            <td style="height:30px;">${i+1}.</td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+        </tr>
+        `;
+    }
+}
+
+html += `
+    </tbody>
+</table>
+`;
+
+document.getElementById("tablaMedicacion").innerHTML = html;
+}
+
+
+function seleccionarReporteEnfermeria(paciente) {
+  $("#loading").show();
+  var idserv = localStorage.getItem("idServicioHoja");
+  var prof = localStorage.getItem("idu");
+  var fecha = document.getElementById("txtFecha").value;
+  const reporteActual = document.getElementById("txtReporteEnfermeria");
+  if (reporteActual) reporteActual.innerHTML = "";
+   return $.ajax({
+    type: "GET",
+    
+            timeout: 20000,url: cn + "SeleccionarReporteEnfermeria&ids=" + idserv+ "&Paciente=" + paciente + "&Profesional=" + prof + "&Fecha=" + fecha,
+    success: function (result) {
+      soapie = soapie + result;
+      var res = JSON.parse(result);
+      $("#loading").hide(); 
+      if(result != "[]" && res.length && reporteActual){
+        reporteActual.innerHTML = res[0].reporte || "";
+      }
+    },
+    error: function (jqXmlHttpRequest, textStatus, errorThrown) {
+      console.error("Error:", textStatus, errorThrown);
+    }
+  });
+}
+
+
+function seleccionarHemoderivadosDieta(paciente) {
+    $("#loading").show();
+    var fecha = document.getElementById("txtFecha").value;
+    return $.ajax({
+        type: "GET",
+        
+            timeout: 20000,url: cn + "SelecionarParenterales&id=" + paciente + "&Fecha=" + fecha,
+        success: function (result) {
+            $("#loading").hide();
+            var res = JSON.parse(result);
+            let matutinoParenterales = "";
+            let vespertinoParenterales = "";
+            let matutinoDieta = "";
+            let vespertinoDieta = "";
+            if (res.length > 0) {
+                res.forEach(function (item) {
+                    let fecha = new Date(item.fecha);
+                    let hora = fecha.getHours();
+                    let esMatutino = hora < 19;
+                    let textoParenteral = "";
+                    if (item.LiquidosParenterales != null &&
+                        item.LiquidosParenterales != "") {
+                        textoParenteral +=
+                            item.idprofesional +
+                            " - " +
+                            item.LiquidosParenterales;
+                    }
+                    if (item.Hemoderivados != null &&
+                        item.Hemoderivados != "") {
+                        if (textoParenteral != "") {
+                            textoParenteral += " | ";
+                        }
+                        textoParenteral +=
+                            item.idprofesional +
+                            " - " +
+                            item.Hemoderivados;
+                    }
+                    if (textoParenteral != "") {
+                        if (esMatutino) {
+                            matutinoParenterales +=
+                                textoParenteral + "<br>";
+                        } else {
+                            vespertinoParenterales +=
+                                textoParenteral + "<br>";
+                        }
+                    }
+                    if (item.Dieta != null &&
+                        item.Dieta != "") {
+                        let textoDieta =
+                            item.idprofesional +
+                            " - " +
+                            item.Dieta;
+                        if (esMatutino) {
+                            matutinoDieta +=
+                                textoDieta + "<br>";
+                        } else {
+                            vespertinoDieta +=
+                                textoDieta + "<br>";
+                        }
+                    }
+                });
+            }
+            document.getElementById(
+                "lblParenteralesHemoderivadosMatutino"
+            ).innerHTML = matutinoParenterales;
+            document.getElementById(
+                "lblParenteralesHemoderivadosVespertino"
+            ).innerHTML = vespertinoParenterales;
+            document.getElementById(
+                "lblDietaMatutino"
+            ).innerHTML = matutinoDieta;
+            document.getElementById(
+                "lblDietaVespertino"
+            ).innerHTML = vespertinoDieta;
+        },
+
+        error: function (jqXmlHttpRequest, textStatus, errorThrown) {
+            $("#loading").hide();
+            console.error("Error:", textStatus, errorThrown);
+        }
+    });
+}
+
+
+function seleccionarPerfilPacienteHoja(paciente) {
+var fecha = document.getElementById("txtFecha").value;
+
+    $("#loading").show();
+    return $.ajax({
+        type: "GET",
+        
+            timeout: 20000,url: cn + "SelecionarPerfilPaciente&ids=" + paciente + "&Fecha="+fecha,
+        success: function (result) {
+          soapie = soapie + result;
+          
+            $("#loading").hide();
+            var res = JSON.parse(result);
+            $(".celdaValoracion").css({
+                "background":"",
+                "color":"",
+                "font-weight":""
+            });
+            $("#lblTerapiaMatutino").html("");
+            $("#lblTerapiaVespertino").html("");
+            $(".marcado").removeClass("marcado");
+            if (res.length > 0) {
+                let ultimoMatutino = null;
+                let ultimoVespertino = null;
+                res.forEach(function (item) {
+                    let fecha = new Date(item.fecha);
+                    let hora = fecha.getHours();
+                    // MATUTINO 8 A 18
+                    if (hora >= 8 && hora < 19) {
+                        if (
+                            ultimoMatutino == null ||
+                            fecha > new Date(ultimoMatutino.fecha)
+                        ) {
+                            ultimoMatutino = item;
+                        }
+                    }
+                    else {
+                        if (
+                            ultimoVespertino == null ||
+                            fecha > new Date(ultimoVespertino.fecha)
+                        ) {
+                            ultimoVespertino = item;
+                        }
+                    }
+                });
+                // MATUTINO
+                if (ultimoMatutino != null) {
+                    marcarPerfil(ultimoMatutino, "Matutino");
+                }
+                // VESPERTINO
+                if (ultimoVespertino != null) {
+                    marcarPerfil(ultimoVespertino, "Vespertino");
+                }
+            }
+
+        },
+
+        error: function (jqXmlHttpRequest, textStatus, errorThrown) {
+            $("#loading").hide();
+            console.error("Error:", textStatus, errorThrown);
+        }
+
+    });
+
+}
+
+function marcarPerfil(data, turno) {
+
+    // LIMPIAR
+    if (!data) return;
+
+    // =========================================
+    // ESTADO CONCIENCIA
+    // =========================================
+
+    marcarTd(data.estadoConciencia, turno);
+
+    // =========================================
+    // POSICION
+    // =========================================
+
+    marcarTd(data.posicion, turno);
+
+    // =========================================
+    // RIESGO
+    // =========================================
+
+    marcarTd(data.riesgoCaida, turno);
+
+    // =========================================
+    // OXIGENO
+    // =========================================
+
+    marcarTd(data.oxigeno, turno);
+
+    // =========================================
+    // HIGIENE
+    // =========================================
+
+    marcarTd(data.higiene, turno);
+
+    // =========================================
+    // REPOSO
+    // =========================================
+
+    marcarTd(data.reposoSueño, turno);
+
+    // =========================================
+    // AUTOESTIMA
+    // =========================================
+
+    marcarTd(data.autoestima, turno);
+
+    // =========================================
+    // COMUNICACION
+    // =========================================
+
+    marcarTd(data.comunicacion, turno);
+
+    // =========================================
+    // TERAPIA
+    // =========================================
+
+    if (turno == "Matutino") {
+
+        $("#lblTerapiaMatutino").html(data.terapia);
+
+    } else {
+
+        $("#lblTerapiaVespertino").html(data.terapia);
+    }
+
+}
+
+function marcarTd(valor, turno) {
+
+    if (!valor) return;
+
+    valor = valor.toLowerCase().trim();
+
+    let id = "";
+
+    switch (valor) {
+
+        // =====================================
+        // ESTADO CONCIENCIA
+        // =====================================
+
+        case "conciente":
+            id = "#tdConciente" + turno;
+            break;
+
+        case "inconciente":
+            id = "#tdInconciente" + turno;
+            break;
+
+        case "sedado":
+            id = "#tdSedado" + turno;
+            break;
+
+        // =====================================
+        // POSICION
+        // =====================================
+
+        case "fowler":
+            id = "#tdFowler" + turno;
+            break;
+
+        case "semifowler":
+            id = "#tdSemifowler" + turno;
+            break;
+
+        // =====================================
+        // RIESGO
+        // =====================================
+
+        case "bajo":
+            id = "#tdBajo" + turno;
+            break;
+
+        case "medio":
+            id = "#tdMedio" + turno;
+            break;
+
+        case "alto":
+            id = "#tdAlto" + turno;
+            break;
+
+        // =====================================
+        // OXIGENO
+        // =====================================
+
+        case "cipap":
+            id = "#tdCipap" + turno;
+            break;
+
+        case "bipap":
+            id = "#tdBipap" + turno;
+            break;
+
+        case "punta":
+        case "punta nasal":
+            id = "#tdPunta" + turno;
+            break;
+
+        case "mascarilla":
+            id = "#tdMascarilla" + turno;
+            break;
+
+        case "ventilador":
+            id = "#tdVentilador" + turno;
+            break;
+        case "palmo":
+            id = "#tdPalmo" + turno;
+            break;
+
+        // =====================================
+        // HIGIENE
+        // =====================================
+
+        case "regadera":
+            id = "#tdRegadera" + turno;
+            break;
+
+        case "esponja":
+            id = "#tdEsponja" + turno;
+            break;
+
+        // =====================================
+        // REPOSO
+        // =====================================
+
+        case "imsomnio":
+            id = "#tdInsomnio" + turno;
+            break;
+
+        case "fisiologico":
+        case "fisiológico":
+            id = "#tdFisiologico" + turno;
+            break;
+
+        case "inducido":
+            id = "#tdInducido" + turno;
+            break;
+
+        // =====================================
+        // AUTOESTIMA
+        // =====================================
+
+        case "cooperador":
+            id = "#tdCooperador" + turno;
+            break;
+
+        case "deprimido":
+            id = "#tdDeprimido" + turno;
+            break;
+
+        // =====================================
+        // COMUNICACION
+        // =====================================
+
+        case "claro":
+        case "habla claro":
+            id = "#tdClaro" + turno;
+            break;
+
+        case "confundido":
+            id = "#tdConfundido" + turno;
+            break;
+
+        case "apar auditivo":
+        case "auditivo":
+            id = "#tdAuditivo" + turno;
+            break;
+
+        case "afasico":
+            id = "#tdAfasico" + turno;
+            break;
+    }
+    // =====================================
+    // AGREGAR CLASE
+    // =====================================
+    if (id != "") {
+        $(id).css({
+            "background":"#c4b8b8",
+            "color":"#000",
+            "font-weight":"bold"
+        });
+    }
+}
+
+// METODO PARA OBTENER LOS DATOS DE REGISTRO CLINICO
+function listarInfoServicio() {
+  $("#loading").show();
+  var idserv = localStorage.getItem("idServicioHoja");
+  var prof = localStorage.getItem("idu");
+  var fecha = document.getElementById("txtFecha").value;
+  return $.ajax({
+    type: "GET",
+    
+            timeout: 20000,url: cn + "SeleccionarInfoReporteFecha&ids=" + idserv +"&Fecha="+ fecha,
+    success: function (result) {
+
+      var res = JSON.parse(result);
+      var html = "";
+
+  res.forEach(function (item) {
+
+    let turnoTexto = "";
+
+    switch ((item.turno || "").toLowerCase()) {
+        case "día":
+        case "diurno":
+            turnoTexto = "NOMBRE Y FIRMA ENFERMERO TURNO DIURNO";
+            break;
+        case "matutino":
+            turnoTexto = "NOMBRE Y FIRMA ENFERMERO TURNO MATUTINO";
+            break;
+        case "vespertino":
+            turnoTexto = "NOMBRE Y FIRMA ENFERMERO TURNO VESPERTINO";
+            break;
+        case "nocturno":
+            turnoTexto = "NOMBRE Y FIRMA ENFERMERO TURNO NOCTURNO";
+            break;
+            case "valoracion":
+            turnoTexto = "NOMBRE Y FIRMA ENFERMERO VALORACIÓN";
+            break;
+        default:
+            turnoTexto = "NOMBRE Y FIRMA FAMILIAR RESPONSABLE";
+            break;
+    }
+let esFirmaValida = item.Firma && item.Firma !== "null" && item.Firma !== "undefined";
+    html += `
+        <tr>
+            <td colspan="4" style="text-align:center;">
+               <img src="${esFirmaValida ? item.Firma : 'img/nofirmado.png'}"
+                    style="height:50px; width:140px; ${!esFirmaValida ? 'opacity:0.3;' : ''}" />
+                <br>
+                ${item.NombreCompleto || ""}
+            </td>
+        </tr>
+        <tr>
+            <td colspan="4" style="text-align: center; font-weight:bold;">
+                ${turnoTexto}
+            </td>
+        </tr>
+    `;
+});
+
+// Pintar inmediatamente: el llamador espera esta petición y no necesita un segundo extra.
+const contenedorFirmas = document.getElementById("divNombreFirmaProfesionales");
+if (contenedorFirmas) contenedorFirmas.innerHTML = html;
+
+   
+    },
+    error: function (jqXmlHttpRequest, textStatus, errorThrown) {
+      console.error("Error:", textStatus, errorThrown);
+    }
+  });
+}
+
+</script>
+</body>
+</html>

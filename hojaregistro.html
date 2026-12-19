@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<script src="/dashboard/js/interfaz/cn.js?v=sandbox2"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hoja de Registro de Enfermería</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <style>
+        body { background: #f5f8fa; }
+        .sheet-container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .logo { height: 150px; }
+        .table-small td, .table-small th { padding: 4px !important; font-size: 12px; }
+        .graph-box {
+            height: 220px;
+            border: 1px solid #ccc;
+        }
+    </style>
+<style>
+    body { background:#f6f8fb; padding:18px; font-family: Arial, Helvetica, sans-serif; }
+    .sheet { background:#fff; padding:14px; border-radius:6px; box-shadow:0 2px 8px rgba(0,0,0,.06); max-width:1200px; margin:0 auto; }
+    .grid-wrap { position:relative;  overflow:hidden; }
+    /*.grid {
+        display: grid;
+        grid-template-columns:
+            40px 
+            40px 
+            40px 
+            repeat(24, 40px);
+        grid-auto-rows: 22px;
+        text-align:center;
+        font-size:12px;
+    }*/
+
+    .grid {
+    display: grid;
+    width: 100%;
+    grid-template-columns:
+        1fr 1fr 1fr        /* FC, FR, T° */
+        repeat(24, 1fr);   /* Horas */
+}
+
+    .cell { 
+        border:1px solid #ccc; 
+        padding:2px; 
+    }
+
+    .header { background:#eee; font-weight:bold; }
+    .overlay-canvas {
+        position:absolute;
+        top:0;
+        left:0;
+        pointer-events:none;
+    }
+    .legend {
+        margin-top:10px;
+        font-size:14px;
+    }
+    .dot-legend {
+        display:inline-block; width:12px; height:12px; border-radius:50%; margin-right:5px;
+    }
+  /*   .extras {
+    display: grid;
+    grid-template-columns:
+        40px 40px 40px 
+        repeat(24, 40px);
+    grid-auto-rows: 22px;
+    margin-top: 6px;
+}*/
+.extras {
+    display: grid;
+    width: 100%;
+    grid-template-columns:
+        1fr 1fr 1fr         /* FC / FR / T° */
+        repeat(24, 1fr);    /* horas */
+    grid-auto-rows: 22px;
+    margin-top: 6px;
+}
+
+.title-cell {
+    grid-column: 1 / span 3;
+    font-weight: bold;
+    border: 1px solid #777;
+    padding-left: 4px;
+    background: #fff;
+}
+.extras-cell {
+    border: 1px solid #ccc;
+    text-align: center;
+    font-size: 12px;
+}
+.grid-wrap {
+    width: 100%;
+    max-width: 100%; /* o el ancho de tu tabla de arriba */
+    margin: auto;
+}
+
+
+
+
+/* --- Hacer responsivo en celular --- */
+.scroll-container {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 10px;
+}
+
+/* Ocultar barra fea en iPhone/Android */
+.scroll-container::-webkit-scrollbar {
+    height: 8px;
+}
+.scroll-container::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 4px;
+}
+
+/* Asegura que las tablas NO se reduzcan */
+.grid-wrap,
+.grid,
+.extras {
+    min-width: 1200px; /* el ancho real de tus 27 columnas */
+}
+
+/* Centrado del contenido extra */
+.extras-cell,
+.title-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.marcado{
+  background-image: repeating-linear-gradient(45deg, #afabab 0, #afabab 10px,#c4b8b8 10px,#c4b8b8 20px);
+}
+
+
+</style>
+</head>
+<body>
+<div class="container py-5">
+    <div class="sheet-container">
+
+        <!-- ENCABEZADO -->
+        <div class="row mb-4">
+            <div class="col-4">
+              <img src="/img/avatarp.png" class="logo" crossorigin="anonymous">
+              <h5 class="fw-bold">BITÁCORA DE ENFERMERÍA</h5>
+            </div>
+            <div class="col-8 ">
+                <table class="table table-bordered table-small mt-2">
+                  <tr>
+                    <td colspan="2"><b>FECHA:</b> <u>16/12/2025</u></td>
+                    <td colspan="2"><b>TURNO:</b></td>
+                    <td><b>DIURNO</b></td>
+                    <td style="text-align: center;"><u>X</u></td>
+                    <td><b>NOCTURNO</b></td>
+                    <td>&nbsp;</td>
+                  </tr>
+                  <tr>
+                    <td colspan="2"><b>NOMBRE DEL PACIENTE:</b></td>
+                    <td colspan="6"><u>Arturo Morales Villavicencio</u></td>
+                  </tr>
+                  <tr>
+                    <td><b>EDAD:</b></td>
+                    <td style="text-align: center;"><u>35</u></td>
+                    <td><b>SEXO:</b></td>
+                    <td><u>Masculino</u></td>
+                    <td colspan="4"><b>FECHA DE NACIMIENTO:</b> <u>16/12/1990</u></td>
+                  </tr>
+                  <tr>
+                    <td><b>DOMICILIO:</b></td>
+                    <td colspan="7"><u>Leon Malpica y Teran #63, Tlacotalpan, Veracruz, México</u></td>
+                  </tr>
+                  <tr>
+                    <td><b>DIACNOSTICO:</b></td>
+                    <td colspan="7"><u>Estres postraumatico por adiccion al trabajo y poco sueño</u></td>
+                  </tr>
+                  <tr>
+                    <td><b>ALERGIAS:</b></td>
+                    <td colspan="7"><u>Presenta alergias al descanso</u></td>
+                  </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="container text-end mt-3">
+    <button id="btnPdf" class="btn btn-danger">
+        Descargar PDF
+    </button>
+</div>
+
+
+   <!-- Control de Líquidos -->
+  <div class="card mb-3">
+    <div class="card-header">
+      <h3 class="card-title">Gráfica Clínica – Signos Vitales</h3>
+    </div>
+    <div class="card-body">
+
+
+
+      <div class="scroll-container">
+          <div id="gridWrap" class="grid-wrap">
+              <center><div id="grid" class="grid"></div></center>
+              <canvas id="overlay" class="overlay-canvas"></canvas>
+          </div>
+          <div id="extras" class="grid extras"></div>
+
+<table class="table table-bordered table-small mt-2">
+            <tbody>
+              <tr>
+                    <td style="width: 133px; text-align: center;"><b>LIQUIDOS PARENTERALES Y HEMODERIVADOS</b></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td style="width: 133px; text-align: center;"><b>DIETA</b></td>
+                    <td>Normal</td>
+                    <td></td>
+                </tr>
+             
+            </tbody>
+        </table>
+
+      </div>
+    
+    </div>
+  </div>
+
+
+
+
+        <!-- MEDICAMENTOS -->
+        <label class="fw-bold">Medicamentos Administrados</label>
+        <table class="table table-bordered table-small mt-2">
+            <thead class="table-light">
+                <tr>
+                    <th>Medicación</th>
+                    <th>Dosis</th>
+                    <th>Vía</th>
+                    <th>Frecuencia</th>
+                    <th>Horario</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1 Medicamento</td>
+                    <td>10 mg</td>
+                    <td>Oral</td>
+                    <td>c/12 hrs</td>
+                    <td>08:00</td>
+                </tr>
+                <tr>
+                    <td>2 Medicamento</td>
+                    <td>5 ml</td>
+                    <td>IV</td>
+                    <td>c/24 hrs</td>
+                    <td>20:00</td>
+                </tr>
+            </tbody>
+        </table>
+
+    
+          <!-- Tratamientos -->
+        <label class="fw-bold">Tratamientos / Nebulizaciones</label>
+        <table class="table table-bordered table-small mt-2">
+            <thead class="table-light">
+                <tr>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+            </tbody>
+        </table>
+
+         <!-- Procedimientos Invasivos -->
+        <label class="fw-bold">Procedimientos Invasivos(Señala cual tiene)</label>
+        <table class="table table-bordered table-small mt-2">
+
+            <tr>
+                <th>CATETER PERIFÉRICO</th>
+                <th>&nbsp;</th>
+                <th>CALIBRE</th>
+                <th>PICC</th>
+                <th colspan="4">FECHA DE INSTALACIÓN</th>
+                <th colspan="3">CURACIÓN</th>
+                <th>PERMEABLE</th>
+            </tr>
+
+            <tr>
+                <td>CVC</td>
+                <td>&nbsp;</td>
+                <td>PORTH A CATH</td>
+                <td></td>
+                <th>No. DE AGUJA</th>
+                <th>RETORNO</th>
+                <th>SI</th>
+                <th>NO</th>
+                <th>EN USO</th>
+                <th>SI</th>
+                <th>NO</th>
+                <th>FECHA DE HEPARINIZACIÓN</th>
+            </tr>
+
+            <tr>
+                <td>SONDA NASO / OROGÁSTRICA</td>
+                <td>&nbsp;</td>
+                <td>F INST / F INST</td>
+                <td>CALIBRE</td>
+                <td colspan="8">OBSERVACIÓN:</td>
+            </tr>
+
+            <tr>
+                <td>SONDA FOLEY</td>
+                <td>&nbsp;</td>
+                <td>CURACIÓN F</td>
+                <td>CALIBRE</td>
+                <td colspan="8">OBSERVACIÓN:</td>
+            </tr>
+
+            <tr>
+                <td>TRAQUEOSTOMÍA</td>
+                <td></td>
+                <td>INST F / INST</td>
+                <td>CALIBRE</td>
+                <td colspan="8">OBSERVACIÓN:</td>
+            </tr>
+
+            <tr>
+                <td>COLOSTOMÍAS</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>CALIBRE</td>
+                <td colspan="8">OBSERVACIÓN:</td>
+            </tr>
+
+            <tr>
+                <td>GASTROSTOMÍA</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>CALIBRE</td>
+                <td colspan="8">OBSERVACIÓN:</td>
+            </tr>
+
+        </table>
+
+
+
+
+
+
+        <!-- Control de Líquidos -->
+  <label class="fw-bold">CONTROL DE LIQUIDOS</label>
+        <table class="table table-bordered table-small mt-2">
+
+            <tr>
+                <th style="text-align: center;">INGRESOS</th><th>08</th><th>09</th><th>10</th><th>11</th><th>12</th>
+                <th>13</th><th>14</th><th>15</th><th>16</th><th>17</th><th>18</th><th>19</th>
+                <th>20</th><th>21</th><th>22</th><th>23</th><th>00</th><th>01</th><th>02</th>
+                <th>03</th><th>04</th><th>05</th><th>06</th><th>07</th>
+            </tr>
+            <tr>
+                <th>ORAL</th><th></th><th></th><th></th><th></th><th></th>
+                <th></th><th></th><th></th><th></th><th></th><th></th><th></th>
+                <th></th><th></th><th></th><th></th><th></th><th></th><th></th>
+                <th></th><th></th><th></th><th></th><th></th>
+            </tr>
+            <tr>
+                <th>DIETA</th><th></th><th></th><th></th><th></th><th></th>
+                <th></th><th></th><th></th><th></th><th></th><th></th><th></th>
+                <th></th><th></th><th></th><th></th><th></th><th></th><th></th>
+                <th></th><th></th><th></th><th></th><th></th>
+            </tr>
+            <tr>
+                <th>VIA INTRAVENOSA</th><th></th><th></th><th></th><th></th><th></th>
+                <th></th><th></th><th></th><th></th><th></th><th></th><th></th>
+                <th></th><th></th><th></th><th></th><th></th><th></th><th></th>
+                <th></th><th></th><th></th><th></th><th></th>
+            </tr>
+            <tr>
+                <th>SONDA</th><th></th><th></th><th></th><th></th><th></th>
+                <th></th><th></th><th></th><th></th><th></th><th></th><th></th>
+                <th></th><th></th><th></th><th></th><th></th><th></th><th></th>
+                <th></th><th></th><th></th><th></th><th></th>
+            </tr>
+            <tr>
+                <th>NPT</th><th></th><th></th><th></th><th></th><th></th>
+                <th></th><th></th><th></th><th></th><th></th><th></th><th></th>
+                <th></th><th></th><th></th><th></th><th></th><th></th><th></th>
+                <th></th><th></th><th></th><th></th><th></th>
+            </tr>
+            <tr>
+                <th>HEMODERIVADOS</th><th></th><th></th><th></th><th></th><th></th>
+                <th></th><th></th><th></th><th></th><th></th><th></th><th></th>
+                <th></th><th></th><th></th><th></th><th></th><th></th><th></th>
+                <th></th><th></th><th></th><th></th><th></th>
+            </tr>
+            <tr>
+                <th>OTROS</th><th></th><th></th><th></th><th></th><th></th>
+                <th></th><th></th><th></th><th></th><th></th><th></th><th></th>
+                <th></th><th></th><th></th><th></th><th></th><th></th><th></th>
+                <th></th><th></th><th></th><th></th><th></th>
+            </tr>
+
+            <tr>
+                <th style="text-align: center;">EGRESOS</th><th>08</th><th>09</th><th>10</th><th>11</th><th>12</th>
+                <th>13</th><th>14</th><th>15</th><th>16</th><th>17</th><th>18</th><th>19</th>
+                <th>20</th><th>21</th><th>22</th><th>23</th><th>00</th><th>01</th><th>02</th>
+                <th>03</th><th>04</th><th>05</th><th>06</th><th>07</th>
+            </tr>
+            <tr>
+                <th>URESIS</th><th></th><th></th><th></th><th></th><th></th>
+                <th></th><th></th><th></th><th></th><th></th><th></th><th></th>
+                <th></th><th></th><th></th><th></th><th></th><th></th><th></th>
+                <th></th><th></th><th></th><th></th><th></th>
+            </tr>
+            <tr>
+                <th>EVACUACIÓN</th><th></th><th></th><th></th><th></th><th></th>
+                <th></th><th></th><th></th><th></th><th></th><th></th><th></th>
+                <th></th><th></th><th></th><th></th><th></th><th></th><th></th>
+                <th></th><th></th><th></th><th></th><th></th>
+            </tr>
+            <tr>
+                <th>SANGRADO</th><th></th><th></th><th></th><th></th><th></th>
+                <th></th><th></th><th></th><th></th><th></th><th></th><th></th>
+                <th></th><th></th><th></th><th></th><th></th><th></th><th></th>
+                <th></th><th></th><th></th><th></th><th></th>
+            </tr>
+            <tr>
+                <th>VOMITO</th><th></th><th></th><th></th><th></th><th></th>
+                <th></th><th></th><th></th><th></th><th></th><th></th><th></th>
+                <th></th><th></th><th></th><th></th><th></th><th></th><th></th>
+                <th></th><th></th><th></th><th></th><th></th>
+            </tr>
+            <tr>
+                <th>DRENES</th><th></th><th></th><th></th><th></th><th></th>
+                <th></th><th></th><th></th><th></th><th></th><th></th><th></th>
+                <th></th><th></th><th></th><th></th><th></th><th></th><th></th>
+                <th></th><th></th><th></th><th></th><th></th>
+            </tr>
+            <tr>
+                <th>PERD INSENCIBLE</th><th></th><th></th><th></th><th></th><th></th>
+                <th></th><th></th><th></th><th></th><th></th><th></th><th></th>
+                <th></th><th></th><th></th><th></th><th></th><th></th><th></th>
+                <th></th><th></th><th></th><th></th><th></th>
+            </tr>
+            <tr>
+                <th>OTROS</th><th></th><th></th><th></th><th></th><th></th>
+                <th></th><th></th><th></th><th></th><th></th><th></th><th></th>
+                <th></th><th></th><th></th><th></th><th></th><th></th><th></th>
+                <th></th><th></th><th></th><th></th><th></th>
+            </tr>
+
+            <tr>
+                <th rowspan="2" style="text-align: center;">BALANCE POR TURNO</th>
+                <th colspan=8"></th>
+                <th colspan=8"></th>
+                <th colspan=8"></th>
+            </tr>
+            <tr>
+                <th colspan=8"></th>
+                <th colspan=8"></th>
+                <th colspan=8"></th>
+            </tr>
+
+        </table>
+
+
+
+
+
+
+
+  <div class="row">
+
+  <!-- Valoración de Enfermería -->
+  <div class="col-5">
+    <div class="card mb-5">
+      <div class="card-header">
+        <h3 class="card-title">Valoración de Enfermería</h3>
+      </div>
+      <div class="card-body">
+        <table  class="table table-bordered table-small mt-2">
+          <thead>
+            <tr>
+              <th colspan="4" style="text-align:center">ESTADO DE CONCIENCIA</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>T/D</td>
+              <td class="marcado">Consciente</td>
+              <td>Inconciente</td>
+              <td>Sedado</td>
+            </tr>
+            <tr>
+              <td>T/N</td>
+              <td class="marcado">Consciente</td>
+              <td>Inconciente</td>
+              <td>Sedado</td>
+            </tr>
+      
+            <tr>
+              <th colspan="4" style="text-align:center">POSICIÓN</th>
+            </tr>
+        
+            <tr>
+              <td>T/D</td>
+              <td>FOWLE</td>
+              <td>SEMIFOWLER</td>
+              <td class="marcado"></td>
+            </tr>
+            <tr>
+              <td>T/N</td>
+              <td>FOWLE</td>
+              <td>SEMIFOWLER</td>
+              <td class="marcado"></td>
+            </tr>
+
+            <tr>
+              <th colspan="4" style="text-align:center">RIESGO DE CAIDAS</th>
+            </tr>
+        
+            <tr>
+              <td>T/D</td>
+              <td class="marcado">BAJO</td>
+              <td>MEDIO</td>
+              <td>ALTO</td>
+            </tr>
+            <tr>
+              <td>T/N</td>
+              <td class="marcado">BAJO</td>
+              <td>MEDIO</td>
+              <td>ALTO</td>
+            </tr>
+
+            <tr>
+              <th colspan="4" style="text-align:center">INTERVENCIONES DE OXIGENO</th>
+            </tr>
+        
+            <tr>
+              <td rowspan="2">T/D</td>
+              <td>CI-PAP</td>
+              <td>PUNTA NASAL</td>
+              <td>PALMO PERCUCION</td>
+            </tr>
+            <tr>
+              <td>BI-PAP</td>
+              <td>MASCARILLA</td>
+              <td>VENTILADOR</td>
+            </tr>
+            <tr>
+              <td rowspan="2">T/N</td>
+              <td>CI-PAP</td>
+              <td>PUNTA NASAL</td>
+              <td>PALMO PERCUCION</td>
+            </tr>
+            <tr>
+              <td>BI-PAP</td>
+              <td>MASCARILLA</td>
+              <td>VENTILADOR</td>
+            </tr>
+
+            <tr>
+              <th colspan="4" style="text-align:center">HIGIENE</th>
+            </tr>
+        
+            <tr>
+              <td>T/D</td>
+              <td class="marcado">REGADERA</td>
+              <td>ESPONJA</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>T/N</td>
+              <td>REGADERA</td>
+              <td>ESPONJA</td>
+              <td></td>
+            </tr>
+
+            <tr>
+              <th colspan="4" style="text-align:center">REPOSO Y SUEÑO</th>
+            </tr>
+        
+            <tr>
+              <td>T/D</td>
+              <td>INSOMNIO</td>
+              <td>FISIOLOGIO</td>
+              <td>INDUCIDO</td>
+            </tr>
+            <tr>
+              <td>T/N</td>
+              <td class="marcado">INSOMNIO</td>
+              <td>FISIOLOGIO</td>
+              <td>INDUCIDO</td>
+            </tr>
+
+            <tr>
+              <th colspan="4" style="text-align:center">AUTOESTIMA</th>
+            </tr>
+        
+            <tr>
+              <td>T/D</td>
+              <td>COOPERADOR</td>
+              <td class="marcado">DEPRIMIDO</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>T/N</td>
+              <td>COOPERADOR</td>
+              <td class="marcado">DEPRIMIDO</td>
+              <td></td>
+            </tr>
+
+             <tr>
+              <th colspan="4" style="text-align:center">COMUNICACIÓN</th>
+            </tr>
+        
+            <tr>
+              <td rowspan="2">T/D</td>
+              <td>HABLA CLARO</td>
+              <td class="marcado">CONFUNDIDO</td>
+              <td>APAR AUDITIVO</td>
+            </tr>
+            <tr>
+              <td>AFASICO</td>
+              <td colspan="2">OTRO</td>
+            </tr>
+            <tr>
+              <td rowspan="2">T/N</td>
+              <td>HABLA CLARO</td>
+              <td >CONFUNDIDO</td>
+              <td>APAR AUDITIVO</td>
+            </tr>
+            <tr>
+               <td class="marcado">AFASICO</td>
+              <td colspan="2">OTRO</td>
+            </tr>
+
+            <tr>
+              <th colspan="4" style="text-align:center">TERAPIA OCUPACIONAL</th>
+            </tr>
+        
+            <tr>
+              <td>T/D</td>
+              <td colspan="3">CUAL: Trabajar</td>
+            </tr>
+            <tr>
+              <td>T/N</td>
+              <td colspan="3">CUAL: Trabajar</td>
+            </tr>
+
+            <tr >
+              <td colspan="4">
+                <textarea name="" style="width: 100%; border: none;" id=""></textarea>
+              </td>
+            </tr>
+            <tr>
+              <td colspan="4" style="text-align: center;">NOMBRE Y FIRMA FAMILIAR RESPONSABLE</td>
+            </tr>
+            
+            <tr >
+              <td colspan="4">
+                <textarea name="" style="width: 100%; border: none;" id=""></textarea>
+              </td>
+            </tr>
+            <tr>
+              <td colspan="4" style="text-align: center;">NOMBRE Y FIRMA ENFERMERO TURNO DIURNO</td>
+            </tr>
+
+            <tr >
+              <td colspan="4">
+                <textarea name="" style="width: 100%; border: none;" id=""></textarea>
+              </td>
+            </tr>
+            <tr>
+              <td colspan="4" style="text-align: center;">NOMBRE Y FIRMA ENFERMERO TURNO NOCTURNO</td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+      
+    </div>
+  </div>
+
+  <!-- Reporte de Enfermería -->
+  <div class="col-7">
+    <div class="card mb-3">
+      <div class="card-header">
+        <h3 class="card-title">REPORTE DE ENFERMERIA DIURNO</h3>
+      </div>
+      <div class="card-body">
+        <textarea class="form-control" rows="20"></textarea>
+      </div>
+    </div>
+
+    <div class="card mb-5">
+      <div class="card-header">
+        <h3 class="card-title">REPORTE DE ENFERMERIA NOCTURNO</h3>
+      </div>
+      <div class="card-body">
+        <textarea class="form-control" rows="20"></textarea>
+      </div>
+    </div>
+  </div>
+
+  
+
+</div>
+
+
+
+  <!-- Tratamientos -->
+        <table class="">
+            <tbody>
+                <tr>
+                    <td style="text-align: justify;">Este registro clínico fue emitido mediante el sistema Amelia®. 
+                      Su información se encuentra protegida, 
+                      forma parte del expediente clínico del paciente y conserva plena 
+                      validez conforme a las políticas internas de documentación.
+                      En casio de incidencias o mal uso de la información, es importante comunicarte 
+                      con el proveedor que le brindo el servicio de enfermeria o bien si tiene alguna duda u opinión, 
+                      mandanos un correo a demo@example.invalid
+                    </td>
+                    <td style="text-align: center;">
+                      <img src="/img/amahqr.PNG" width="100px">
+                      <img src="data:image/png;base64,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" width="200px">
+                    </td>
+                   
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+document.getElementById("btnPdf").addEventListener("click", async () => {
+
+    const { jsPDF } = window.jspdf;
+
+    const hoja = document.querySelector(".sheet-container");
+
+    // HACER CAPTURA CON html2canvas
+    html2canvas(hoja, {
+        scale: 2,      // mayor resolución
+        useCORS: true  // por si hay imágenes externas
+    }).then(canvas => {
+
+        const imgData = canvas.toDataURL("image/png");
+        const pdf = new jsPDF("p", "mm", "letter");
+
+        let pageWidth = pdf.internal.pageSize.getWidth();
+        let pageHeight = pdf.internal.pageSize.getHeight();
+
+        let imgWidth = pageWidth;
+        let imgHeight = canvas.height * imgWidth / canvas.width;
+
+        let position = 0;
+
+        // Si la hoja es más larga que la página → dividir en páginas
+        while (position < imgHeight) {
+            pdf.addImage(imgData, "PNG", 0, position * -1, imgWidth, imgHeight);
+            position += pageHeight;
+
+            if (position < imgHeight)
+                pdf.addPage();
+        }
+
+        pdf.save("HojaRegistroEnfermeria.pdf");
+    });
+
+});
+</script>
+
+
+<script>
+const escalaFC = [170,160,150,140,130,120,110,100,90,80,70,60,50];
+const escalaFR = [36,32,30,28,26,24,22,20,18,16,14,12,10];
+const escalaT  = [41,40,39,38,37,36,35,34,33,32,31,30,29];
+const columnasHoras = [];
+for (let h=8; h<=24; h++) columnasHoras.push(h);
+for (let h=1; h<=7; h++) columnasHoras.push(h);
+const grid = document.getElementById("grid");
+grid.innerHTML = `
+    <div class="cell header" style="background:blue; color:#fff">FC</div>
+    <div class="cell header" style="background:black; color:#fff">FR</div>
+    <div class="cell header" style="background:red; color:#fff">T°</div>
+    ${columnasHoras.map(h => `<div class="cell header">${h}</div>`).join("")}
+`;
+const totalFilas = Math.max(escalaFC.length, escalaFR.length, escalaT.length);
+for (let i=0; i<totalFilas; i++) {
+    grid.innerHTML += `
+        <div class="cell">${escalaFC[i] ?? ""}</div>
+        <div class="cell">${escalaFR[i] ?? ""}</div>
+        <div class="cell">${escalaT[i]  ?? ""}</div>
+        ${columnasHoras.map(()=>`<div class="cell"></div>`).join("")}
+    `;
+}
+const overlay = document.getElementById("overlay");
+const gridWrap = document.getElementById("gridWrap");
+function fitCanvas() {
+    const box = gridWrap.getBoundingClientRect();
+    overlay.width  = box.width;
+    overlay.height = box.height;
+    overlay.style.width  = box.width + "px";
+    overlay.style.height = box.height + "px";
+}
+fitCanvas();
+function getMetrics() {
+    const colWidth = 40;
+    const leftWidth = 40*3;
+    const rowHeight = 22;
+    return { colWidth, leftWidth, rowHeight };
+}
+function yFC(fc) {
+    const max = 170, min = 50;
+    const p = (fc - min) / (max - min);
+    return (1 - p) * (escalaFC.length * 22);
+}
+function yFR(fr) {
+    const max = 36, min = 12;
+    const p = (fr - min) / (max - min);
+    return (1 - p) * (escalaFR.length * 22);
+}
+function yT(t) {
+    const max = 41, min = 35;
+    const p = (t - min) / (max - min);
+    return (1 - p) * (escalaT.length * 22);
+}
+function xHora(h) {
+    const m = getMetrics();
+    const colIndex = columnasHoras.indexOf(h);
+    return m.leftWidth + colIndex * m.colWidth + m.colWidth/2;
+}
+const datos = [
+    {hora:10, fc:90, fr:19,  temp:37.0},
+    {hora:11, fc:95, fr:22,  temp:36.9},
+    {hora:12, fc:88, fr:21,  temp:36.8},
+    {hora:13, fc:92, fr:20,  temp:36.7},
+    {hora:14, fc:96, fr:20,  temp:36.6},
+    {hora:15, fc:90, fr:19,  temp:37.0},
+    {hora:16, fc:95, fr:22,  temp:36.9},
+    {hora:17, fc:88, fr:21,  temp:36.8},
+    {hora:18, fc:92, fr:20,  temp:36.7},
+    {hora:19, fc:96, fr:20,  temp:36.6},
+];
+function dibujarSerie(ctx, arr, color, mapY) {
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    arr.forEach((p, i) => {
+        const x = xHora(p.hora);
+        const y = mapY(p);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+    arr.forEach(p => {
+        const x = xHora(p.hora);
+        const y = mapY(p);
+        ctx.beginPath();
+        ctx.arc(x, y, 4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.font = "12px Arial";
+        ctx.fillStyle = color;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "bottom";
+        ctx.fillText(p.y, x, y - 6);  // ajustar -6 px sobre el punto
+    });
+}
+function drawAll() {
+    const ctx = overlay.getContext("2d");
+    ctx.clearRect(0,0,overlay.width,overlay.height);
+    dibujarSerie(ctx, datos.map(d=>({hora:d.hora, y:d.fc})), "blue",  p => yFC(p.y));
+    dibujarSerie(ctx, datos.map(d=>({hora:d.hora, y:d.fr})), "black", p => yFR(p.y));
+    dibujarSerie(ctx, datos.map(d=>({hora:d.hora, y:d.temp})), "red", p => yT(p.y));
+}
+drawAll();
+const extras = document.getElementById("extras");
+const datosExtras = {
+    TA: [
+        "135/95","126/71","119/85","141/90","137/86","140/86","139/95"
+    ],
+    SpO2: [
+        "98%","99%","98%","88%","90%","94%","99%"
+    ],
+    DxTx: ["Reposo"],
+    Liquidos: ["1L Hartmann"],
+    Dieta: ["Normal"]
+};
+function crearFilaExtra(titulo, valores) {
+    let html = `<div class="title-cell">${titulo}</div>`;
+    for (let i = 0; i < 24; i++) {
+        html += `<div class="extras-cell">${valores[i] || ""}</div>`;
+    }
+    return html;
+}
+extras.innerHTML = `
+    ${crearFilaExtra("T/A",   datosExtras.TA)}
+    ${crearFilaExtra("SpO₂",  datosExtras.SpO2)}
+    ${crearFilaExtra("DxTx",  [datosExtras.DxTx])}
+`;
+</script>
+  
+
+</body>
+</html>

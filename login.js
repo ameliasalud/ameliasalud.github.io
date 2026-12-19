@@ -3,7 +3,7 @@ const form = document.getElementById('acceso');
 const aviso = document.getElementById('aviso');
 const btn = document.getElementById('entrar');
 const pwd = document.getElementById('password');
-const url = 'https://apiameliasandbox.somee.com/Admin/index.ashx?Comando=';
+const url = window.cn;
 let active = false;
 async function request(cmd, body, check = false) {
   const options = {credentials:'include', cache:'no-store', signal:AbortSignal.timeout(25000)};

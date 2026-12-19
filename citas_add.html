@@ -1,0 +1,502 @@
+
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+<script src="/dashboard/js/interfaz/cn.js?v=sandbox2"></script>
+      <meta charset="utf-8">
+
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+      <meta name="author" content="Amelia">
+      <!-- CSRF Token -->
+      <meta name="csrf-token" content="pOLiPAjtC7Lkr9DFTlDjr22pdPYwoGFaZNRmqSKO">
+      <link rel="icon" type="image/svg+xml" href="/img/amelia.svg">
+      <title>Amelia - Nueva cita
+ </title>
+      <!-- Custom styles for this template-->
+    <!-- Custom fonts for this template-->
+    <link href="dashboard/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css" media="all">
+
+    <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
+        rel="stylesheet" media="all">
+
+
+    <!-- Custom styles for this template-->
+    <link href="dashboard/css/sb-admin-2.min.css" rel="stylesheet"  media="all">
+    <link href="dashboard/css/gijgo.min.css" rel="stylesheet" media="all">
+
+         <script>
+             "use strict";
+               const SITE_URL = "";             
+         </script>
+
+
+      <link href="/css/select2-4.1.0-rc.0.min.css" rel="stylesheet" />
+
+      <style>
+    
+         .select2-container .select2-selection--single {
+            height: calc(1.5em + 0.75rem + 2px)!important;
+   }
+   
+   .table-bordered td, .table-bordered th {
+       border: 1px solid #e3e6f0;
+   }
+   
+   .select2-container--open {
+         width: 400px;
+   }
+        </style>
+
+
+<link rel="stylesheet" href="/css/amelia.css">
+</head>
+   <body id="page-top" >
+      <div id="app">
+         <!-- Page Wrapper -->
+         <div id="wrapper">
+            <!-- Sidebar -->
+            <ul class="navbar-nav sidebar sidebar-dark accordion" id="accordionSidebar" >
+               <!-- Sidebar - Brand -->
+               <a class="sidebar-brand d-flex align-items-center justify-content-center" href="panel.html">
+                  <div class="sidebar-brand-icon rotate-n-15 d-none d-lg-block d-xl-none">
+                     <i class="fas fa-user-md"></i>
+                  </div>
+                  <div class="sidebar-brand-text mx-3"><img src="/img/amelia-02.png" alt="Amelia" class="img-fluid" ></div>
+               </a>
+               <!-- Divider -->
+               <hr class="sidebar-divider my-0">
+               <!-- Nav Item - Dashboard -->
+               <li class="nav-item active">
+                  <a class="nav-link" href="panel.html">
+                  <i class="fas fa-fw fa-home"></i>
+                  <span>Inicio</span></a>
+               </li>
+                              <!-- Divider -->
+               <hr class="sidebar-divider">
+               <!-- Heading -->
+               <div class="sidebar-heading">
+                  Pacientes
+               </div>
+               <!-- Nav Item - Pages Collapse Menu -->
+               <li class="nav-item">
+                  <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapsePatient" aria-expanded="true" aria-controls="collapseTwo">
+                  <i class="fas fa-fw fa-user-injured"></i>
+                  <span>Pacientes</span>
+                  </a>
+                  <div id="collapsePatient" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
+                     <div class="bg-white py-2 collapse-inner rounded">
+                                                <a class="collapse-item" href="paciente_add.html">Paciente nuevo</a>
+                                                                        <a class="collapse-item" href="pacientes.html">Todos los pacientes</a>
+                                             </div>
+                  </div>
+               </li>
+               
+                              <!-- Divider -->
+               <hr class="sidebar-divider">
+               <!-- Heading -->
+               <div class="sidebar-heading">
+                  Cita
+               </div>
+               <!-- Nav Item - Pages Collapse Menu -->
+               <li class="nav-item">
+                  <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseAppointment" aria-expanded="true" aria-controls="collapseAppointment">
+                  <i class="fas fa-fw fa-calendar-plus"></i>
+                  <span>Cita</span>
+                  </a>
+                  <div id="collapseAppointment" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
+                     <div class="bg-white py-2 collapse-inner rounded">
+                                                <a class="collapse-item" href="citas_add.html">Nueva cita</a>
+                        <a class="collapse-item" href="citas.html">Todas las citas</a>
+                                             </div>
+                  </div>
+               </li>
+               
+               
+               <!-- Divider -->
+               <hr class="sidebar-divider">
+
+               <!-- Heading -->
+               <div class="sidebar-heading">
+                  Recetas
+               </div>
+
+
+               <!-- Nav Item - Pages Collapse Menu -->
+               <li class="nav-item">
+                  <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="true" aria-controls="collapseTwo">
+                  <i class="fas fa-fw fa-prescription"></i>
+                  <span>Recetas</span>
+                  </a>
+                  <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
+                     <div class="bg-white py-2 collapse-inner rounded">
+                                                <a class="collapse-item" href="receta_add.html">Nueva Receta</a>
+                                                                        <a class="collapse-item" href="recetas.html">Todas las recetas</a>
+                                             </div>
+                  </div>
+               </li>
+               
+
+               
+               <!-- Nav Item - Pages Collapse Menu
+               <li class="nav-item">
+                  <a class="nav-link" href="#" data-toggle="collapse" data-target="#collapsePages" aria-expanded="true" aria-controls="collapsePages">
+                  <i class="fas fa-fw fa-pills"></i>
+                  <span>Drogas</span>
+                  </a>
+                  <div id="collapsePages" class="collapse" aria-labelledby="headingPages" data-parent="#accordionSidebar">
+                     <div class="bg-white py-2 collapse-inner rounded">
+                                                <a class="collapse-item" href="drug/create">Añadir droga</a>
+                                                                        <a class="collapse-item" href="drug/all">Todas las drogas</a>
+                                             </div>
+                  </div>
+               </li> -->
+               
+               
+               <!-- Nav Item - Pages Collapse Menu 
+               <li class="nav-item">
+                  <a class="nav-link" href="#" data-toggle="collapse" data-target="#collapseTests" aria-expanded="true" aria-controls="collapseTests">
+                  <i class="fas fa-fw fa-heartbeat"></i>
+                  <span>Pruebas</span>
+                  </a>
+                  <div id="collapseTests" class="collapse" aria-labelledby="headingPages" data-parent="#accordionSidebar">
+                     <div class="bg-white py-2 collapse-inner rounded">
+                                                <a class="collapse-item" href="test/create">Poner en la prueba</a>
+                                                                        <a class="collapse-item" href="test/all">Todas las pruebas</a>
+                                             </div>
+                  </div>
+               </li>
+               -->
+
+               
+               <!-- Divider -->
+               <hr class="sidebar-divider">
+               <!-- Heading -->
+               <div class="sidebar-heading">
+                  Panel
+               </div>
+               <!-- Nav Item - Utilities Collapse Menu -->
+               <li class="nav-item">
+                  <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseBilling" aria-expanded="true" aria-controls="collapseBilling">
+                  <i class="fas fa-fw fa-dollar-sign"></i>
+                  <span>Panel</span>
+                  </a>
+                  <div id="collapseBilling" class="collapse" aria-labelledby="headingUtilities" data-parent="#accordionSidebar">
+                     <div class="bg-white py-2 collapse-inner rounded">
+                                                                        <a class="collapse-item" href="comisiones.html">Pagos y comisiones</a>
+                                             </div>
+                  </div>
+               </li>
+
+               
+                              <!-- Divider 
+
+               <div class="sidebar-heading">
+                  Users &amp; Roles
+               </div>
+
+               <li class="nav-item">
+                  <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseUtilities" aria-expanded="true" aria-controls="collapseUtilities">
+                  <i class="fas fa-fw fa-users"></i>
+                  <span>Users Management</span>
+                  </a>
+                  <div id="collapseUtilities" class="collapse" aria-labelledby="headingUtilities" data-parent="#accordionSidebar">
+                     <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="users/create">Create User</a>
+                        <a class="collapse-item" href="users/all">All Users</a>
+                        <a class="collapse-item" href="roles/all">Roles &amp; Permissions</a>
+                     </div>
+                  </div>
+               </li>-->
+               
+               
+               <!-- Divider -->
+               <hr class="sidebar-divider">
+               <!-- Heading -->
+               <div class="sidebar-heading">
+                  Ajustes
+               </div>
+               <!-- Nav Item - Pages Collapse Menu -->
+               <li class="nav-item">
+                  <a class="nav-link" href="#" data-toggle="collapse" data-target="#collapseSettings" aria-expanded="true" aria-controls="collapseSettings">
+                  <i class="fas fa-fw fa-cogs"></i>
+                  <span>Ajustes</span>
+                  </a>
+                  <div id="collapseSettings" class="collapse" aria-labelledby="headingPages" data-parent="#accordionSidebar">
+                     <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="perfil_medico.html">Configuraciones</a>
+                      <!--- <a class="collapse-item" href="settings/prescription_settings">Configuración de prescripción</a>
+                        <a class="collapse-item" href="settings/sms_settings">Configuración de la puerta de enlace de SMS</a>-->
+                     </div>
+                  </div>
+               </li>
+
+               
+               <!-- Divider -->
+               <hr class="sidebar-divider d-none d-md-block">
+               <!-- Sidebar Toggler (Sidebar) -->
+               <div class="text-center d-none d-md-inline">
+                  <button class="rounded-circle border-0" id="sidebarToggle"></button>
+               </div>
+            </ul>
+            <!-- End of Sidebar -->
+            <!-- Content Wrapper -->
+            <div id="content-wrapper" class="d-flex flex-column">
+               <!-- Main Content -->
+               <div id="content">
+                  <!-- Topbar -->
+                  <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
+                     <!-- Sidebar Toggle (Topbar) -->
+                     <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
+                     <i class="fa fa-bars"></i>
+                     </button>
+                     <div class="dropdown shortcut-menu mr-4">
+                       <button type="button" class="btn btn-doctorino brd-20 dropdown-toggle" data-toggle="dropdown" aria-expanded="false">Crear nueva </button>
+                        <div class="dropdown-menu shadow">
+                              <a class="dropdown-item" href="paciente_add.html">Paciente</a>
+                              <a class="dropdown-item" href="receta_add.html">Receta</a>
+                              <a class="dropdown-item" href="citas_add.html">Cita</a>
+                        </div>
+                     </div>
+                     
+                                          <form class="d-none d-sm-inline-block form-inline mr-auto ml-md-3 my-2 my-md-0 mw-100 navbar-search" action="patient/search" method="post">
+                        <div class="input-group">
+                            <input type="text" class="form-control bg-light border-0 small" placeholder="Buscar..." aria-label="Search" aria-describedby="basic-addon2" name="term">
+                            <input type="hidden" name="_token" value="pOLiPAjtC7Lkr9DFTlDjr22pdPYwoGFaZNRmqSKO">                            <div class="input-group-append">
+                                <button class="btn btn-primary" type="submit">
+                                    <i class="fas fa-search fa-sm"></i>
+                                </button>
+                            </div>
+                        </div>
+                     </form>
+                     
+                     <!-- Topbar Navbar -->
+                     <ul class="navbar-nav ml-auto">
+                        <!-- Nav Item - User Information -->
+                        <li class="nav-item dropdown no-arrow">
+                           <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                           <span class="mr-2 d-none d-lg-inline text-gray-900 small-600">Amelia</span>
+                           <img class="img-profile rounded-circle" src="/img/amelia.svg">
+                           </a>
+                           <!-- Dropdown - User Information -->
+                           <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in" aria-labelledby="userDropdown">
+                              
+                              <!---
+                               <a class="dropdown-item" href="patient/view/1">
+                              <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>
+                              View Profile
+                              </a>
+                                <a class="dropdown-item" href="users/edit">
+                              <i class="fas fa-pen fa-sm fa-fw mr-2 text-gray-400"></i>
+                              Update Profile
+                              </a> -->
+                                                            <div class="dropdown-divider"></div>
+                              <a class="dropdown-item" href="perfil_medico.html">
+                              <i class="fas fa-cogs fa-sm fa-fw mr-2 text-gray-400"></i>
+                              Configuraciones de perfil
+                              </a>
+                                                            <div class="dropdown-divider"></div>
+                              <a class="dropdown-item" href="#" data-toggle="modal" data-target="#logoutModal">
+                              <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
+                              Cerrar sesión
+                              </a>
+                           </div>
+                        </li>
+                     </ul>
+                  </nav>
+                  <!-- End of Topbar -->
+                  <!-- Begin Page Content -->
+                  <div class="container-fluid">
+
+                        <div class="row">
+                           <div class="col">
+                                                         </div>
+                        </div>
+
+
+
+                     
+<div class="row justify-content-center">
+   <div class="col-md-10">
+      <div class="card shadow mb-4">
+         <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">Nueva cita</h6>
+         </div>
+         <div class="card-body">
+            <div class="row">
+               <div class="col-md-4 col-sm-12">
+                  <div class="form-group">
+                     <label for="patient_name">Paciente  - <a href="patient/create" class="text-muted">Paciente nuevo</a> </label>
+                     <select class="form-control multiselect-doctorino" name="patient_id" id="cboPaciente" >
+                        <option>Seleccione paciente</option>
+                     
+                     </select>
+                  </div>
+                  <div class="form-group">
+                     <label for="rdvdate">Fecha</label>
+                     <input type="text" class="form-control target" readonly="readonly" id="rdvdate">
+                     <small id="emailHelp" class="form-text text-muted">Seleccione fecha para ver los horarios disponibles</small>
+
+                  </div>
+                  <div class="form-group">
+                     <label for="reason">Razón de la visita</label>
+                     <textarea class="form-control" id="reason"></textarea>
+                     
+                  </div>
+                  <div class="form-check" style="display: none;">
+                    <input class="form-check-input" type="checkbox" id="sms">
+                    <label class="form-check-label" for="sms">
+                      Enviar SMS
+                    </label>
+                  </div>
+               </div>
+               <div class="col-md-8 col-sm-12">
+                  <label for="date">Horarios disponibles</label> 
+                  <hr>
+
+                  <div class="row mb-2 myorders"><div class="col-sm-6 col-md-4 mb-2"><button class="btn btn-doctorino btn-block" data-toggle="modal" data-target="#RDVModalSubmit" data-rdv_date="2023-12-13" data-rdv_time_start="08:00" data-rdv_time_end="09:00">08:00 - 09:00</button></div><div class="col-sm-6 col-md-4 mb-2"><button class="btn btn-doctorino btn-block" data-toggle="modal" data-target="#RDVModalSubmit" data-rdv_date="2023-12-13" data-rdv_time_start="09:00" data-rdv_time_end="10:00">09:00 - 10:00</button></div><div class="col-sm-6 col-md-4 mb-2"><button class="btn btn-doctorino btn-block" data-toggle="modal" data-target="#RDVModalSubmit" data-rdv_date="2023-12-13" data-rdv_time_start="10:00" data-rdv_time_end="11:00">10:00 - 11:00</button></div><div class="col-sm-6 col-md-4 mb-2"><button class="btn btn-doctorino btn-block" data-toggle="modal" data-target="#RDVModalSubmit" data-rdv_date="2023-12-13" data-rdv_time_start="11:00" data-rdv_time_end="12:00">11:00 - 12:00</button></div><div class="col-sm-6 col-md-4 mb-2"><button class="btn btn-doctorino btn-block" data-toggle="modal" data-target="#RDVModalSubmit" data-rdv_date="2023-12-13" data-rdv_time_start="12:00" data-rdv_time_end="13:00">12:00 - 13:00</button></div><div class="col-sm-6 col-md-4 mb-2"><button class="btn btn-doctorino btn-block" data-toggle="modal" data-target="#RDVModalSubmit" data-rdv_date="2023-12-13" data-rdv_time_start="13:00" data-rdv_time_end="14:00">13:00 - 14:00</button></div><div class="col-sm-6 col-md-4 mb-2"><button class="btn btn-doctorino btn-block" data-toggle="modal" data-target="#RDVModalSubmit" data-rdv_date="2023-12-13" data-rdv_time_start="14:00" data-rdv_time_end="15:00">14:00 - 15:00</button></div><div class="col-sm-6 col-md-4 mb-2"><button class="btn btn-doctorino btn-block" data-toggle="modal" data-target="#RDVModalSubmit" data-rdv_date="2023-12-13" data-rdv_time_start="15:00" data-rdv_time_end="16:00">15:00 - 16:00</button></div><div class="col-sm-6 col-md-4 mb-2"><button class="btn btn-doctorino btn-block" data-toggle="modal" data-target="#RDVModalSubmit" data-rdv_date="2023-12-13" data-rdv_time_start="16:00" data-rdv_time_end="17:00">16:00 - 17:00</button></div></div>
+
+                  <div class="row mb-2 myorders"></div>
+                  <div class="alert alert-danger text-center" role="alert" id="help-block" style="display:none">
+                     <img src="img/calendar.png"><br>
+                     <b>No hay fecha seleccionada</b>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+   </div>
+</div>
+<!-- Appointment Modal-->
+<div class="modal fade" id="RDVModalSubmit" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+   <div class="modal-dialog" role="document">
+      <div class="modal-content">
+         <div class="modal-header">
+            <h5 class="modal-title" id="exampleModalLabel">Estas seguro de la fecha</h5>
+            <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">×</span>
+            </button>
+         </div>
+         <div class="modal-body">
+               <p><b>Paciente :</b> <span id="patient_name"></span></p>
+               <p><b>Fecha :</b> <label class="badge badge-primary-soft" id="rdv_date"></label></p>
+               <p><b>Ranura de tiempo :</b> <label class="badge badge-primary-soft" id="rdv_time"></span></label></p>
+               <p><b>Reason for visit :</b> <label class="badge badge-primary-soft" id="reason_for_visit"></span></label></p>
+         </div>
+         <div class="modal-footer">
+            <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancelar</button>
+            <a class="btn btn-primary text-white"
+               onclick="event.preventDefault();
+               document.getElementById('rdv-form').submit();">Guardar</a>
+            <form id="rdv-form" action="appointment/create" method="POST" class="d-none">
+               <input type="hidden" name="patient" id="patient_input">
+               <input type="hidden" name="rdv_time_date" id="rdv_date_input">
+               <input type="hidden" name="rdv_time_start" id="rdv_time_start_input">
+               <input type="hidden" name="rdv_time_end" id="rdv_time_end_input">
+               <input type="hidden" name="send_sms" id="send_sms">
+               <input type="hidden" name="reason" id="reason_for_visit_input">
+               <input type="hidden" name="_token" value="pOLiPAjtC7Lkr9DFTlDjr22pdPYwoGFaZNRmqSKO">            </form>
+         </div>
+      </div>
+   </div>
+</div>
+
+
+
+                     <!-- Page Heading -->
+                  </div>
+                  <!-- /.container-fluid -->
+               </div>
+               <!-- End of Main Content -->
+               <!-- Footer -->
+               <footer class="sticky-footer bg-white">
+                  <div class="container my-auto">
+                     <div class="copyright my-auto">
+                        <span> Creado por <a href="/" target="_blank"> Amelia</a> 2025</span>
+                        <span style="float: right;">Version 4.0</span>
+                     </div>
+                  </div>
+               </footer>
+               <!-- End of Footer -->
+            </div>
+            <!-- End of Content Wrapper -->
+         </div>
+         <!-- End of Page Wrapper -->
+      </div>
+      <!-- Scroll to Top Button-->
+      <a class="scroll-to-top rounded" href="#page-top">
+      <i class="fas fa-angle-up"></i>
+      </a>
+      <!-- Logout Modal-->
+      <div class="modal fade" id="logoutModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+         <div class="modal-dialog" role="document">
+            <div class="modal-content">
+               <div class="modal-header">
+                  <h5 class="modal-title" id="exampleModalLabel">Cerrar sesión</h5>
+                  <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+                  <span aria-hidden="true">×</span>
+                  </button>
+               </div>
+               <div class="modal-body">¿Esta seguro que desea cerrar sesión?</div>
+               <div class="modal-footer">
+                  <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancelar</button>
+                  <a class="btn btn-primary" href="index.html" >Cerrar sesión</a>
+
+               </div>
+            </div>
+         </div>
+      </div>
+
+
+      <!-- Delete Modal-->
+      <div class="modal fade" id="DeleteModal" tabindex="-1" role="dialog" aria-labelledby="DeleteModalLabel" aria-hidden="true">
+         <div class="modal-dialog" role="document">
+            <div class="modal-content">
+               <div class="modal-header">
+                  <h5 class="modal-title" id="exampleModalLabel">Borrar</h5>
+                  <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+                  <span aria-hidden="true">×</span>
+                  </button>
+               </div>
+               <div class="modal-body">Eliminar alerta</div>
+               <div class="modal-footer">
+                  <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancelar</button>
+                  <a class="btn btn-danger" id="delete_link">Borrar</a>
+               </div>
+            </div>
+         </div>
+      </div>
+      
+   <script src="dashboard/js/vue.js"></script>
+   <script src="dashboard/vendor/jquery/jquery.min.js"></script>
+
+      <!-- Bootstrap core JavaScript-->
+   <!-- Bootstrap core JavaScript-->
+    <script src="dashboard/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+      <script src="dashboard/js/gijgo.min.js" type="text/javascript"></script>
+      <script src="dashboard/js/jquery.repeatable.js" type="text/javascript"></script>
+       <script src="dashboard/js/bootstrap-notify.min.js"></script>
+       <script src="/dashboard/js/printThis.js"></script>
+
+      <script src="js/custom.js"></script>
+
+      <script src="dashboard/js/interfaz/menu-amelia.js?v=2"></script>
+
+      <script src="dashboard/js/interfaz/citas.js"></script>
+      <script src="dashboard/js/cute-alert.js"></script>
+      <script src="dashboard/js/notis.js"></script>
+            
+                        
+            
+      <script src="dashboard/js/select2.min.js"></script>
+
+<script type="text/javascript">
+// In your Javascript (external .js resource or <script> tag)
+$(document).ready(function() {
+    $('.multiselect-doctorino').select2();
+});
+</script>
+
+   </body>
+</html>

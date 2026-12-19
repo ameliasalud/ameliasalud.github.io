@@ -1,0 +1,1301 @@
+<html lang="en" class="layout-navbar-fixed layout-wide layout-menu-fixed" dir="ltr" data-theme="theme-semi-dark" data-assets-path="js/" data-template="vertical-menu-template-bordered" data-style="dark"><head>
+<script src="/dashboard/js/interfaz/cn.js?v=sandbox2"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
+
+  <title>Panel | Servicios</title>
+
+  
+  <meta name="description" content="Materialize – is the most developer friendly &amp; highly customizable Admin Dashboard Template.">
+  <meta name="keywords" content="dashboard, material, material design, bootstrap 5 dashboard, bootstrap 5 design, bootstrap 5">
+  <!-- Canonical SEO -->
+  <link rel="canonical" href="https://1.envato.market/materialize_admin">
+  
+  
+  <!-- ? PROD Only: Google Tag Manager (Default ThemeSelection: GTM-5DDHKGP, PixInvent: GTM-5J3LMKC) -->
+  
+  <!-- End Google Tag Manager -->
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/img/amelia.svg">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+ <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;ampdisplay=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="css/remixicon.css">
+  <link rel="stylesheet" href="css/flag-icons.css">
+  
+  <!-- Menu waves for no-customizer fix -->
+  <link rel="stylesheet" href="css/node-waves.css">
+
+  <!-- Core CSS -->
+  
+  
+  <link rel="stylesheet" href="css/demo.css">
+  
+  <!-- Vendors CSS -->
+  <link rel="stylesheet" href="css/perfect-scrollbar.css">
+  <link rel="stylesheet" href="css/typeahead.css"> 
+
+      <link rel="stylesheet" href="https://demos.pixinvent.com/materialize-html-admin-template/assets/vendor/css/pages/page-faq.css" />
+  
+
+  <!-- Page CSS -->
+  <link rel="stylesheet" href="css/page-profile.css">
+
+
+  <!-- Helpers -->
+  <script src="js/helpers.js"></script>
+  
+  <style type="text/css">
+.layout-menu-fixed .layout-navbar-full .layout-menu,
+.layout-menu-fixed-offcanvas .layout-navbar-full .layout-menu {
+top: 64px !important;
+}
+.layout-page {
+padding-top: 64px !important;
+}
+.content-wrapper {
+padding-bottom: 60.625px !important;
+}
+
+
+
+.tooltip {
+  position: fixed !important; /* Evita que se desplace dinámicamente */
+  transform: translateY(-10px); /* Ajusta la posición vertical */
+}
+
+.tooltip-arrow {
+  display: block;
+  position: fixed !important;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+
+
+</style>
+  <!--! Template customizer & Theme config files MUST be included after core stylesheets and helpers.js in the <head> section -->
+  <!--? Template customizer: To hide customizer set displayCustomizer value false in config.js.  -->
+  <script src="js/template-customizer.js">
+
+  </script>
+  <style>
+    #template-customizer {
+      font-family: "Open Sans", BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol" !important;
+      font-size: inherit !important;
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100%;
+      z-index: 99999999;
+      display: -webkit-box;
+      display: -ms-flexbox;
+      display: flex;
+      -webkit-box-orient: vertical;
+      -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+      flex-direction: column;
+      width: 400px;
+      -webkit-box-shadow: 0px 8px 26px 0px rgba(38, 43, 67, .18);
+      box-shadow: 0px 8px 26px 0px rgba(38, 43, 67, .18);
+      -webkit-transition: all .2s ease-in;
+      -o-transition: all .2s ease-in;
+      transition: all .2s ease-in;
+      -webkit-transform: translateX(420px);
+      -ms-transform: translateX(420px);
+      transform: translateX(420px)
+    }
+  
+    .dark-style #template-customizer {
+      -webkit-box-shadow: 0px 8px 26px 0px rgba(16, 17, 33, .3);
+      box-shadow: 0px 8px 26px 0px rgba(16, 17, 33, .3)
+    }
+  
+    #template-customizer h5 {
+      position: relative;
+      font-size: 11px
+    }
+  
+    #template-customizer>h5 {
+      flex: 0 0 auto
+    }
+  
+    #template-customizer .disabled {
+      color: #d1d2d3 !important
+    }
+  
+    #template-customizer .form-label {
+      font-size: .9375rem;
+      font-weight: 500
+    }
+  
+    #template-customizer .form-check-label {
+      font-size: .8125rem;
+      color: var(--bs-body-color)
+    }
+  
+    #template-customizer .template-customizer-t-panel_header {
+      font-size: .9375rem
+    }
+  
+    #template-customizer.template-customizer-open {
+      -webkit-transition-delay: .1s;
+      -o-transition-delay: .1s;
+      transition-delay: .1s;
+      -webkit-transform: none !important;
+      -ms-transform: none !important;
+      transform: none !important
+    }
+  
+    #template-customizer.template-customizer-open .custom-option.checked {
+      color: var(--bs-primary);
+      border-width: 2px;
+      margin: 0
+    }
+  
+    #template-customizer .template-customizer-header a:hover {
+      color: inherit !important
+    }
+  
+    #template-customizer .template-customizer-open-btn {
+      position: absolute;
+      top: 180px;
+      left: 0;
+      z-index: -1;
+      display: block;
+      width: 38px;
+      height: 38px;
+      border-top-left-radius: 50%;
+      border-bottom-left-radius: 50%;
+      background: var(--bs-primary);
+      color: #fff !important;
+      text-align: center;
+      font-size: 18px !important;
+      line-height: 38px;
+      opacity: 1;
+      -webkit-transition: all .1s linear .2s;
+      -o-transition: all .1s linear .2s;
+      transition: all .1s linear .2s;
+      -webkit-transform: translateX(-58px);
+      -ms-transform: translateX(-58px);
+      transform: translateX(-58px)
+    }
+  
+    @media(max-width: 991.98px) {
+      #template-customizer .template-customizer-open-btn {
+        top: 145px
+      }
+    }
+  
+    .dark-style #template-customizer .template-customizer-open-btn {
+      background: var(--bs-primary)
+    }
+  
+    #template-customizer .template-customizer-open-btn::before {
+      content: "";
+      width: 22px;
+      height: 22px;
+      display: block;
+      background-size: 100% 100%;
+      position: absolute;
+      background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAAXNSR0IArs4c6QAABClJREFUaEPtmY1RFEEQhbsjUCIQIhAiUCNQIxAiECIQIxAiECIAIpAMhAiECIQI2vquZqnZvp6fhb3SK5mqq6Ju92b69bzXf6is+dI1t1+eAfztG5z1BsxsU0S+ici2iPB3vm5E5EpEDlSVv2dZswFIxv8UkZcNy+5EZGcuEHMCOBeR951uvVDVD53vVl+bE8DvDu8Pxtyo6ta/BsByg1R15Bwzqz5/LJgn34CZwfnPInI4BUB6/1hV0cSjVxcAM4PbcBZjL0XklIPN7Is3fLCkdQPpPYw/VNXj5IhPIvJWRIhSl6p60ULWBGBm30Vk123EwRxCuIzWkkjNrCZywith10ewE1Xdq4GoAjCz/RTXW44Ynt+LyBEfT43kYfbj86J3w5Q32DNcRQDpwF+dkQXDMey8xem0L3TEqB4g3PZWad8agBMRgZPeu96D1/C2Zbh3X0p80Op1xxloztN48bMQQNoc7+eLEuAoPSPiIDY4Ooo+E6ixeNXM+D3GERz2U3CIqMstLJUgJQDe+7eq6mub0NYEkLAKwEHkiBQDCZtddZCZ8d6r7JDwFkoARklHRPZUFVDVZWbwGuNrC4EfdOzFrRABh3Wnqhv+d70AEBLGFROPmeHlnM81G69UdSd6IUuM0GgUVn1uqWmg5EmMfBeEyB7Pe3txBkY+rGT8j0J+WXq/BgDkUCaqLgEAnwcRog0veMIqFAAwCy2wnw+bI2GaGboBgF9k5N0o0rUSGUb4eO0BeO9j/GYhkSHMHMTIqwGARX6p6a+nlPBl8kZuXMD9j6pKfF9aZuaFOdJCEL5D4eYb9wCYVCanrBmGyii/tIq+SLj/HQBCaM5bLzwfPqdQ6FpVHyra4IbuVbXaY7dETC2ESPNNWiIOi69CcdgSMXsh4tNSUiklMgwmC0aNd08Y5WAES6HHehM4gu97wyhBgWpgqXsrASglprDy7CwhehMZOSbK6JMSma+Fio1KltCmlBIj7gfZOGx8ppQSXrhzFnOhJ/31BDkjFHRvOd09x0mRBA9SFgxUgHpQg0q0t5ymPMlL+EnldFTfDA0NAmf+OTQ0X0sRouf7NNkYGhrOYNrxtIaGg83MNzVDSe3LXLhP7O/yrCsCz1zlWTpjWkuZAOBpX3yVnLqI1yLCOKU6qMrmP7SSrUEw54XF4WBIK5FxCMOr3lVsfGqNSmPzBXUnJTIX1jyVBq9wO6UObOpgC5GjO98vFKnTdQMZXxEsWZlDiCZMIxAbNxQOqlpVZtobejBaZNoBnRDzMFpkxvTQOD36BlrcySZuI6p1ACB6LU3wWuf5581+oHfD1vi89bz3nFUC8Nm7ZlP3nKkFbM4bWPt/MSFwklprYItwt6cmvpWJ2IVcQBCz6bLysSCv3SaANCiTsnaNRrNRqMXVVT1/BrAqz/buu/Y38Ad3KC5PARej0QAAAABJRU5ErkJggg==);
+      margin: 8px 10px
+    }
+  
+    .customizer-hide #template-customizer .template-customizer-open-btn {
+      display: none
+    }
+  
+    [dir=rtl] #template-customizer .template-customizer-open-btn {
+      border-radius: 0;
+      border-top-right-radius: 50%;
+      border-bottom-right-radius: 50%
+    }
+  
+    [dir=rtl] #template-customizer .template-customizer-open-btn::before {
+      margin-left: -2px
+    }
+  
+    #template-customizer.template-customizer-open .template-customizer-open-btn {
+      opacity: 0;
+      -webkit-transition-delay: 0s;
+      -o-transition-delay: 0s;
+      transition-delay: 0s;
+      -webkit-transform: none !important;
+      -ms-transform: none !important;
+      transform: none !important
+    }
+  
+    #template-customizer .template-customizer-inner {
+      position: relative;
+      overflow: auto;
+      -webkit-box-flex: 0;
+      -ms-flex: 0 1 auto;
+      flex: 0 1 auto;
+      opacity: 1;
+      -webkit-transition: opacity .2s;
+      -o-transition: opacity .2s;
+      transition: opacity .2s
+    }
+  
+    #template-customizer .template-customizer-inner>div:first-child>hr:first-of-type {
+      display: none !important
+    }
+  
+    #template-customizer .template-customizer-inner>div:first-child>h5:first-of-type {
+      padding-top: 0 !important
+    }
+  
+    #template-customizer .template-customizer-themes-inner {
+      position: relative;
+      opacity: 1;
+      -webkit-transition: opacity .2s;
+      -o-transition: opacity .2s;
+      transition: opacity .2s
+    }
+  
+    #template-customizer .template-customizer-theme-item {
+      display: -webkit-box;
+      display: -ms-flexbox;
+      display: flex;
+      -webkit-box-align: center;
+      align-items: center;
+      -ms-flex-align: center;
+      -webkit-box-flex: 1;
+      -ms-flex: 1 1 100%;
+      flex: 1 1 100%;
+      -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding: 0 24px;
+      width: 100%;
+      cursor: pointer
+    }
+  
+    #template-customizer .template-customizer-theme-item input {
+      position: absolute;
+      z-index: -1;
+      opacity: 0
+    }
+  
+    #template-customizer .template-customizer-theme-item input~span {
+      opacity: .25;
+      -webkit-transition: all .2s;
+      -o-transition: all .2s;
+      transition: all .2s
+    }
+  
+    #template-customizer .template-customizer-theme-item .template-customizer-theme-checkmark {
+      display: inline-block;
+      width: 6px;
+      height: 12px;
+      border-right: 1px solid;
+      border-bottom: 1px solid;
+      opacity: 0;
+      -webkit-transition: all .2s;
+      -o-transition: all .2s;
+      transition: all .2s;
+      -webkit-transform: rotate(45deg);
+      -ms-transform: rotate(45deg);
+      transform: rotate(45deg)
+    }
+  
+    [dir=rtl] #template-customizer .template-customizer-theme-item .template-customizer-theme-checkmark {
+      border-right: none;
+      border-left: 1px solid;
+      -webkit-transform: rotate(-45deg);
+      -ms-transform: rotate(-45deg);
+      transform: rotate(-45deg)
+    }
+  
+    #template-customizer .template-customizer-theme-item input:checked:not([disabled])~span,
+    #template-customizer .template-customizer-theme-item:hover input:not([disabled])~span {
+      opacity: 1
+    }
+  
+    #template-customizer .template-customizer-theme-item input:checked:not([disabled])~span .template-customizer-theme-checkmark {
+      opacity: 1
+    }
+  
+    #template-customizer .template-customizer-theme-colors span {
+      display: block;
+      margin: 0 1px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      -webkit-box-shadow: 0 0 0 1px rgba(0, 0, 0, .1) inset;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, .1) inset
+    }
+  
+    #template-customizer.template-customizer-loading .template-customizer-inner,
+    #template-customizer.template-customizer-loading-theme .template-customizer-themes-inner {
+      opacity: .2
+    }
+  
+    #template-customizer.template-customizer-loading .template-customizer-inner::after,
+    #template-customizer.template-customizer-loading-theme .template-customizer-themes-inner::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 999;
+      display: block
+    }
+
+ 
+  
+    @media(max-width: 1200px) {
+      #template-customizer {
+        display: none;
+        visibility: hidden !important
+      }
+    }
+  
+    @media(max-width: 575.98px) {
+      #template-customizer {
+        width: 300px;
+        -webkit-transform: translateX(320px);
+        -ms-transform: translateX(320px);
+        transform: translateX(320px)
+      }
+    }
+  
+    .layout-menu-100vh #template-customizer {
+      height: 100vh
+    }
+  
+    [dir=rtl] #template-customizer {
+      right: auto;
+      left: 0;
+      -webkit-transform: translateX(-420px);
+      -ms-transform: translateX(-420px);
+      transform: translateX(-420px)
+    }
+  
+    [dir=rtl] #template-customizer .template-customizer-open-btn {
+      right: 0;
+      left: auto;
+      -webkit-transform: translateX(58px);
+      -ms-transform: translateX(58px);
+      transform: translateX(58px)
+    }
+  
+    [dir=rtl] #template-customizer .template-customizer-close-btn {
+      right: auto;
+      left: 0
+    }
+  
+    #template-customizer .template-customizer-layouts-options[disabled] {
+      opacity: .5;
+      pointer-events: none
+    }
+  
+    [dir=rtl] .template-customizer-t-style_switch_light {
+      padding-right: 0 !important
+    }
+
+    :root {
+    --bs-base-color-rgb: 38, 43, 67;
+}
+
+
+ 
+
+  </style> <!--? Config:  Mandatory theme config file contain global vars & default theme options, Set your preferred theme option in this file.  -->
+  <script src="js/config.js"></script>
+ 
+  
+<link rel="stylesheet" href="/css/amelia.css">
+<script defer src="/js/amelia-marca.js"></script>
+</head>
+
+<body>
+
+
+<!-- ?PROD Only: Google Tag Manager (noscript) (Default ThemeSelection: GTM-5DDHKGP, PixInvent: GTM-5J3LMKC) -->
+
+<!-- End Google Tag Manager (noscript) -->
+
+<!-- Layout wrapper -->
+<div class="layout-wrapper layout-content-navbar  ">
+<div class="layout-container">
+
+  
+  
+
+
+
+
+<!-- Menu -->
+
+<aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme" data-bg-class="bg-menu-theme" style="touch-action: none; user-select: none; -webkit-user-drag: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);">
+
+
+<div class="app-brand demo ">
+  <a href="index.html" class="app-brand-link">
+    <span class="amelia-marca"><img src="/img/amelia-02.png" alt="Amelia"></span>
+  </a>
+
+  <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M8.47365 11.7183C8.11707 12.0749 8.11707 12.6531 8.47365 13.0097L12.071 16.607C12.4615 16.9975 12.4615 17.6305 12.071 18.021C11.6805 18.4115 11.0475 18.4115 10.657 18.021L5.83009 13.1941C5.37164 12.7356 5.37164 11.9924 5.83009 11.5339L10.657 6.707C11.0475 6.31653 11.6805 6.31653 12.071 6.707C12.4615 7.09747 12.4615 7.73053 12.071 8.121L8.47365 11.7183Z" fill-opacity="0.9"></path>
+      <path d="M14.3584 11.8336C14.0654 12.1266 14.0654 12.6014 14.3584 12.8944L18.071 16.607C18.4615 16.9975 18.4615 17.6305 18.071 18.021C17.6805 18.4115 17.0475 18.4115 16.657 18.021L11.6819 13.0459C11.3053 12.6693 11.3053 12.0587 11.6819 11.6821L16.657 6.707C17.0475 6.31653 17.6805 6.31653 18.071 6.707C18.4615 7.09747 18.4615 7.73053 18.071 8.121L14.3584 11.8336Z" fill-opacity="0.4"></path>
+    </svg>
+  </a>
+</div>
+
+<div class="menu-inner-shadow" style="display: block;"></div>
+
+
+
+
+<ul id="dynamic-menu" class="menu-inner py-1 overflow-auto"></ul>
+
+
+
+</aside>
+<!-- / Menu -->
+
+  
+
+<div class="layout-page">
+      
+      
+
+
+
+  <!-- Navbar -->
+  
+  <nav class="layout-navbar navbar navbar-expand-xl navbar-detached align-items-center bg-navbar-theme container-fluid" id="layout-navbar">
+    
+  
+    
+  
+        
+        
+  
+        
+        
+        <div class="layout-menu-toggle navbar-nav align-items-xl-center me-4 me-xl-0   d-xl-none ">
+          <a class="nav-item nav-link px-0 me-xl-6" href="javascript:void(0)">
+            <i class="ri-menu-fill ri-22px"></i>
+          </a>
+        </div>
+        
+  
+        <div class="navbar-nav-right d-flex align-items-center" id="navbar-collapse">
+
+      
+
+      
+
+      
+
+          <ul class="navbar-nav flex-row align-items-center ms-auto">
+    
+            
+            
+            <!-- Style Switcher -->
+            <li class="nav-item dropdown-style-switcher dropdown me-1 me-xl-0">
+              <a class="nav-link btn btn-text-secondary rounded-pill btn-icon dropdown-toggle hide-arrow waves-effect waves-light" href="javascript:void(0);" data-bs-toggle="dropdown">
+                <i class="ri-22px ri-sun-line"></i>
+              </a>
+              <ul class="dropdown-menu dropdown-menu-end dropdown-styles">
+                <li>
+                  <a class="dropdown-item waves-effect active" href="javascript:void(0);" data-theme="light">
+                    <span class="align-middle"><i class="ri-sun-line ri-22px me-3"></i>Claro</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="dropdown-item waves-effect" href="javascript:void(0);" data-theme="dark">
+                    <span class="align-middle"><i class="ri-moon-clear-line ri-22px me-3"></i>Oscuro</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="dropdown-item waves-effect" href="javascript:void(0);" data-theme="system">
+                    <span class="align-middle"><i class="ri-computer-line ri-22px me-3"></i>Sistema</span>
+                  </a>
+                </li>
+              </ul>
+            </li>
+            <!-- / Style Switcher-->
+            
+            <!-- Quick links  -->
+          <li class="nav-item dropdown-shortcuts navbar-dropdown dropdown me-1 me-xl-0">
+            <a class="nav-link btn btn-text-secondary rounded-pill btn-icon dropdown-toggle hide-arrow waves-effect waves-light" href="javascript:void(0);" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+              <i class="ri-star-smile-line ri-22px"></i>
+            </a>
+            <div class="dropdown-menu dropdown-menu-end py-0">
+              <div class="dropdown-menu-header border-bottom py-50">
+                <div class="dropdown-header d-flex align-items-center py-2">
+                  <h6 class="mb-0 me-auto">Principales</h6>
+                  <a href="javascript:void(0)" class="btn btn-text-secondary rounded-pill btn-icon dropdown-shortcuts-add text-heading waves-effect waves-light" data-bs-toggle="tooltip" data-bs-placement="top" aria-label="Add shortcuts" data-bs-original-title="Add shortcuts"><i class="ri-add-line ri-24px"></i></a>
+                </div>
+              </div>
+              <div class="dropdown-shortcuts-list scrollable-container ps">
+                <div class="row row-bordered overflow-visible g-0">
+                  <div class="dropdown-shortcuts-item col">
+                    <span class="dropdown-shortcuts-icon rounded-circle mb-3">
+                      <i class="ri-pie-chart-2-line ri-26px text-heading"></i>
+                    </span>
+                    <a href="panelprincipal.html" class="stretched-link">Panel</a>
+                    <small class="mb-0">Resumen del sistema</small>
+                  </div>
+                  <div class="dropdown-shortcuts-item col">
+                    <span class="dropdown-shortcuts-icon rounded-circle mb-3">
+                      <i class="ri-file-text-line ri-26px text-heading"></i>
+                    </span>
+                    <a href="panelservicios.html" class="stretched-link">Servicios</a>
+                    <small class="mb-0">Solicitudes y asignaciones</small>
+                  </div>
+                </div>
+                <div class="row row-bordered overflow-visible g-0">
+                  <div class="dropdown-shortcuts-item col">
+                    <span class="dropdown-shortcuts-icon rounded-circle mb-3">
+                      <i class="ri-user-line ri-26px text-heading"></i>
+                    </span>
+                    <a href="addPaciente.html" class="stretched-link">Pacientes</a>
+                    <small class="mb-0">Gestión de pacientes</small>
+                  </div>
+                  <div class="dropdown-shortcuts-item col">
+                    <span class="dropdown-shortcuts-icon rounded-circle mb-3">
+                      <i class="ri-computer-line ri-26px text-heading"></i>
+                    </span>
+                    <a href="roles.html" class="stretched-link">Gestion de roles</a>
+                    <small class="mb-0">Permisos</small>
+                  </div>
+                </div>
+                <div class="row row-bordered overflow-visible g-0">
+                 
+                  <div class="dropdown-shortcuts-item col">
+                    <span class="dropdown-shortcuts-icon rounded-circle mb-3">
+                      <i class="ri-settings-4-line ri-26px text-heading"></i>
+                    </span>
+                    <a href="addempresa.html" class="stretched-link">Ajustes</a>
+                    <small class="mb-0">Account Settings</small>
+                  </div>
+                  <div class="dropdown-shortcuts-item col">
+                    <span class="dropdown-shortcuts-icon rounded-circle mb-3">
+                      <i class="ri-tv-2-line ri-26px text-heading"></i>
+                    </span>
+                    <a href="alertas.html" class="stretched-link">Alertas</a>
+                    <small class="mb-0">Useful Popups</small>
+                  </div>
+                </div>
+             
+              <div class="ps__rail-x" style="left: 0px; bottom: 0px;"><div class="ps__thumb-x" tabindex="0" style="left: 0px; width: 0px;"></div></div><div class="ps__rail-y" style="top: 0px; right: 0px;"><div class="ps__thumb-y" tabindex="0" style="top: 0px; height: 0px;"></div></div></div>
+            </div>
+          </li>
+          <!-- Quick links -->
+    
+            <!-- Notification -->
+            <li class="nav-item dropdown-notifications navbar-dropdown dropdown me-4 me-xl-1">
+              <a class="nav-link btn btn-text-secondary rounded-pill btn-icon dropdown-toggle hide-arrow waves-effect waves-light" href="javascript:void(0);" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                <i class="ri-notification-2-line ri-22px"></i>
+                <span class="position-absolute top-0 start-50 translate-middle-y badge badge-dot bg-danger mt-2 border"></span>
+              </a>
+              <ul class="dropdown-menu dropdown-menu-end py-0">
+                <li class="dropdown-menu-header border-bottom py-50">
+                  <div class="dropdown-header d-flex align-items-center py-2">
+                    <h6 class="mb-0 me-auto">Notificaciones</h6>
+                    <div class="d-flex align-items-center">
+                      <span class="badge rounded-pill bg-label-primary fs-xsmall me-2">8 nuevas</span>
+                      <a href="javascript:void(0)" class="btn btn-text-secondary rounded-pill btn-icon dropdown-notifications-all waves-effect waves-light" data-bs-toggle="tooltip" data-bs-placement="top" aria-label="Mark all as read" data-bs-original-title="Mark all as read"><i class="ri-mail-open-line text-heading ri-20px"></i></a>
+                    </div>
+                  </div>
+                </li>
+                <li class="dropdown-notifications-list scrollable-container ps">
+                  <ul class="list-group list-group-flush">
+          <li class="list-group-item list-group-item-action dropdown-notifications-item waves-effect">
+            <div class="d-flex">
+              <div class="flex-shrink-0 me-3">
+                <div class="avatar">
+                  <img src="/img/amelia.svg" alt="" class="rounded-circle">
+                </div>
+              </div>
+              <div class="flex-grow-1">
+                <h6 class="small mb-1">Notificacion de prueba 🎉</h6>
+                <small class="mb-1 d-block text-body">Descripción de la notificación</small>
+                <small class="text-muted">20/02/2026</small>
+              </div>
+              <div class="flex-shrink-0 dropdown-notifications-actions">
+                <a href="javascript:void(0)" class="dropdown-notifications-read"><span class="badge badge-dot"></span></a>
+                <a href="javascript:void(0)" class="dropdown-notifications-archive"><span class="ri-close-line ri-20px"></span></a>
+              </div>
+            </div>
+          </li>
+
+        </ul>
+                <div class="ps__rail-x" style="left: 0px; bottom: 0px;"><div class="ps__thumb-x" tabindex="0" style="left: 0px; width: 0px;"></div></div><div class="ps__rail-y" style="top: 0px; right: 0px;"><div class="ps__thumb-y" tabindex="0" style="top: 0px; height: 0px;"></div></div></li>
+                <li class="border-top">
+                  <div class="d-grid p-4">
+                    <a class="btn btn-primary btn-sm d-flex waves-effect waves-light" href="javascript:void(0);">
+                      <small class="align-middle">Ver todas las notificaciones</small>
+                    </a>
+                  </div>
+                </li>
+              </ul>
+            </li>
+            <!--/ Notification -->
+    
+            <!-- User -->
+            <li class="nav-item navbar-dropdown dropdown-user dropdown">
+              <a class="nav-link dropdown-toggle hide-arrow" href="javascript:void(0);" data-bs-toggle="dropdown">
+                <div class="avatar avatar-online">
+                  <img src="/img/amelia.svg" alt="" class="rounded-circle">
+                </div>
+              </a>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li>
+                  <a class="dropdown-item waves-effect" href="addempresa.html">
+                    <div class="d-flex">
+                      <div class="flex-shrink-0 me-2">
+                        <div class="avatar avatar-online">
+                          <img src="/img/amelia.svg" alt="" class="rounded-circle">
+                        </div>
+                      </div>
+                      <div class="flex-grow-1">
+                        <span class="fw-medium d-block small">Arturo Morales Villavicencio</span>
+                        <small class="text-muted">Admin</small>
+                      </div>
+                    </div>
+                  </a>
+                </li>
+                <li>
+                  <div class="dropdown-divider"></div>
+                </li>
+                <li>
+                  <a class="dropdown-item waves-effect" href="perfiladmin.html">
+                    <i class="ri-user-3-line ri-22px me-3"></i><span class="align-middle">Mi Perfil</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="dropdown-item waves-effect" href="addempresa.html">
+                    <i class="ri-settings-4-line ri-22px me-3"></i><span class="align-middle">Ajustes</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="dropdown-item waves-effect" href="facturacion.html">
+                    <span class="d-flex align-items-center align-middle">
+                      <i class="flex-shrink-0 ri-file-text-line ri-22px me-3"></i>
+                      <span class="flex-grow-1 align-middle">Facturación</span>
+                      <!--<span class="flex-shrink-0 badge badge-center rounded-pill bg-danger">4</span>-->
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <div class="dropdown-divider"></div>
+                </li>
+           
+                <li>
+                  <div class="d-grid px-4 pt-2 pb-1">
+                    <a class="btn btn-sm btn-danger d-flex waves-effect waves-light" href="#" onclick="cerrar()">
+                      <small class="align-middle">Cerrar sesión</small>
+                      <i class="ri-logout-box-r-line ms-2 ri-16px"></i>
+                    </a>
+                  </div>
+                </li>
+              </ul>
+            </li>
+            <!--/ User -->
+            
+    
+    
+          </ul>
+        </div>
+  
+        
+        <!-- Search Small Screens -->
+        <div class="navbar-search-wrapper search-input-wrapper d-none">
+          <span class="twitter-typeahead" style="position: relative; display: inline-block;"><input type="text" class="form-control search-input border-0 container-fluid tt-input" placeholder="Search..." aria-label="Search..." autocomplete="off" spellcheck="false" dir="auto" style="position: relative; vertical-align: top;"><pre aria-hidden="true" style="position: absolute; visibility: hidden; white-space: pre; font-family: Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Oxygen, Ubuntu, Cantarell, &quot;Fira Sans&quot;, &quot;Droid Sans&quot;, &quot;Helvetica Neue&quot;, sans-serif; font-size: 15px; font-style: normal; font-variant: normal; font-weight: 400; word-spacing: 0px; letter-spacing: 0px; text-indent: 0px; text-rendering: auto; text-transform: none;"></pre><div class="tt-menu navbar-search-suggestion ps" style="position: absolute; top: 100%; left: 0px; z-index: 100; display: none;"><div class="tt-dataset tt-dataset-pages"></div><div class="tt-dataset tt-dataset-files"></div><div class="tt-dataset tt-dataset-members"></div><div class="ps__rail-x" style="left: 0px; bottom: 0px;"><div class="ps__thumb-x" tabindex="0" style="left: 0px; width: 0px;"></div></div><div class="ps__rail-y" style="top: 0px; right: 0px;"><div class="ps__thumb-y" tabindex="0" style="top: 0px; height: 0px;"></div></div></div></span>
+          <i class="ri-close-fill search-toggler cursor-pointer"></i>
+        </div>
+        
+        
+    
+  </nav>
+  
+  <!-- / Navbar -->
+  
+        
+  
+        <!-- Content wrapper -->
+        <div class="content-wrapper">
+  
+          <!-- Content -->
+    
+          
+            <div class="flex-grow-1 container-p-y container-fluid">
+              
+                    <div class="faq-header d-flex flex-column justify-content-center align-items-center h-px-300 position-relative overflow-hidden rounded-4">
+    <img src="https://demos.pixinvent.com/materialize-html-admin-template/assets/img/pages/header-light.png" class="scaleX-n1-rtl faq-banner-img h-px-300 z-n1" alt="background image" data-app-light-img="pages/header-light.png" data-app-dark-img="pages/header-dark.png" />
+    <h4 class="text-center text-primary mb-2">Hello, how can we help?</h4>
+    <p class="text-body text-center mb-0 px-4">or choose a category to quickly find the help you need</p>
+    <div class="input-wrapper mb-6 mt-7 input-group input-group-merge">
+      <span class="input-group-text" id="basic-addon1"><i class="icon-base ri ri-search-line"></i></span>
+      <input type="text" class="form-control" placeholder="Ask a question...." aria-label="Search" aria-describedby="basic-addon1" />
+    </div>
+  </div>  
+
+ 
+  
+  <div class="row mt-6">
+    <!-- Navigation -->
+    <div class="col-lg-3 col-md-4 col-12 mb-md-0 mb-4">
+      <div class="d-flex justify-content-between flex-column nav-align-left mb-2 mb-md-0">
+        <ul class="nav nav-pills flex-column flex-nowrap" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link waves-effect waves-light active" data-bs-toggle="tab" data-bs-target="#payment" aria-selected="true" role="tab">
+              <i class="ri-bank-card-line me-2"></i>
+              <span class="align-middle"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Pago</font></font></span>
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link waves-effect waves-light" data-bs-toggle="tab" data-bs-target="#delivery" aria-selected="false" role="tab" tabindex="-1">
+              <i class="ri-shopping-cart-line me-2"></i>
+              <span class="align-middle"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Entrega</font></font></span>
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link waves-effect waves-light" data-bs-toggle="tab" data-bs-target="#cancellation" aria-selected="false" role="tab" tabindex="-1">
+              <i class="ri-refresh-line me-2"></i>
+              <span class="align-middle"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Cancelación y devolución</font></font></span>
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link waves-effect waves-light" data-bs-toggle="tab" data-bs-target="#orders" aria-selected="false" role="tab" tabindex="-1">
+              <i class="ri-inbox-archive-line me-2"></i>
+              <span class="align-middle"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Mis pedidos</font></font></span>
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link waves-effect waves-light" data-bs-toggle="tab" data-bs-target="#product" aria-selected="false" role="tab" tabindex="-1">
+              <i class="ri-settings-4-line me-2"></i>
+              <span class="align-middle"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Productos y servicios</font></font></span>
+            </button>
+          </li>
+        </ul>
+        <div class="d-none d-md-block">
+          <div class="mt-4 text-center">
+            <img src="https://demos.pixinvent.com/materialize-html-admin-template/assets/img/illustrations/faq-illustration.png" class="img-fluid" width="135" alt="Preguntas frecuentes Imagen">
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- /Navigation -->
+  
+    <!-- FAQ's -->
+    <div class="col-lg-9 col-md-8 col-12">
+      <div class="tab-content p-0">
+        <div class="tab-pane fade active show" id="payment" role="tabpanel">
+          <div class="d-flex mb-4 gap-4">
+            <div class="avatar avatar-md">
+              <div class="avatar-initial bg-label-primary rounded-4">
+                <i class="ri-bank-card-line ri-30px"></i>
+              </div>
+            </div>
+            <div>
+              <h5 class="mb-0">
+                <span class="align-middle"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Pago</font></font></span>
+              </h5>
+              <span><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Obtenga ayuda con el pago</font></font></span>
+            </div>
+          </div>
+          <div id="accordionPayment" class="accordion">
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" aria-expanded="false" data-bs-target="#accordionPayment-1" aria-controls="accordionPayment-1"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">
+                  ¿Cuándo se realiza el pago de mi pedido?
+                </font></font></button>
+              </h2>
+  
+              <div id="accordionPayment-1" class="accordion-collapse collapse" style="">
+                <div class="accordion-body">
+                  Payment is taken during the checkout process when you pay for
+                  your order. The order number that appears on the confirmation
+                  screen indicates payment has been successfully processed.
+                </div>
+              </div>
+            </div>
+  
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#accordionPayment-2" aria-controls="accordionPayment-2" aria-expanded="false"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">
+                  ¿Cómo pago mi pedido?
+                </font></font></button>
+              </h2>
+              <div id="accordionPayment-2" class="accordion-collapse collapse" style="">
+                <div class="accordion-body">
+                  We accept Visa®, MasterCard®, American Express®, and PayPal®.
+                  Our servers encrypt all information submitted to them, so you
+                  can be confident that your credit card information will be kept
+                  safe and secure.
+                </div>
+              </div>
+            </div>
+  
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#accordionPayment-3" aria-controls="accordionPayment-3" aria-expanded="false"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">
+                  ¿Qué debo hacer si tengo problemas al realizar un pedido?
+                </font></font></button>
+              </h2>
+              <div id="accordionPayment-3" class="accordion-collapse collapse" style="">
+                <div class="accordion-body">
+                  For any technical difficulties you are experiencing with our
+                  website, please contact us at our
+                  <a href="javascript:void(0);">support portal</a>, or you can call us toll-free at
+                  <span class="fw-medium">1-000-000-000</span>, or email us at
+                  <a href="javascript:void(0);">order@companymail.com</a>
+                </div>
+              </div>
+            </div>
+  
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#accordionPayment-4" aria-controls="accordionPayment-4" aria-expanded="false"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">
+                  ¿Qué licencia necesito para un producto final al que sólo pueden acceder usuarios que pagan?
+                </font></font></button>
+              </h2>
+              <div id="accordionPayment-4" class="accordion-collapse collapse" style="">
+                <div class="accordion-body">
+                  If you have paying users or you are developing any SaaS products then you need an Extended License.
+                  For each products, you need a license. You can get free lifetime updates as well.
+                </div>
+              </div>
+            </div>
+  
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#accordionPayment-5" aria-controls="accordionPayment-5" aria-expanded="false"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">
+                  ¿Mi suscripción se renueva automáticamente?
+                </font></font></button>
+              </h2>
+              <div id="accordionPayment-5" class="accordion-collapse collapse" style="">
+                <div class="accordion-body">No, This is not subscription based item.Pastry pudding cookie toffee bonbon jujubes jujubes powder topping. Jelly beans gummi bears sweet roll bonbon muffin liquorice. Wafer lollipop sesame snaps.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tab-pane fade" id="delivery" role="tabpanel">
+          <div class="d-flex mb-4 gap-4 align-items-center">
+            <div class="avatar avatar-md">
+              <span class="avatar-initial bg-label-primary rounded-4">
+                <i class="ri-shopping-cart-line ri-30px"></i>
+              </span>
+            </div>
+            <div>
+              <h5 class="mb-0">
+                <span class="align-middle">Delivery</span>
+              </h5>
+              <span>Lorem ipsum, dolor sit amet.</span>
+            </div>
+          </div>
+          <div id="accordionDelivery" class="accordion">
+            <div class="accordion-item active">
+              <h2 class="accordion-header">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" aria-expanded="true" data-bs-target="#accordionDelivery-1" aria-controls="accordionDelivery-1">
+                  How would you ship my order?
+                </button>
+              </h2>
+  
+              <div id="accordionDelivery-1" class="accordion-collapse collapse show">
+                <div class="accordion-body">
+                  For large products, we deliver your product via a third party
+                  logistics company offering you the “room of choice” scheduled
+                  delivery service. For small products, we offer free parcel
+                  delivery.
+                </div>
+              </div>
+            </div>
+  
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#accordionDelivery-2" aria-controls="accordionDelivery-2">
+                  What is the delivery cost of my order?
+                </button>
+              </h2>
+              <div id="accordionDelivery-2" class="accordion-collapse collapse">
+                <div class="accordion-body">The cost of scheduled delivery is $69 or $99 per order, depending on the destination postal code. The parcel delivery is free.
+                </div>
+              </div>
+            </div>
+  
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#accordionDelivery-4" aria-controls="accordionDelivery-4">
+                  What to do if my product arrives damaged?
+                </button>
+              </h2>
+              <div id="accordionDelivery-4" class="accordion-collapse collapse">
+                <div class="accordion-body">
+                  We will promptly replace any product that is damaged in transit.
+                  Just contact our
+                  <a href="javascript:void(0);">support team</a>, to notify us of the situation
+                  within 48 hours of product arrival.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tab-pane fade" id="cancellation" role="tabpanel">
+          <div class="d-flex mb-4 gap-4 align-items-center">
+            <div class="avatar avatar-md">
+              <span class="avatar-initial bg-label-primary rounded-4">
+                <i class="ri-refresh-line ri-30px"></i>
+              </span>
+            </div>
+            <div>
+              <h5 class="mb-0"><span class="align-middle">Cancellation &amp; Return</span></h5>
+              <span>Lorem ipsum, dolor sit amet.</span>
+            </div>
+          </div>
+          <div id="accordionCancellation" class="accordion">
+            <div class="accordion-item active">
+              <h2 class="accordion-header">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" aria-expanded="true" data-bs-target="#accordionCancellation-1" aria-controls="accordionCancellation-1">
+                  Can I cancel my order?
+                </button>
+              </h2>
+  
+              <div id="accordionCancellation-1" class="accordion-collapse collapse show">
+                <div class="accordion-body">
+                  <p>
+                    Scheduled delivery orders can be cancelled 72 hours prior to
+                    your selected delivery date for full refund.
+                  </p>
+                  <p class="mb-0">
+                    Parcel delivery orders cannot be cancelled, however a free
+                    return label can be provided upon request.
+                  </p>
+                </div>
+              </div>
+            </div>
+  
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#accordionCancellation-2" aria-controls="accordionCancellation-2">
+                  Can I return my product?
+                </button>
+              </h2>
+              <div id="accordionCancellation-2" class="accordion-collapse collapse">
+                <div class="accordion-body">
+                  You can return your product within 15 days of delivery, by
+                  contacting our
+                  <a href="javascript:void(0);">support team</a>, All merchandise returned must be
+                  in the original packaging with all original items.
+                </div>
+              </div>
+            </div>
+  
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" aria-controls="accordionCancellation-3" data-bs-target="#accordionCancellation-3">
+                  Where can I view status of return?
+                </button>
+              </h2>
+              <div id="accordionCancellation-3" class="accordion-collapse collapse">
+                <div class="accordion-body">
+                  <p>Locate the item from Your <a href="javascript:void(0);">Orders</a></p>
+                  <p class="mb-0">Select <span class="fw-medium">Return/Refund</span> status</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tab-pane fade" id="orders" role="tabpanel">
+          <div class="d-flex mb-4 gap-4 align-items-center">
+            <div class="avatar avatar-md">
+              <span class="avatar-initial bg-label-primary rounded-4">
+                <i class="ri-inbox-archive-line ri-30px"></i>
+              </span>
+            </div>
+            <div>
+              <h5 class="mb-0">
+                <span class="align-middle">My Orders</span>
+              </h5>
+              <span>Lorem ipsum, dolor sit amet.</span>
+            </div>
+          </div>
+          <div id="accordionOrders" class="accordion">
+            <div class="accordion-item active">
+              <h2 class="accordion-header">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" aria-expanded="true" data-bs-target="#accordionOrders-1" aria-controls="accordionOrders-1">
+                  Has my order been successful?
+                </button>
+              </h2>
+  
+              <div id="accordionOrders-1" class="accordion-collapse collapse show">
+                <div class="accordion-body">
+                  <p>
+                    All successful order transactions will receive an order
+                    confirmation email once the order has been processed. If you
+                    have not received your order confirmation email within 24
+                    hours, check your junk email or spam folder.
+                  </p>
+                  <p class="mb-0">
+                    Alternatively, log in to your account to check your order
+                    summary. If you do not have a account, you can contact our
+                    Customer Care Team on <span class="fw-medium">1-000-000-000</span>.
+                  </p>
+                </div>
+              </div>
+            </div>
+  
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#accordionOrders-2" aria-controls="accordionOrders-2">
+                  My Promotion Code is not working, what can I do?
+                </button>
+              </h2>
+              <div id="accordionOrders-2" class="accordion-collapse collapse">
+                <div class="accordion-body">
+                  If you are having issues with a promotion code, please contact
+                  us at <span class="fw-medium">1 000 000 000</span> for assistance.
+                </div>
+              </div>
+            </div>
+  
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#accordionOrders-3" aria-controls="accordionOrders-3">
+                  How do I track my Orders?
+                </button>
+              </h2>
+              <div id="accordionOrders-3" class="accordion-collapse collapse">
+                <div class="accordion-body">
+                  <p>
+                    If you have an account just sign into your account from
+                    <a href="javascript:void(0);">here</a> and select <span class="fw-medium">“My Orders”</span>.
+                  </p>
+                  <p class="mb-0">
+                    If you have a a guest account track your order from
+                    <a href="javascript:void(0);">here</a> using the order number and the email
+                    address.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tab-pane fade" id="product" role="tabpanel">
+          <div class="d-flex mb-4 gap-4 align-items-center">
+            <div class="avatar avatar-md">
+              <span class="avatar-initial bg-label-primary rounded-4">
+                <i class="ri-settings-4-line ri-30px"></i>
+              </span>
+            </div>
+            <div>
+              <h5 class="mb-0">
+                <span class="align-middle">Product &amp; Services</span>
+              </h5>
+              <span>Lorem ipsum, dolor sit amet.</span>
+            </div>
+          </div>
+          <div id="accordionProduct" class="accordion">
+            <div class="accordion-item active">
+              <h2 class="accordion-header">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" aria-expanded="true" data-bs-target="#accordionProduct-1" aria-controls="accordionProduct-1">
+                  Will I be notified once my order has shipped?
+                </button>
+              </h2>
+  
+              <div id="accordionProduct-1" class="accordion-collapse collapse show">
+                <div class="accordion-body">
+                  Yes, We will send you an email once your order has been shipped.
+                  This email will contain tracking and order information.
+                </div>
+              </div>
+            </div>
+  
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#accordionProduct-2" aria-controls="accordionProduct-2">
+                  Where can I find warranty information?
+                </button>
+              </h2>
+              <div id="accordionProduct-2" class="accordion-collapse collapse">
+                <div class="accordion-body">
+                  We are committed to quality products. For information on
+                  warranty period and warranty services, visit our Warranty
+                  section <a href="javascript:void(0);">here</a>.
+                </div>
+              </div>
+            </div>
+  
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#accordionProduct-3" aria-controls="accordionProduct-3">
+                  How can I purchase additional warranty coverage?
+                </button>
+              </h2>
+              <div id="accordionProduct-3" class="accordion-collapse collapse">
+                <div class="accordion-body">
+                  For the peace of your mind, we offer extended warranty plans
+                  that add additional year(s) of protection to the standard
+                  manufacturer’s warranty provided by us. To purchase or find out
+                  more about the extended warranty program, visit Extended
+                  Warranty section <a href="javascript:void(0);">here</a>.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- /FAQ's -->
+  </div>
+  
+  <!-- Contact -->
+  <div class="row my-6">
+    <div class="col-12 text-center my-6">
+      <div class="badge bg-label-primary rounded-pill"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">¿Pregunta?</font></font></div>
+      <h4 class="my-2"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">¿Aún tienes alguna pregunta?</font></font></h4>
+      <p class="mb-0"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Si no encuentras tu pregunta en nuestras preguntas frecuentes, puedes contactarnos. ¡Te responderemos en breve!</font></font></p>
+    </div>
+  </div>
+  <div class="row justify-content-center gap-sm-0 gap-6">
+    <div class="col-sm-6">
+      <div class="p-6 rounded-4 bg-faq-section d-flex align-items-center flex-column">
+        <div class="avatar avatar-md">
+          <span class="avatar-initial bg-label-primary rounded-3">
+            <i class="ri-phone-line ri-30px"></i>
+          </span>
+        </div>
+        <h5 class="mt-4 mb-1"><a class="text-heading" href="tel:+(288)1209736"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">2881209736</font></font></a></h5>
+        <p class="mb-0"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Siempre estaremos encantados de ayudar.</font></font></p>
+      </div>
+    </div>
+    <div class="col-sm-6">
+      <div class="p-6 rounded-4 bg-faq-section d-flex align-items-center flex-column">
+        <div class="avatar avatar-md">
+          <span class="avatar-initial bg-label-primary rounded-3">
+            <i class="ri-mail-line ri-30px"></i>
+          </span>
+        </div>
+        <h5 class="mt-4 mb-1"><a class="text-heading" href="mailto:amahcare.soporte@mail.com"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">demo@example.invalid</font></font></a></h5>
+        <p class="mb-0"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">La mejor manera de obtener una respuesta rápida</font></font></p>
+      </div>
+    </div>
+  </div>
+  <!-- /Contact -->
+  
+            </div>
+            <!-- / Content -->
+  
+            
+            
+  
+  <!-- Footer -->
+<footer class="content-footer footer bg-footer-theme">
+  <div class="container-xxl">
+    <div class="footer-container d-flex align-items-center justify-content-between py-4 flex-md-row flex-column">
+      <div class="text-body mb-2 mb-md-0">
+        © <script>
+        document.write(new Date().getFullYear())
+  
+        </script> <span class="text-danger"> by <a href="/" target="_blank" class="footer-link"><i class="tf-icons ri-heart-fill"></i></span>Amelia</a>
+      </div>
+      <div class="d-none d-lg-inline-block">
+        
+        <a href="/" class="footer-link me-4" target="_blank">Licencia</a>
+        <a href="/politica.html" target="_blank" class="footer-link me-4">Política de privacidad</a>
+        
+        <!--<a href="https://demos.pixinvent.com/materialize-html-admin-template/documentation/" target="_blank" class="footer-link me-4">Documentation</a>-->
+        
+        
+        
+      </div>
+    </div>
+  </div>
+  </footer>
+  <!-- / Footer -->
+  
+            
+            <div class="content-backdrop fade"></div>
+          </div>
+          <!-- Content wrapper -->
+        </div>
+
+
+
+  </div>
+
+  
+  
+  <!-- Overlay -->
+  <div class="layout-overlay layout-menu-toggle"></div>
+  
+  
+  <!-- Drag Target Area To SlideIn Menu On Small Screens -->
+  <div class="drag-target" style="touch-action: pan-y; user-select: none; -webkit-user-drag: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"></div>
+  
+</div>
+<!-- / Layout wrapper -->
+
+
+
+
+
+
+<!-- Core JS -->
+<!-- build:js assets/vendor/js/core.js -->
+<script src="js/jquery.js"></script>
+<script src="js/popper.js"></script>
+<script src="js/bootstrap.js"></script>
+<script src="js/node-waves.js"></script>
+<script src="js/perfect-scrollbar.js"></script>
+<script src="js/hammer.js"></script>
+
+<script src="js/typeahead.js"></script>
+<script src="js/menu.js"></script>
+
+<!-- endbuild -->
+
+<!-- Vendors JS -->
+
+
+
+<!-- Main JS -->
+<script src="js/main.js"></script>
+
+<script src="dashboard/js/interfaz/menu-amelia.js?v=2"></script>
+<script src="dashboard/js/interfaz/panel_servicios.js"></script>
+
+
+<!-- Page JS -->
+
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+
+
+
+
+    fetch("menu.html?v=2")
+      .then(response => response.text())
+      .then(html => {
+        document.getElementById("dynamic-menu").innerHTML = html;
+      })
+      .catch(error => console.error("Error cargando el menú:", error));
+  });
+
+</script>
+
+
+
+
+
+
+
+
+
+</body>
+</html>

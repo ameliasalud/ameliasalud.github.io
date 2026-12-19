@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<script src="/dashboard/js/interfaz/cn.js?v=sandbox2"></script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Gráfica Clínica – Signos Vitales</title>
+<style>
+    body { background:#f6f8fb; padding:18px; font-family: Arial, Helvetica, sans-serif; }
+    .sheet { background:#fff; padding:14px; border-radius:6px; box-shadow:0 2px 8px rgba(0,0,0,.06); max-width:1200px; margin:0 auto; }
+    .grid-wrap { position:relative;  overflow:hidden; }
+    .grid {
+        display: grid;
+        grid-template-columns:
+            40px /* FC */
+            40px /* FR */
+            40px /* T° */
+            repeat(24, 40px); /* horas */
+        grid-auto-rows: 22px;
+        text-align:center;
+        font-size:12px;
+    }
+    .cell { 
+        border:1px solid #ccc; 
+        padding:2px; 
+    }
+
+    .header { background:#eee; font-weight:bold; }
+    .overlay-canvas {
+        position:absolute;
+        top:0;
+        left:0;
+        pointer-events:none;
+    }
+    .legend {
+        margin-top:10px;
+        font-size:14px;
+    }
+    .dot-legend {
+        display:inline-block; width:12px; height:12px; border-radius:50%; margin-right:5px;
+    }
+    .extras {
+    display: grid;
+    grid-template-columns:
+        40px 40px 40px  /* columnas FC/FR/T */
+        repeat(24, 40px);
+    grid-auto-rows: 22px;
+    margin-top: 6px;
+}
+
+.title-cell {
+    grid-column: 1 / span 3;
+    font-weight: bold;
+    border: 1px solid #777;
+    padding-left: 4px;
+    background: #fff;
+}
+.extras-cell {
+    border: 1px solid #ccc;
+    text-align: center;
+    font-size: 12px;
+}
+.grid-wrap {
+    width: 100%;
+    max-width: 100%; /* o el ancho de tu tabla de arriba */
+    margin: auto;
+}
+
+
+
+
+/* --- Hacer responsivo en celular --- */
+.scroll-container {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 10px;
+}
+
+/* Ocultar barra fea en iPhone/Android */
+.scroll-container::-webkit-scrollbar {
+    height: 8px;
+}
+.scroll-container::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 4px;
+}
+
+/* Asegura que las tablas NO se reduzcan */
+.grid-wrap,
+.grid,
+.extras {
+    min-width: 1200px; /* el ancho real de tus 27 columnas */
+}
+
+/* Centrado del contenido extra */
+.extras-cell,
+.title-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+
+
+</style>
+</head>
+<body>
+<div class="sheet">
+    <h3>Gráfica Clínica – Signos Vitales</h3>
+    <div class="scroll-container">
+        <div id="gridWrap" class="grid-wrap">
+            <div id="grid" class="grid"></div>
+            <canvas id="overlay" class="overlay-canvas"></canvas>
+        </div>
+        <div id="extras" class="grid extras"></div>
+    </div>
+</div>
+<script>
+const escalaFC = [170,160,150,140,130,120,110,100,90,80,70,60,50];
+const escalaFR = [36,32,30,28,26,24,22,20,18,16,14,12,10];
+const escalaT  = [41,40,39,38,37,36,35,34,33,32,31,30,29];
+const columnasHoras = [];
+for (let h=8; h<=24; h++) columnasHoras.push(h);
+for (let h=1; h<=7; h++) columnasHoras.push(h);
+const grid = document.getElementById("grid");
+grid.innerHTML = `
+    <div class="cell header" style="background:blue; color:#fff">FC</div>
+    <div class="cell header" style="background:black; color:#fff">FR</div>
+    <div class="cell header" style="background:red; color:#fff">T°</div>
+    ${columnasHoras.map(h => `<div class="cell header">${h}</div>`).join("")}
+`;
+const totalFilas = Math.max(escalaFC.length, escalaFR.length, escalaT.length);
+for (let i=0; i<totalFilas; i++) {
+    grid.innerHTML += `
+        <div class="cell">${escalaFC[i] ?? ""}</div>
+        <div class="cell">${escalaFR[i] ?? ""}</div>
+        <div class="cell">${escalaT[i]  ?? ""}</div>
+        ${columnasHoras.map(()=>`<div class="cell"></div>`).join("")}
+    `;
+}
+const overlay = document.getElementById("overlay");
+const gridWrap = document.getElementById("gridWrap");
+function fitCanvas() {
+    const box = gridWrap.getBoundingClientRect();
+    overlay.width  = box.width;
+    overlay.height = box.height;
+    overlay.style.width  = box.width + "px";
+    overlay.style.height = box.height + "px";
+}
+fitCanvas();
+function getMetrics() {
+    const colWidth = 40;
+    const leftWidth = 40*3;
+    const rowHeight = 22;
+    return { colWidth, leftWidth, rowHeight };
+}
+function yFC(fc) {
+    const max = 170, min = 50;
+    const p = (fc - min) / (max - min);
+    return (1 - p) * (escalaFC.length * 22);
+}
+function yFR(fr) {
+    const max = 36, min = 12;
+    const p = (fr - min) / (max - min);
+    return (1 - p) * (escalaFR.length * 22);
+}
+function yT(t) {
+    const max = 41, min = 35;
+    const p = (t - min) / (max - min);
+    return (1 - p) * (escalaT.length * 22);
+}
+function xHora(h) {
+    const m = getMetrics();
+    const colIndex = columnasHoras.indexOf(h);
+    return m.leftWidth + colIndex * m.colWidth + m.colWidth/2;
+}
+const datos = [
+    {hora:10, fc:90, fr:19,  temp:37.0},
+    {hora:11, fc:95, fr:22,  temp:36.9},
+    {hora:12, fc:88, fr:21,  temp:36.8},
+    {hora:13, fc:92, fr:20,  temp:36.7},
+    {hora:14, fc:96, fr:20,  temp:36.6},
+    {hora:15, fc:90, fr:19,  temp:37.0},
+    {hora:16, fc:95, fr:22,  temp:36.9},
+    {hora:17, fc:88, fr:21,  temp:36.8},
+    {hora:18, fc:92, fr:20,  temp:36.7},
+    {hora:19, fc:96, fr:20,  temp:36.6},
+];
+function dibujarSerie(ctx, arr, color, mapY) {
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    arr.forEach((p, i) => {
+        const x = xHora(p.hora);
+        const y = mapY(p);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+    arr.forEach(p => {
+        const x = xHora(p.hora);
+        const y = mapY(p);
+        ctx.beginPath();
+        ctx.arc(x, y, 4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.font = "12px Arial";
+        ctx.fillStyle = color;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "bottom";
+        ctx.fillText(p.y, x, y - 6);  // ajustar -6 px sobre el punto
+    });
+}
+function drawAll() {
+    const ctx = overlay.getContext("2d");
+    ctx.clearRect(0,0,overlay.width,overlay.height);
+    dibujarSerie(ctx, datos.map(d=>({hora:d.hora, y:d.fc})), "blue",  p => yFC(p.y));
+    dibujarSerie(ctx, datos.map(d=>({hora:d.hora, y:d.fr})), "black", p => yFR(p.y));
+    dibujarSerie(ctx, datos.map(d=>({hora:d.hora, y:d.temp})), "red", p => yT(p.y));
+}
+drawAll();
+const extras = document.getElementById("extras");
+const datosExtras = {
+    TA: [
+        "135/95","126/71","119/85","141/90","137/86","140/86","139/95"
+    ],
+    SpO2: [
+        "98%","99%","98%","88%","90%","94%","99%"
+    ],
+    DxTx: ["Reposo"],
+    Liquidos: ["1L Hartmann"],
+    Dieta: ["Normal"]
+};
+function crearFilaExtra(titulo, valores) {
+    let html = `<div class="title-cell">${titulo}</div>`;
+    for (let i = 0; i < 24; i++) {
+        html += `<div class="extras-cell">${valores[i] || ""}</div>`;
+    }
+    return html;
+}
+extras.innerHTML = `
+    ${crearFilaExtra("T/A",   datosExtras.TA)}
+    ${crearFilaExtra("SpO₂",  datosExtras.SpO2)}
+    ${crearFilaExtra("DxTx",  [datosExtras.DxTx])}
+`;
+</script>
+</body>
+</html>

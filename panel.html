@@ -1,0 +1,699 @@
+
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+<script src="/dashboard/js/interfaz/cn.js?v=sandbox2"></script>
+      <meta charset="utf-8">
+
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="Perfilport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+      <meta name="author" content="Amelia">
+      <!-- CSRF Token -->
+      <meta name="csrf-token" content="i13Q7JbEVPjiUzer2WZahS3vWkvy34mRsUbQMoEE">
+      <link rel="icon" type="image/svg+xml" href="/img/amelia.svg">
+      <title>Amelia - Panel
+ </title>
+      <!-- Custom styles for this template-->
+    <!-- Custom fonts for this template-->
+    <link href="https://adminlte.io/themes/AdminLTE/bower_components/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css" media="all">
+
+    <link href="dashboard/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css" media="all">
+
+    <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
+        rel="stylesheet" media="all">
+
+
+    <!-- Custom styles for this template-->
+    <link href="dashboard/css/sb-admin-2.min.css" rel="stylesheet"  media="all">
+    <link href="dashboard/css/gijgo.min.css" rel="stylesheet" media="all">
+
+    
+
+         <script>
+             "use strict";
+               const SITE_URL = "";             
+         </script>
+
+
+
+<style>
+
+   
+.container{
+    width: 100%;
+    display: flex;
+    justify-content: center ;
+    align-items: center;
+    flex-wrap: wrap;
+} 
+
+.box{
+    position: relative;
+    min-width: 250px;
+    background-color: #fff;
+    box-shadow: 2px 3px 30px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    margin: 20px;
+    position: relative;
+    border-radius: 10px;
+}
+
+
+.top-bar{
+    width: 50%;
+    height: 4px;
+    background: #507bfc;
+    position: absolute;
+    top: 0px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 0px 0px 10px 10px;
+}
+
+.top{
+    display: flex;
+    justify-content: space-between;
+    align-items:center ;
+    width: 100%;
+}
+
+.fa-check-circle{
+    color: #17b667;
+}
+
+/* creating heart */
+ .heart{
+    color: rgba(155,155,155);
+}
+.heart::before{
+    content: '\f004';
+    font-family: fontawesome;
+    line-height: 30px;
+    cursor: pointer;
+    z-index: 1;
+    transition: all 0.3s;
+}
+.box .heart-btn:checked ~ .heart::before{
+    color:#e41934
+}
+.heart-btn{
+    position: absolute;
+    top: 25px;
+    right: 20px;
+    padding: 1rem;
+    display: none;
+}
+
+
+.content img{
+    width: 90px;
+    height: 90px;
+    border-radius:100px;
+    overflow: hidden;
+    object-fit: cover;
+    object-position: top;
+}
+.content{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.content strong{
+    font-weight: 500;
+    color: #141414;
+    margin-top: 10px;
+}
+.content p{
+    font-size: 0.9rem;
+    color: #7a7a7a;
+    margin: 4px 0px 10px 0px;
+    cursor: pointer;
+}
+.content p:hover{
+    text-decoration: underline;
+}
+
+
+.btn a i{
+    margin-right: 9px;
+}
+.btn a{
+    border-radius: 20px;
+    color: #8b8b8b;
+    padding: 8px 10px;
+    font-size: 0.9rem;
+}
+.btn a:hover{
+    color: #fff;
+    box-shadow: 2px 5px 15px rgba(80,123,252,0.05);
+    background-color: #507bfc;
+    transition: all ease 0.5s;
+}
+
+
+
+:root {
+  --star-size: 40px;
+  --star-color: #dddfeb ;
+  --star-background: #fc0;
+}
+
+.Stars {
+  --percent: calc(var(--rating) / 5 * 100%);
+  
+  display: inline-block;
+  font-size: var(--star-size);
+  font-family: Times; // make sure ★ appears correctly
+  line-height: 1;
+  
+  &::before {
+    content: '★★★★★';
+    letter-spacing: 3px;
+    background: linear-gradient(90deg, var(--star-background) var(--percent), var(--star-color) var(--percent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+
+.info {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+
+
+</style>
+      
+
+
+<link rel="stylesheet" href="/css/amelia.css">
+</head>
+   <body id="page-top">
+      <div id="app">
+         <!-- Page Wrapper -->
+         <div id="wrapper">
+            <!-- Sidebar -->
+                       <!-- Sidebar -->
+                       <ul class="navbar-nav sidebar sidebar-dark accordion" id="accordionSidebar" >
+                        <!-- Sidebar - Brand -->
+                        <a class="sidebar-brand d-flex align-items-center justify-content-center" href="panel.html">
+                           <div class="sidebar-brand-icon rotate-n-15 d-none d-lg-block d-xl-none">
+                              <i class="fas fa-user-md"></i>
+                           </div>
+                           <div class="sidebar-brand-text mx-3"><img src="/img/amelia-02.png" alt="Amelia" class="img-fluid" ></div>
+                        </a>
+                        <!-- Divider -->
+                        <hr class="sidebar-divider my-0">
+                        <!-- Nav Item - Dashboard -->
+                        <li class="nav-item active">
+                           <a class="nav-link" href="panel.html">
+                           <i class="fas fa-fw fa-home"></i>
+                           <span>Inicio</span></a>
+                        </li>
+
+<!---
+                          <hr class="sidebar-divider my-0">
+                          <li class="nav-item active">
+                             <a class="nav-link" href="monitor.html">
+                             <i class="fas fa-fw fa-tv"></i>
+                             <span>Monitoreo</span></a>
+                          </li>
+-->
+
+                
+                        <!-- Heading -->
+                     
+                        <!-- Nav Item - Pages Collapse Menu -->
+                        <li class="nav-item">
+                           <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapsePatient" aria-expanded="true" aria-controls="collapseTwo">
+                           <i class="fas fa-fw fa-user-injured"></i>
+                           <span>Pacientes</span>
+                           </a>
+                           <div id="collapsePatient" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
+                              <div class="bg-white py-2 collapse-inner rounded">
+                                                         <a class="collapse-item" href="paciente_add.html">Paciente nuevo</a>
+                                                                                 <a class="collapse-item" href="pacientes.html">Todos los pacientes</a>
+                                                      </div>
+                           </div>
+                        </li>
+                        
+                                       <!-- Divider -->
+                        <hr class="sidebar-divider">
+                        <!-- Heading -->
+                      
+                        <!-- Nav Item - Pages Collapse Menu -->
+                        <li class="nav-item">
+                           <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseAppointment" aria-expanded="true" aria-controls="collapseAppointment">
+                           <i class="fas fa-fw fa-calendar-plus"></i>
+                           <span>Cita</span>
+                           </a>
+                           <div id="collapseAppointment" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
+                              <div class="bg-white py-2 collapse-inner rounded">
+                                                         <a class="collapse-item" href="citas_add.html">Nueva cita</a>
+                                 <a class="collapse-item" href="citas.html">Todas las citas</a>
+                                                      </div>
+                           </div>
+                        </li>
+                        
+                        
+                        <!-- Divider -->
+                        <hr class="sidebar-divider">
+         
+                        <!-- Heading -->
+                    
+         
+                        <!-- Nav Item - Pages Collapse Menu -->
+                        <li class="nav-item">
+                           <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="true" aria-controls="collapseTwo">
+                           <i class="fas fa-fw fa-prescription"></i>
+                           <span>Recetas</span>
+                           </a>
+                           <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
+                              <div class="bg-white py-2 collapse-inner rounded">
+                                                         <a class="collapse-item" href="receta_add.html">Nueva Receta</a>
+                                                                                 <a class="collapse-item" href="recetas.html">Todas las recetas</a>
+                                                      </div>
+                           </div>
+                        </li>
+                        
+         
+                        
+                     
+                        
+                        <!-- Divider -->
+                        <hr class="sidebar-divider">
+                        <!-- Heading -->
+                      
+                        <!-- Nav Item - Utilities Collapse Menu -->
+                        <li class="nav-item">
+                           <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseBilling" aria-expanded="true" aria-controls="collapseBilling">
+                           <i class="fas fa-fw fa-chart-pie"></i>
+                           <span>Panel</span>
+                           </a>
+                           <div id="collapseBilling" class="collapse" aria-labelledby="headingUtilities" data-parent="#accordionSidebar">
+                              <div class="bg-white py-2 collapse-inner rounded">
+                                 <a class="collapse-item" href="comisiones.html">Pagos y comisiones</a> 
+                                 <a class="collapse-item" onclick="servicios();">Servicios</a>
+                                 <a class="collapse-item" onclick="productos()">Productos</a>
+                                 <a class="collapse-item" onclick="profesionales()">Profesionales de salud</a>
+                              </div>
+         
+                           </div>
+                        </li>
+         
+                        
+                      
+                        
+                        
+                        <!-- Divider -->
+                        <hr class="sidebar-divider">
+                        <!-- Heading -->
+                 
+                        <!-- Nav Item - Pages Collapse Menu -->
+                        <li class="nav-item">
+                           <a class="nav-link" href="#" data-toggle="collapse" data-target="#collapseSettings" aria-expanded="true" aria-controls="collapseSettings">
+                           <i class="fas fa-fw fa-cogs"></i>
+                           <span>Ajustes</span>
+                           </a>
+                           <div id="collapseSettings" class="collapse" aria-labelledby="headingPages" data-parent="#accordionSidebar">
+                              <div class="bg-white py-2 collapse-inner rounded">
+                                 <a class="collapse-item" href="perfil_medico.html">Configuraciones</a>
+                               <!--- <a class="collapse-item" href="settings/prescription_settings">Configuración de prescripción</a>
+                                 <a class="collapse-item" href="settings/sms_settings">Configuración de la puerta de enlace de SMS</a>-->
+                              </div>
+                           </div>
+                        </li>
+         
+                        
+                        <!-- Divider -->
+                        <hr class="sidebar-divider d-none d-md-block">
+                        <!-- Sidebar Toggler (Sidebar) -->
+                        <div class="text-center d-none d-md-inline">
+                           <button class="rounded-circle border-0" id="sidebarToggle"></button>
+                        </div>
+                     </ul>
+            <!-- End of Sidebar -->
+            <!-- Content Wrapper -->
+            <div id="content-wrapper" class="d-flex flex-column">
+               <!-- Main Content -->
+               <div id="content">
+                  <!-- Topbar -->
+                  <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
+                     <!-- Sidebar Toggle (Topbar) -->
+                     <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
+                     <i class="fa fa-bars"></i>
+                     </button>
+                     <div class="dropdown shortcut-menu mr-4">
+                       <button type="button" class="btn btn-doctorino brd-20 dropdown-toggle" data-toggle="dropdown" aria-expanded="false">
+                        Crear nueva </button>
+                        <div class="dropdown-menu shadow">
+                           <a class="dropdown-item" href="paciente_add.html">Paciente</a>
+                           <a class="dropdown-item" href="receta_add.html">Receta</a>
+                           <a class="dropdown-item" href="citas_add.html">Cita</a>
+                        </div>
+                     </div>
+                     
+                                          <form class="d-none d-sm-inline-block form-inline mr-auto ml-md-3 my-2 my-md-0 mw-100 navbar-search" action="patient/search" method="post">
+                        <div class="input-group">
+                            <input type="text" class="form-control bg-light border-0 small" placeholder="Buscar..." aria-label="Search" aria-describedby="basic-addon2" name="term">
+                            <input type="hidden" name="_token" value="i13Q7JbEVPjiUzer2WZahS3vWkvy34mRsUbQMoEE">                            <div class="input-group-append">
+                                <button class="btn btn-primary" type="submit">
+                                    <i class="fas fa-search fa-sm"></i>
+                                </button>
+                            </div>
+                        </div>
+                     </form>
+                     
+                     <!-- Topbar Navbar -->
+                     <ul class="navbar-nav ml-auto">
+                        <!-- Nav Item - User Information -->
+                        <li class="nav-item dropdown no-arrow">
+                           <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                           <span class="mr-2 d-none d-lg-inline text-gray-900 small-600">Amelia</span>
+                           <img class="img-profile rounded-circle" src="/img/amelia.svg">
+                           </a>
+                           <!-- Dropdown - User Information -->
+                           <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in" aria-labelledby="userDropdown">
+                              
+                              <div class="dropdown-divider"></div>
+                              <a class="dropdown-item" href="perfil_medico.html">
+                              <i class="fas fa-cogs fa-sm fa-fw mr-2 text-gray-400"></i>
+                              Configuraciones de perfil
+                              </a>
+                              </a>
+                                                            <div class="dropdown-divider"></div>
+                              <a class="dropdown-item" href="#"  onclick="cerrar()">
+                              <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
+                              Cerrar sesión
+                              </a>
+                           </div>
+                        </li>
+                     </ul>
+                  </nav>
+                  <!-- End of Topbar -->
+                  <!-- Begin Page Content -->
+                  <div class="container-fluid">
+
+                        <div class="row">
+                           <div class="col">
+                                                         </div>
+                        </div>
+
+
+
+                     
+<div class="row" style="display: none;">
+   <div class="col">
+      <div class="alert alert-warning">Simplifies prescription and appointments, helping you to manage patients & you chamber in a smart way. <br><b><a href="appointment/create">Create your first prescription</a></b> in less than 60 seconds.</div>
+   </div>
+</div>
+
+
+<div class="row">
+
+    <!-- Earnings (Annual) Card Example -->
+    <div class="col-xl-3 col-md-6 mb-4">
+      <div class="card border-left-success shadow h-100 py-2">
+         <div class="card-body">
+            <div class="row no-gutters align-items-center">
+               <div class="col mr-2">
+                  <div class="text-xs font-weight-bold text-success text-uppercase mb-1">Citas totales</div>
+                  <div class="h5 mb-0 font-weight-bold text-gray-800">7</div>
+               </div>
+               <div class="col-auto">
+                  <i class="fas fa-calendar fa-2x text-gray-300"></i>
+               </div>
+            </div>
+         </div>
+      </div>
+   </div>
+
+   <!-- Earnings (Monthly) Card Example -->
+   <div class="col-xl-3 col-md-6 mb-4">
+      <div class="card border-left-primary shadow h-100 py-2">
+         <div class="card-body">
+            <div class="row no-gutters align-items-center">
+               <div class="col mr-2">
+                  <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">Recetas totales</div>
+                  <div class="h5 mb-0 font-weight-bold text-gray-800">13</div>
+               </div>
+               <div class="col-auto">
+                  <i class="fas fa-pills fa-2x text-gray-300"></i>
+               </div>
+            </div>
+         </div>
+      </div>
+   </div>
+
+    <!-- Pending Requests Card Example -->
+    <div class="col-xl-3 col-md-6 mb-4">
+      <div class="card border-left-warning shadow h-100 py-2">
+         <div class="card-body">
+            <div class="row no-gutters align-items-center">
+               <div class="col mr-2">
+                  <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">Todos los pacientes</div>
+                  <div class="h5 mb-0 font-weight-bold text-gray-800">5</div>
+               </div>
+               <div class="col-auto">
+                  <i class="fas fa-users fa-2x text-gray-300"></i>
+               </div>
+            </div>
+         </div>
+      </div>
+   </div>
+  
+ 
+   <!-- Pending Requests Card Example -->
+   <div class="col-xl-3 col-md-6 mb-4">
+      <div class="card border-left-danger shadow h-100 py-2">
+         <div class="card-body">
+            <div class="row no-gutters align-items-center">
+               <div class="col mr-2">
+                  <div class="text-xs font-weight-bold text-danger text-uppercase mb-1">Pagos este año</div>
+                  <div class="h5 mb-0 font-weight-bold text-gray-800">1000 $</div>
+               </div>
+               <div class="col-auto">
+                  <i class="fas fa-dollar-sign fa-2x text-gray-300"></i>
+               </div>
+            </div>
+         </div>
+      </div>
+   </div>
+
+</div>
+
+
+<div class="row">
+
+   
+
+</div>
+
+
+
+
+<div class="row">
+   <div class="col">
+      <!-- DataTales Example -->
+      <div class="card shadow mb-4">
+         <div class="card-header py-3">
+            <div class="row">
+               <div class="col-8">
+                  <h6 class="m-0 font-weight-bold text-primary w-75 p-2">Nombramientos nuevos - 29 Nov 2023</h6>
+               </div>
+               <div class="col-4">
+                                    <a href="appointment/all" class="btn btn-primary btn-sm float-right"><i class="fas fa-calendar"></i> Todas las citas</a>
+                                                      <a href="appointment/create" class="btn btn-primary btn-sm float-right mr-2"><i class="fa fa-plus"></i> Nueva cita</a>
+                  
+               </div>
+            </div>
+         </div>
+         <div class="card-body">
+            <div class="table-responsive">
+               <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                  <thead>
+                     <tr>
+                        <th class="text-center">ID</th>
+                        <th>Nombre del paciente</th>
+                        <th>Fecha</th>
+                        <th>Fecha yhora</th>
+                        <th class="text-center">Estado</th>
+                        <th class="text-center">Creado en</th>
+                        <th class="text-center">Comportamiento</th>
+                     </tr>
+                  </thead>
+                  <tbody>
+                                          <tr>
+                        <td colspan="7" align="center"><img src="img/rest.png "/> <br><br> <b class="text-muted">No tienes cita hoy</b></td>
+                     </tr>
+                                       </tbody>
+               </table>
+            </div>
+         </div>
+      </div>
+   </div>
+</div>
+
+
+
+
+
+<!-- EDIT Appointment Modal-->
+<div class="modal fade" id="EDITRDVModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+   <div class="modal-dialog" role="document">
+      <div class="modal-content">
+         <div class="modal-header">
+            <h5 class="modal-title" id="exampleModalLabel">Estás a punto de modificar una cita</h5>
+            <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">×</span>
+            </button>
+         </div>
+         <div class="modal-body">
+            <p><b>Paciente :</b> <span id="patient_name"></span></p>
+            <p><b>Fecha :</b> <label class="badge badge-primary-soft" id="rdv_date"></label></p>
+            <p><b>Ranura de tiempo :</b> <label class="badge badge-primary-soft" id="rdv_time"></span></label>
+         </div>
+         <div class="modal-footer">
+            <button class="btn btn-danger" type="button" data-dismiss="modal">Cerca</button>
+            <a class="btn btn-primary text-white" onclick="event.preventDefault(); document.getElementById('rdv-form-confirm').submit();">Confirmar la cita</a>
+            <form id="rdv-form-confirm" action="appointment/edit" method="POST" class="d-none">
+               <input type="hidden" name="rdv_id" id="rdv_id">
+               <input type="hidden" name="rdv_status" value="1">
+               <input type="hidden" name="_token" value="i13Q7JbEVPjiUzer2WZahS3vWkvy34mRsUbQMoEE">            </form>
+            <a class="btn btn-primary text-white" onclick="event.preventDefault(); document.getElementById('rdv-form-cancel').submit();">Cancelar cita</a>
+            <form id="rdv-form-cancel" action="appointment/edit" method="POST" class="d-none">
+               <input type="hidden" name="rdv_id" id="rdv_id2">
+               <input type="hidden" name="rdv_status" value="2">
+               <input type="hidden" name="_token" value="i13Q7JbEVPjiUzer2WZahS3vWkvy34mRsUbQMoEE">            </form>
+         </div>
+      </div>
+   </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                     <!-- Page Heading -->
+                  </div>
+                  <!-- /.container-fluid -->
+               </div>
+               <!-- End of Main Content -->
+               <!-- Footer -->
+               <footer class="sticky-footer bg-white">
+                  <div class="container my-auto">
+                     <div class="copyright my-auto">
+                        <span> Creado por <a href="/" target="_blank"> Amelia</a> 2025</span>
+                        <span style="float: right;">Version 4.0</span>
+                     </div>
+                  </div>
+               </footer>
+               <!-- End of Footer -->
+            </div>
+            <!-- End of Content Wrapper -->
+         </div>
+         <!-- End of Page Wrapper -->
+      </div>
+      <!-- Scroll to Top Button-->
+      <a class="scroll-to-top rounded" href="#page-top">
+      <i class="fas fa-angle-up"></i>
+      </a>
+      <!-- Logout Modal-->
+      <div class="modal fade" id="logoutModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+         <div class="modal-dialog" role="document">
+            <div class="modal-content">
+               <div class="modal-header">
+                  <h5 class="modal-title" id="exampleModalLabel">Cerrar sesión</h5>
+                  <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+                  <span aria-hidden="true">×</span>
+                  </button>
+               </div>
+               <div class="modal-body">¿Esta seguro que desea cerrar sesión?</div>
+               <div class="modal-footer">
+                  <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancelar</button>
+                  <a class="btn btn-primary" href="index.html" >Cerrar sesión</a>
+
+               </div>
+            </div>
+         </div>
+      </div>
+
+
+      <!-- Delete Modal-->
+      <div class="modal fade" id="DeleteModal" tabindex="-1" role="dialog" aria-labelledby="DeleteModalLabel" aria-hidden="true">
+         <div class="modal-dialog" role="document">
+            <div class="modal-content">
+               <div class="modal-header">
+                  <h5 class="modal-title" id="exampleModalLabel">Borrar</h5>
+                  <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+                  <span aria-hidden="true">×</span>
+                  </button>
+               </div>
+               <div class="modal-body">Eliminar alerta</div>
+               <div class="modal-footer">
+                  <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancelar</button>
+                  <a class="btn btn-danger" id="delete_link">Borrar</a>
+               </div>
+            </div>
+         </div>
+      </div>
+      
+   <script src="dashboard/js/vue.js"></script>
+   <script src="dashboard/vendor/jquery/jquery.min.js"></script>
+
+      <!-- Bootstrap core JavaScript-->
+   <!-- Bootstrap core JavaScript-->
+    <script src="dashboard/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+      <script src="dashboard/js/gijgo.min.js" type="text/javascript"></script>
+      <script src="dashboard/js/jquery.repeatable.js" type="text/javascript"></script>
+       <script src="dashboard/js/bootstrap-notify.min.js"></script>
+       <script src="/dashboard/js/printThis.js"></script>
+
+      <script src="js/custom.js"></script>
+
+
+
+<script>
+   $( document ).ready(function() {
+
+
+
+
+ 
+});
+
+
+
+
+</script>
+    
+
+                  
+             
+            
+      
+
+   </body>
+</html>

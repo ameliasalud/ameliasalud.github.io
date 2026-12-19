@@ -1,0 +1,684 @@
+
+<!DOCTYPE html>
+<html lang="en" class="layout-navbar-fixed layout-wide layout-menu-fixed" dir="ltr" data-theme="theme-semi-dark" data-assets-path="js/" data-template="vertical-menu-template-bordered" data-style="dark">
+   <head>
+<script src="/dashboard/js/interfaz/cn.js?v=sandbox2"></script>
+      <meta charset="utf-8">
+
+   
+      <title>Amelia - Nuevo paciente
+ </title>
+
+
+    <!-- Custom styles for this template-->
+    <link href="dashboard/css/sb-admin-2.min.css" rel="stylesheet"  media="all">
+    <link href="dashboard/css/gijgo.min.css" rel="stylesheet" media="all">
+
+    <link href="dashboard/css/style-alert.css" rel="stylesheet" media="all">
+
+
+
+
+
+
+
+      <style type="text/css">
+   input[type="file"] {
+   display: none;
+   }
+   .custom-file-upload {
+   border: 1px solid #ccc;
+   display: inline-block;
+   padding: 6px 12px;
+   cursor: pointer;
+   }
+</style>
+
+
+<link rel="stylesheet" href="/css/amelia.css">
+<script defer src="/js/amelia-marca.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css"><script src="/mapa-servicio.js"></script></head>
+   <body id="page-top" onload="GetGeoDataUser();">
+      <div id="app">
+         <!-- Page Wrapper -->
+         <div id="wrapper">
+            <!-- Sidebar -->
+
+            <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme" data-bg-class="bg-menu-theme" style="touch-action: none; user-select: none; -webkit-user-drag: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);">
+
+
+               <div class="app-brand demo ">
+                 <a href="index.html" class="app-brand-link">
+                   <span class="amelia-marca"><img src="/img/amelia-02.png" alt="Amelia"></span>
+                 </a>
+               
+                 <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto">
+                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                     <path d="M8.47365 11.7183C8.11707 12.0749 8.11707 12.6531 8.47365 13.0097L12.071 16.607C12.4615 16.9975 12.4615 17.6305 12.071 18.021C11.6805 18.4115 11.0475 18.4115 10.657 18.021L5.83009 13.1941C5.37164 12.7356 5.37164 11.9924 5.83009 11.5339L10.657 6.707C11.0475 6.31653 11.6805 6.31653 12.071 6.707C12.4615 7.09747 12.4615 7.73053 12.071 8.121L8.47365 11.7183Z" fill-opacity="0.9"></path>
+                     <path d="M14.3584 11.8336C14.0654 12.1266 14.0654 12.6014 14.3584 12.8944L18.071 16.607C18.4615 16.9975 18.4615 17.6305 18.071 18.021C17.6805 18.4115 17.0475 18.4115 16.657 18.021L11.6819 13.0459C11.3053 12.6693 11.3053 12.0587 11.6819 11.6821L16.657 6.707C17.0475 6.31653 17.6805 6.31653 18.071 6.707C18.4615 7.09747 18.4615 7.73053 18.071 8.121L14.3584 11.8336Z" fill-opacity="0.4"></path>
+                   </svg>
+                 </a>
+               </div>
+               
+               <div class="menu-inner-shadow" style="display: block;"></div>
+               
+               
+               
+               
+               <ul id="dynamic-menu" class="menu-inner py-1 overflow-auto"></ul>
+               
+               
+               
+               </aside>
+           
+            <!-- End of Sidebar -->
+            <!-- Content Wrapper -->
+            <div id="content-wrapper" class="d-flex flex-column">
+               <!-- Main Content -->
+               <div id="content">
+                  <!-- Topbar -->
+                  <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
+                     <!-- Sidebar Toggle (Topbar) -->
+                     <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
+                     <i class="fa fa-bars"></i>
+                     </button>
+             
+    
+                     
+                     <!-- Topbar Navbar -->
+                     <ul class="navbar-nav ml-auto">
+                        <!-- Nav Item - User Information -->
+                        <li class="nav-item dropdown no-arrow">
+                           <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                           <span class="mr-2 d-none d-lg-inline text-gray-900 small-600">Amelia</span>
+                           <img class="img-profile rounded-circle" src="/img/amelia.svg">
+                           </a>
+                           <!-- Dropdown - User Information -->
+                           <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in" aria-labelledby="userDropdown">
+                              
+                              <div class="dropdown-divider"></div>
+                              <a class="dropdown-item" href="perfil_medico.html">
+                              <i class="fas fa-cogs fa-sm fa-fw mr-2 text-gray-400"></i>
+                              Configuraciones de perfil
+                              </a>
+                              </a>
+                                                            <div class="dropdown-divider"></div>
+                              <a class="dropdown-item" href="#" data-toggle="modal" data-target="#logoutModal">
+                              <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
+                              Cerrar sesión
+                              </a>
+                           </div>
+                        </li>
+                     </ul>
+                  </nav>
+                  <!-- End of Topbar -->
+                  <!-- Begin Page Content -->
+                  <div class="container-fluid">
+
+                        <div class="row">
+                           <div class="col">
+                                                         </div>
+                        </div>
+
+
+
+                     <div class="row justify-content-center">
+   <div class="col-md-10">
+      <div class="card shadow mb-4">
+         <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">Datos del proveedor de servicios</h6>
+         </div>
+         <div class="card-body">
+            <form method="post" action="patient/create" enctype="multipart/form-data">
+
+
+
+               
+
+
+               <div class="form-row">
+
+                  <div class="form-group col-md-4">
+                  <center>
+                     <img id="blah" src="img/store.png" alt="your image" width="100" /><br>
+
+                     <img id="imgPreview" style="display:none;">
+
+                     <label for="imgInp" class="custom-file-upload">
+                     <i class="fa fa-cloud-upload"></i> Seleccionar logo
+                     </label>               
+                     <input type="file" class="form-control" id="imgInp" name="logo">
+                  </center>
+               </div>
+
+
+                  <div class="form-group col-md-4">
+                     <label for="inputEmail4">Nombre del proveedor de servicios<font color="red">*</font></label>
+                     <input type="text" class="form-control" id="txtNombreSuc" name="name">
+
+
+
+                  </div>
+
+                  <div class="form-group col-md-4">
+                     <label for="inputEmail4">RFC<font color="red">*</font></label>
+                     <input type="text" class="form-control" id="txtRfcSuc" name="name">
+
+
+                  </div>
+
+
+               </div>
+
+         
+
+               <div class="form-row">
+                  <div class="form-group col-md-6">
+
+                     <div class="card font-sans-serif" >
+                        <p id="labelMapa" style="margin-bottom: 0px!important">Selecciona la dirección en el Mapa
+                           <div id="Mapa" width="100%" style="height: 300px;"></div>   
+             
+                           <div id="direcciones"></div><br>
+                         </center>
+                       </div>
+
+                  </div>
+
+                  <div class="form-group col-md-3">
+
+                     <label for="inputEmail4">Calle<font color="red">*</font></label>
+                     <input type="text" class="form-control" id="txtCalle" name="name" disabled>
+
+                     <label for="inputEmail4">C.P.<font color="red">*</font></label>
+                     <input type="text" class="form-control" id="txtCp" name="name" disabled>
+
+                     <label for="inputEmail4">Pais<font color="red">*</font></label>
+                     <input type="text" class="form-control" id="txtPais" name="name" disabled>
+
+                     <label for="inputEmail4">Número<font color="red">*</font></label>
+                     <input type="number" class="form-control" id="txtExterior" name="name">
+
+           
+                     <input type="text" class="form-control" id="txtLatitud" name="name" style="display: none;">
+                     
+                  </div>
+
+                  <div class="form-group col-md-3">
+
+                     <label for="inputEmail4">Municipio<font color="red">*</font></label>
+                     <input type="text" class="form-control" id="txtMunicipio" name="name" disabled>
+
+                     <label for="inputEmail4">Estado<font color="red">*</font></label>
+                     <input type="text" class="form-control" id="txtEst" name="name" disabled>
+
+                     <label for="inputEmail4">Colonia<font color="red">*</font></label>
+                     <input type="text" class="form-control" id="txtColonia" name="name" disabled>
+
+                     <label for="inputEmail4">Indicaciones<font color="red">*</font></label>
+                     <input type="text" class="form-control" id="txtNombreSuc" name="name">
+
+         
+                     <input type="text" class="form-control" id="txtLongitud" name="name" style="display: none;">
+                     
+                  </div>
+                 
+               </div>
+        
+             
+               <div class="form-group row">
+                  <div class="col-sm-12">
+                     <button type="button" class="btn btn-primary" style="float: inline-end;" onclick="InsertarSucursal()">Guardar</button>
+                  </div>
+               </div>
+            </form>
+         </div>
+      </div>
+   </div>
+</div>
+
+
+
+                     <!-- Page Heading -->
+                  </div>
+                  <!-- /.container-fluid -->
+               </div>
+               <!-- End of Main Content -->
+               <!-- Footer -->
+               <footer class="sticky-footer bg-white">
+                  <div class="container my-auto">
+                     <div class="copyright my-auto">
+                        <span> Creado por <a href="/" target="_blank"> Amelia</a> 2025</span>
+                        <span style="float: right;">Version 4.0</span>
+                     </div>
+                  </div>
+               </footer>
+               <!-- End of Footer -->
+            </div>
+            <!-- End of Content Wrapper -->
+         </div>
+         <!-- End of Page Wrapper -->
+      </div>
+      <!-- Scroll to Top Button-->
+      <a class="scroll-to-top rounded" href="#page-top">
+      <i class="fas fa-angle-up"></i>
+      </a>
+      <!-- Logout Modal-->
+      <div class="modal fade" id="logoutModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+         <div class="modal-dialog" role="document">
+            <div class="modal-content">
+               <div class="modal-header">
+                  <h5 class="modal-title" id="exampleModalLabel">Cerrar sesión</h5>
+                  <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+                  <span aria-hidden="true">×</span>
+                  </button>
+               </div>
+               <div class="modal-body">¿Esta seguro que desea cerrar sesión?</div>
+               <div class="modal-footer">
+                  <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancelar</button>
+                  <a class="btn btn-primary" href="index.html">Cerrar sesión</a>
+
+               </div>
+            </div>
+         </div>
+      </div>
+
+
+      <!-- Delete Modal-->
+      <div class="modal fade" id="DeleteModal" tabindex="-1" role="dialog" aria-labelledby="DeleteModalLabel" aria-hidden="true">
+         <div class="modal-dialog" role="document">
+            <div class="modal-content">
+               <div class="modal-header">
+                  <h5 class="modal-title" id="exampleModalLabel">Borrar</h5>
+                  <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+                  <span aria-hidden="true">×</span>
+                  </button>
+               </div>
+               <div class="modal-body">Eliminar alerta</div>
+               <div class="modal-footer">
+                  <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancelar</button>
+                  <a class="btn btn-danger" id="delete_link">Borrar</a>
+               </div>
+            </div>
+         </div>
+      </div>
+
+      <script src="dashboard/vendor/jquery/jquery.min.js"></script>
+      <script src="dashboard/js/interfaz/menu-amelia.js?v=2"></script>
+
+      <script src="/js/jquery-3.7.1.min.js"></script>
+
+      
+   <script src="dashboard/js/vue.js"></script>
+   <script src="dashboard/vendor/jquery/jquery.min.js"></script>
+
+      <!-- Bootstrap core JavaScript-->
+   <!-- Bootstrap core JavaScript-->
+    <script src="dashboard/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+
+
+      <script src="js/custom.js"></script>
+      <script src="dashboard/js/interfaz/profesionalesadd.js"></script>
+
+      <script src="dashboard/js/cute-alert.js"></script>
+      <script src="dashboard/js/notis.js"></script>
+
+
+            <script>
+               function readURL(input) {
+  if (input.files && input.files[0]) {
+    var reader = new FileReader();
+
+    reader.onload = function (e) {
+      $('#blah').attr('src', e.target.result);
+    }
+
+    reader.readAsDataURL(input.files[0]);
+    console.log(input.files[0]);
+  }
+}
+
+$("#imgInp").change(function(){
+  readURL(this);
+});
+
+
+
+
+ //const funcionInit = () => {
+   function GetGeoDataUser() {
+        if (!"geolocation" in navigator) {
+            return alert("Tu navegador no soporta el acceso a la ubicación. Intenta con otro");
+        }
+        
+
+    
+        const onUbicacionConcedida = ubicacion => {
+  
+            const coordenadas = ubicacion.coords;
+            var lat = coordenadas.latitude;
+            var long = coordenadas.longitude;
+          
+            //alert(lat+" | "+long);
+            initialize(lat, long);
+        }
+        const onErrorDeUbicacion = err => {
+   
+            alert("Error obteniendo ubicación: " + err);
+        }
+        
+        const opcionesDeSolicitud = {
+            enableHighAccuracy: true, // Alta precisión
+            maximumAge: 0, // No queremos caché
+            timeout: 5000 // Esperar solo 5 segundos
+        };
+    
+        const geolocationID = navigator.geolocation.getCurrentPosition(onUbicacionConcedida, onErrorDeUbicacion, opcionesDeSolicitud);
+        console.log("termino de guardar geoposicion");
+        navigator.geolocation.clearWatch(geolocationID);
+    };
+
+            </script>
+
+
+
+
+
+
+<script type="application/javascript">
+   var map;
+   var marker;
+
+   var geocoder = window.google?.maps ? new google.maps.Geocoder() : null;
+
+   function initialize(lat1, long1) { if(!window.google?.maps)return window.initSandboxMap();
+
+     var mapOptions = {
+       zoom: 17,
+       zoomControl: true, // para quitar los controles de zoom
+       mapTypeControl: false, // para quitar los tipos de vistas
+       streetViewControl: false, // para el muñeco amarillo
+       fullscreenControl: false, //para pantalla completa
+       center: new google.maps.LatLng(lat1, long1),
+       mapTypeId: google.maps.MapTypeId.ROADMAP,
+
+  
+
+
+       };
+     map = new google.maps.Map(document.getElementById("Mapa"), mapOptions);
+     var marker;
+         google.maps.event.addListener(map, 'click', function(event) {
+         placeMarker(event.latLng);
+     });
+
+
+     const contentString =
+ '<div id="content">' +
+ '<div id="siteNotice">' +
+ "</div>" +
+ '<h1 id="firstHeading" class="firstHeading"></h1>' +
+ '<div id="bodyContent">' +
+ '<p><img src="img/menu/2.png" width="30px"><b>   Tu ubicación</b>' +
+ "</div>" +
+ "</div>";
+const infowindow = new google.maps.InfoWindow({
+ content: contentString
+});
+
+    
+const mark = new google.maps.Marker({
+ position: { lat: lat1, lng: long1 },
+ map,
+ title: "Mi ubicacion",
+ icon: 'img/menu/loc3.png'
+
+});
+
+mark.addListener("click", () => {
+ infowindow.open({
+   anchor: mark,
+   map,
+ });
+});
+
+     
+   }
+
+ //  google.maps.event.addDomListener(window, 'load', initialize);
+
+   function placeMarker(location) {
+       if (marker == null)
+       {
+             marker = new google.maps.Marker({
+               position: location,
+               map: map,
+               zoom:13
+             });
+       }
+       else
+       {
+           marker.setPosition(location);
+       }
+       geocoder.geocode(
+           { location: location },
+           (
+             results = google.maps.formatted_address,
+             status= google.maps.GeocoderStatus
+           ) => {
+             if (status === "OK") {
+
+              // console.log  (results);
+              document.getElementById("direcciones").innerHTML="";
+              var html = "";
+             for (var i = 0; i < results.length; i++) {
+              var address_componentsx = results[i].address_components;
+              var componentsx={};
+                       jQuery.each(address_componentsx,function(k,v1) {jQuery.each(v1.types,function(k2, v2){componentsx[v2]=v1.long_name});});
+      
+                       if(componentsx.route != undefined){
+
+                           var numeroext = componentsx.street_number;
+
+                           if (numeroext == undefined) {
+                                numeroext = "0";
+                           }
+
+                           var match = numeroext.match(/^\d+/);
+                           numeroext = match ? match[0] : "0"; // Si no hay coincidencia, usar "0"
+         
+                           var num =numeroext;
+                           var cp = componentsx.postal_code;
+                           var calle = componentsx.route;
+                           var ciudad = componentsx.locality;
+                           var colonia = componentsx.sublocality;
+                           var estado = componentsx.administrative_area_level_1;
+                           var pais = componentsx.country;
+                           var lat =  marker.getPosition().lat();
+                           var lon = marker.getPosition().lng(); 
+
+                           if(num == undefined){
+                               num = "SN";
+                           }
+
+                           html = html + `
+                       <a href="#" style="margin-top: 5px; border-color:#20BFBA" class="btn btn-light btn-sm rounded-pill" id="${cp}|${calle}|${num}|${ciudad}|${estado}|${pais}|${lat}|${lon}|${colonia}" onclick="seleccionarCalle(this.id)">
+                         <img src="img/menu/location.gif" width="20px">
+                         ${componentsx.route}</a>
+                       `;
+                       }
+             }
+             document.getElementById("direcciones").innerHTML = '<p style="margin-bottom: 0px!important">Selecciona la calle</p> <button class="btn btn-blapeertemp-default btn-sm me-2" onclick="verMapa()" type="button">Ver mapa <span class="fas fa-map fs--2"></span></button>' + html ;
+             document.getElementById("Mapa").style.display = 'none';
+             document.getElementById("labelMapa").style.display = 'none';
+             document.getElementById("direcciones").style.display = 'block';
+               
+             } else {
+               window.alert("Geocoder failed due to: " + status);
+             }
+           }
+         );
+   }
+
+
+   function seleccionarCalle(data){
+
+       var dato = data.split('|');
+
+      // document.getElementById("camposDir").style.display = 'block';
+       document.getElementById("Mapa").style.display = 'none';
+     //  document.getElementById("labelMapa").style.display = 'none';
+
+   
+       $('#txtCp').val(dato[0]);
+       $('#txtCalle').val(dato[1]);
+       $('#txtExterior').val(dato[2]);
+       $('#txtMunicipio').val(dato[3]);
+       $('#txtEst').val(dato[4]);
+       $('#txtPais').val(dato[5]);
+     //  $('#input-interior-number').val('0');
+       $('#txtLatitud').val(dato[6]);
+       $('#txtLongitud').val(dato[7]);
+       $('#txtColonia').val(dato[8]);
+
+   }
+
+   function verMapa(){
+
+     document.getElementById("Mapa").style.display = 'block';
+     document.getElementById("labelMapa").style.display = 'block';
+     document.getElementById("direcciones").style.display = 'none';
+     
+     
+   }
+
+
+function registrarDomicilio(rfc){
+   var codigopostal = $('#txtCp').val();
+   var calle = $('#txtCalle').val();
+   var nexterior = $('#txtExterior').val();
+   var municipio = $('#txtMunicipio').val();
+   var estado = $('#txtEst').val();
+   var pais = $('#txtPais').val();
+   var calle1 = "";
+   var calle2 = "";
+   var colonia = $('#txtColonia').val();
+   var ninterior = 0;
+   var indicaciones  = $('#txtIndicaciones').val();
+   var idu = localStorage.getItem("idu");
+   var lat = $('#txtLatitud').val();
+   var lon = $('#txtLongitud').val();
+   var teld = "";
+   if(nexterior == "SN"){nexterior = 0;}
+   $.ajax({
+      type: "GET",
+      url: cn + "AgregarDomicilioAmahProv&CP=" + codigopostal 
+      + "&Estado="+estado+"&Municipio="+municipio+"&Colonia="+colonia+"&Calle="+calle+"&ExteriorN="+nexterior+"&InteriorN="+ninterior+"&Calle1="+calle1+"&Calle2="
+      +calle2+"&Indicaciones="+indicaciones+"&id="+idu+"&Latitud="+lat+"&Longitud="+lon+"&TelD="+teld+"&Pais="+pais+"&RfcProv="+rfc,
+      success: function (result) {  
+            msgAlert("success", "Mensaje", "Registro agregado")
+               $('#txtCp').val('');
+               $('#txtCalle').val('');
+               $('#txtExterior').val('');
+               $('#txtMunicipio').val('');
+               $('#txtEst').val('');
+               $('#txtPais').val('');
+               $('#txtColonia').val('');
+               $('#txtIndicaciones').val('');
+               $('#txtLatitud').val('');
+               $('#txtLongitud').val('');
+               info();
+         //setTimeout(domGuardado, 1000);
+      },
+      error: function (jqXmlHttpRequest, textStatus, errorThrown) {
+            
+      }
+   });
+}
+
+
+
+document.getElementById('imgInp').addEventListener('change', function(event) {
+            var file = event.target.files[0];
+            if (file) {
+                var reader = new FileReader();
+                reader.onload = function(e) {
+                    var img = document.getElementById('imgPreview');
+                    img.src = e.target.result;
+                    img.onload = function() {
+                        console.log("Imagen cargada y lista para convertir a base64.");
+                    };
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        function getBase64Image(img) {
+            var canvas = document.createElement("canvas");
+            canvas.width = img.width;
+            canvas.height = img.height;
+            var ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0);
+            var dataURL = canvas.toDataURL("image/png"); // Puedes especificar el formato de la imagen aquí
+            return dataURL;
+        }
+
+        function InsertarSucursal() {
+            var imgElement = document.getElementById("imgPreview");
+            if (imgElement.src) {
+                var img2 = getBase64Image(imgElement);
+                var jsonImg = '{' + 'Base64:' + '\"' + img2 + '\"}';
+                
+                var nombre = document.getElementById("txtNombreSuc").value; // Sustituye por el valor correspondiente
+                var rfc = document.getElementById("txtRfcSuc").value; // Sustituye por el valor correspondiente
+                var iduser = localStorage.getItem("idu");
+
+                $.ajax({
+                    type: "post",
+                    url: cn + "InsertarSucursal&Rfc=" + rfc + "&Nom=" + nombre + "&User=" + iduser,
+                     data: jsonImg,  
+                    success: function(result) {
+                     
+                        registrarDomicilio(rfc);
+                    },
+                    error: function(jqXmlHttpRequest, textStatus, errorThrown) {
+                        //console.error('Error al insertar la sucursal:', textStatus, errorThrown);
+                        msgAlert("warning", "Mensaje", "Ocurrio un error, intentalo de nuevo")
+                    }
+                });
+            } else {
+                //console.error("Por favor, selecciona una imagen primero.");
+                msgAlert("info", "Mensaje", "Selecciona la imagen de tu empresa")
+            }
+        }
+
+        function info(){
+         var user = localStorage.getItem('usuario');
+         $.ajax({
+            type: "GET",
+            url: cn + "Infouserapp&User=" + user,
+            success: function (result) {
+               console.log(result);
+               result = result.split("<");
+               result = result[0];
+                  var dato = result.split('|');
+                  localStorage.setItem("idprovsalud", dato[37]);
+                  setTimeout(function(){location.href="panel.html"} , 1000); 
+            },
+            error: function (jqXmlHttpRequest, textStatus, errorThrown) {   
+            }
+         });
+}
+
+
+
+</script>
+
+
+
+                        
+            
+      
+   </body>
+</html>

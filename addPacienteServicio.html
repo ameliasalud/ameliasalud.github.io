@@ -1,0 +1,1461 @@
+
+<!DOCTYPE html>
+
+<html lang="en" class="light-style layout-navbar-fixed layout-compact layout-menu-fixed layout-menu-collapsed" dir="ltr" data-theme="theme-bordered" data-assets-path="js/" data-template="vertical-menu-template-bordered" data-style="light">
+
+  <head>
+<script src="/dashboard/js/interfaz/cn.js?v=sandbox2"></script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
+
+    <title>Servicios</title>
+
+        <!-- ? PROD Only: Google Tag Manager (Default ThemeSelection: GTM-5DDHKGP, PixInvent: GTM-5J3LMKC) -->
+        
+        <!-- End Google Tag Manager -->
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/img/amelia.svg">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;ampdisplay=swap" rel="stylesheet">
+  
+    <!-- Icons -->
+    <link rel="stylesheet" href="css/remixicon.css">
+    <link rel="stylesheet" href="css/flag-icons.css">
+    
+    <!-- Menu waves for no-customizer fix -->
+    <link rel="stylesheet" href="css/node-waves.css">
+
+    <!-- Core CSS -->
+    <link rel="stylesheet" href="css/demo.css">
+    
+    <!-- Vendors CSS -->
+    <link rel="stylesheet" href="css/perfect-scrollbar.css">
+    <link rel="stylesheet" href="css/typeahead.css"> 
+
+    <link rel="stylesheet" href="css/datatables.bootstrap5.css" />
+    <link rel="stylesheet" href="css/responsive.bootstrap5.css" />
+    <link rel="stylesheet" href="css/buttons.bootstrap5.css" />
+    <link rel="stylesheet" href="css/datatables.checkboxes.css">
+    <link rel="stylesheet" href="css/select2.css">
+  
+    <!-- Helpers -->
+    <script src="js/helpers.js"></script>
+    <script src="js/template-customizer.js"></script>
+    <script src="js/config.js"></script>
+
+    <link href="dashboard/css/style-alert.css" rel="stylesheet" media="all">
+
+    <style type="text/css">
+      input[type="file"] {
+      display: none;
+      }
+      .custom-file-upload {
+      border: 1px solid #ccc;
+      display: inline-block;
+      padding: 6px 12px;
+      cursor: pointer;
+      }
+
+  
+    .nav-tabs.nav-tabs-widget .nav-link {
+        height: 86px !important;
+        width: 92px !important;
+        border-radius: .625rem;
+        border: 2px dashed #e5e6e8;
+    }
+
+   
+
+   </style>
+    
+<link rel="stylesheet" href="/css/amelia.css">
+<script defer src="/js/amelia-marca.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css"><script src="/mapa-servicio.js"></script></head>
+
+<body onload="GetGeoDataUser();">
+
+  
+
+  
+  <!-- Layout wrapper -->
+<div class="layout-wrapper layout-content-navbar  ">
+  <div class="layout-container">
+
+    
+    
+
+
+
+
+<!-- Menu -->
+
+<!-- Menu -->
+
+<aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme" data-bg-class="bg-menu-theme" style="touch-action: none; user-select: none; -webkit-user-drag: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);">
+
+
+  <div class="app-brand demo ">
+    <a href="index.html" class="app-brand-link">
+      <span class="amelia-marca"><img src="/img/amelia-02.png" alt="Amelia"></span>
+    </a>
+  
+    <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M8.47365 11.7183C8.11707 12.0749 8.11707 12.6531 8.47365 13.0097L12.071 16.607C12.4615 16.9975 12.4615 17.6305 12.071 18.021C11.6805 18.4115 11.0475 18.4115 10.657 18.021L5.83009 13.1941C5.37164 12.7356 5.37164 11.9924 5.83009 11.5339L10.657 6.707C11.0475 6.31653 11.6805 6.31653 12.071 6.707C12.4615 7.09747 12.4615 7.73053 12.071 8.121L8.47365 11.7183Z" fill-opacity="0.9"></path>
+        <path d="M14.3584 11.8336C14.0654 12.1266 14.0654 12.6014 14.3584 12.8944L18.071 16.607C18.4615 16.9975 18.4615 17.6305 18.071 18.021C17.6805 18.4115 17.0475 18.4115 16.657 18.021L11.6819 13.0459C11.3053 12.6693 11.3053 12.0587 11.6819 11.6821L16.657 6.707C17.0475 6.31653 17.6805 6.31653 18.071 6.707C18.4615 7.09747 18.4615 7.73053 18.071 8.121L14.3584 11.8336Z" fill-opacity="0.4"></path>
+      </svg>
+    </a>
+  </div>
+  
+  <div class="menu-inner-shadow" style="display: block;"></div>
+  
+  
+  
+  
+  <ul id="dynamic-menu" class="menu-inner py-1 overflow-auto"></ul>
+  
+  
+  
+  </aside>
+  <!-- / Menu -->
+<!-- / Menu -->
+
+    
+
+    <!-- Layout container -->
+    <div class="layout-page">
+      
+      
+
+
+
+<!-- Navbar -->
+
+<nav class="layout-navbar container-xxl navbar navbar-expand-xl navbar-detached align-items-center bg-navbar-theme" id="layout-navbar">
+  
+
+  
+
+      
+      
+
+      
+      
+      <div class="layout-menu-toggle navbar-nav align-items-xl-center me-4 me-xl-0   d-xl-none ">
+        <a class="nav-item nav-link px-0 me-xl-6" href="javascript:void(0)">
+          <i class="ri-menu-fill ri-22px"></i>
+        </a>
+      </div>
+      
+
+      <div class="navbar-nav-right d-flex align-items-center" id="navbar-collapse">
+
+      
+
+      
+
+      
+
+        <ul class="navbar-nav flex-row align-items-center ms-auto">
+  
+          
+          
+          <!-- Style Switcher -->
+          <li class="nav-item dropdown-style-switcher dropdown me-1 me-xl-0">
+            <a class="nav-link btn btn-text-secondary rounded-pill btn-icon dropdown-toggle hide-arrow waves-effect waves-light" href="javascript:void(0);" data-bs-toggle="dropdown">
+              <i class="ri-22px ri-sun-line"></i>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end dropdown-styles">
+              <li>
+                <a class="dropdown-item waves-effect active" href="javascript:void(0);" data-theme="light">
+                  <span class="align-middle"><i class="ri-sun-line ri-22px me-3"></i>Claro</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item waves-effect" href="javascript:void(0);" data-theme="dark">
+                  <span class="align-middle"><i class="ri-moon-clear-line ri-22px me-3"></i>Oscuro</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item waves-effect" href="javascript:void(0);" data-theme="system">
+                  <span class="align-middle"><i class="ri-computer-line ri-22px me-3"></i>Sistema</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+          <!-- / Style Switcher-->
+          
+          <!-- Quick links  -->
+          <li class="nav-item dropdown-shortcuts navbar-dropdown dropdown me-1 me-xl-0">
+            <a class="nav-link btn btn-text-secondary rounded-pill btn-icon dropdown-toggle hide-arrow waves-effect waves-light" href="javascript:void(0);" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+              <i class="ri-star-smile-line ri-22px"></i>
+            </a>
+            <div class="dropdown-menu dropdown-menu-end py-0">
+              <div class="dropdown-menu-header border-bottom py-50">
+                <div class="dropdown-header d-flex align-items-center py-2">
+                  <h6 class="mb-0 me-auto">Principales</h6>
+                  <a href="javascript:void(0)" class="btn btn-text-secondary rounded-pill btn-icon dropdown-shortcuts-add text-heading waves-effect waves-light" data-bs-toggle="tooltip" data-bs-placement="top" aria-label="Add shortcuts" data-bs-original-title="Add shortcuts"><i class="ri-add-line ri-24px"></i></a>
+                </div>
+              </div>
+              <div class="dropdown-shortcuts-list scrollable-container ps">
+                <div class="row row-bordered overflow-visible g-0">
+                  <div class="dropdown-shortcuts-item col">
+                    <span class="dropdown-shortcuts-icon rounded-circle mb-3">
+                      <i class="ri-pie-chart-2-line ri-26px text-heading"></i>
+                    </span>
+                    <a href="panelprincipal.html" class="stretched-link">Panel</a>
+                    <small class="mb-0">Resumen del sistema</small>
+                  </div>
+                  <div class="dropdown-shortcuts-item col">
+                    <span class="dropdown-shortcuts-icon rounded-circle mb-3">
+                      <i class="ri-file-text-line ri-26px text-heading"></i>
+                    </span>
+                    <a href="panelservicios.html" class="stretched-link">Servicios</a>
+                    <small class="mb-0">Solicitudes y asignaciones</small>
+                  </div>
+                </div>
+                <div class="row row-bordered overflow-visible g-0">
+                  <div class="dropdown-shortcuts-item col">
+                    <span class="dropdown-shortcuts-icon rounded-circle mb-3">
+                      <i class="ri-user-line ri-26px text-heading"></i>
+                    </span>
+                    <a href="addPaciente.html" class="stretched-link">Pacientes</a>
+                    <small class="mb-0">Gestión de pacientes</small>
+                  </div>
+                  <div class="dropdown-shortcuts-item col">
+                    <span class="dropdown-shortcuts-icon rounded-circle mb-3">
+                      <i class="ri-computer-line ri-26px text-heading"></i>
+                    </span>
+                    <a href="roles.html" class="stretched-link">Gestion de roles</a>
+                    <small class="mb-0">Permisos</small>
+                  </div>
+                </div>
+                <div class="row row-bordered overflow-visible g-0">
+                 
+                  <div class="dropdown-shortcuts-item col">
+                    <span class="dropdown-shortcuts-icon rounded-circle mb-3">
+                      <i class="ri-settings-4-line ri-26px text-heading"></i>
+                    </span>
+                    <a href="addempresa.html" class="stretched-link">Ajustes</a>
+                    <small class="mb-0">Account Settings</small>
+                  </div>
+                  <div class="dropdown-shortcuts-item col">
+                    <span class="dropdown-shortcuts-icon rounded-circle mb-3">
+                      <i class="ri-tv-2-line ri-26px text-heading"></i>
+                    </span>
+                    <a href="alertas.html" class="stretched-link">Alertas</a>
+                    <small class="mb-0">Useful Popups</small>
+                  </div>
+                </div>
+             
+              <div class="ps__rail-x" style="left: 0px; bottom: 0px;"><div class="ps__thumb-x" tabindex="0" style="left: 0px; width: 0px;"></div></div><div class="ps__rail-y" style="top: 0px; right: 0px;"><div class="ps__thumb-y" tabindex="0" style="top: 0px; height: 0px;"></div></div></div>
+            </div>
+          </li>
+          <!-- Quick links -->
+  
+          <!-- Notification -->
+          <li class="nav-item dropdown-notifications navbar-dropdown dropdown me-4 me-xl-1">
+            <a class="nav-link btn btn-text-secondary rounded-pill btn-icon dropdown-toggle hide-arrow waves-effect waves-light" href="javascript:void(0);" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+              <i class="ri-notification-2-line ri-22px"></i>
+              <span class="position-absolute top-0 start-50 translate-middle-y badge badge-dot bg-danger mt-2 border"></span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end py-0">
+              <li class="dropdown-menu-header border-bottom py-50">
+                <div class="dropdown-header d-flex align-items-center py-2">
+                  <h6 class="mb-0 me-auto">Notificaciones</h6>
+                  <div class="d-flex align-items-center">
+                    <span class="badge rounded-pill bg-label-primary fs-xsmall me-2">8 nuevas</span>
+                    <a href="javascript:void(0)" class="btn btn-text-secondary rounded-pill btn-icon dropdown-notifications-all waves-effect waves-light" data-bs-toggle="tooltip" data-bs-placement="top" aria-label="Mark all as read" data-bs-original-title="Mark all as read"><i class="ri-mail-open-line text-heading ri-20px"></i></a>
+                  </div>
+                </div>
+              </li>
+              <li class="dropdown-notifications-list scrollable-container ps">
+                <ul class="list-group list-group-flush">
+          <li class="list-group-item list-group-item-action dropdown-notifications-item waves-effect">
+            <div class="d-flex">
+              <div class="flex-shrink-0 me-3">
+                <div class="avatar">
+                  <img src="/img/amelia.svg" alt="" class="rounded-circle">
+                </div>
+              </div>
+              <div class="flex-grow-1">
+                <h6 class="small mb-1">Notificacion de prueba 🎉</h6>
+                <small class="mb-1 d-block text-body">Descripción de la notificación</small>
+                <small class="text-muted">20/02/2026</small>
+              </div>
+              <div class="flex-shrink-0 dropdown-notifications-actions">
+                <a href="javascript:void(0)" class="dropdown-notifications-read"><span class="badge badge-dot"></span></a>
+                <a href="javascript:void(0)" class="dropdown-notifications-archive"><span class="ri-close-line ri-20px"></span></a>
+              </div>
+            </div>
+          </li>
+
+        </ul>
+              <div class="ps__rail-x" style="left: 0px; bottom: 0px;"><div class="ps__thumb-x" tabindex="0" style="left: 0px; width: 0px;"></div></div><div class="ps__rail-y" style="top: 0px; right: 0px;"><div class="ps__thumb-y" tabindex="0" style="top: 0px; height: 0px;"></div></div></li>
+              <li class="border-top">
+                <div class="d-grid p-4">
+                  <a class="btn btn-primary btn-sm d-flex waves-effect waves-light" href="javascript:void(0);">
+                    <small class="align-middle">Ver todas las notificaciones</small>
+                  </a>
+                </div>
+              </li>
+            </ul>
+          </li>
+          <!--/ Notification -->
+  
+          <!-- User -->
+          <li class="nav-item navbar-dropdown dropdown-user dropdown">
+            <a class="nav-link dropdown-toggle hide-arrow" href="javascript:void(0);" data-bs-toggle="dropdown">
+              <div class="avatar avatar-online">
+                <img src="img/avatar.png"" alt="" class="rounded-circle img-usuario">
+              </div>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li>
+                <a class="dropdown-item waves-effect" href="addempresa.html">
+                  <div class="d-flex">
+                    <div class="flex-shrink-0 me-2">
+                      <div class="avatar avatar-online">
+                        <img src="img/avatar.png"" alt="" class="rounded-circle img-usuario">
+                      </div>
+                    </div>
+                    <div class="flex-grow-1">
+                      <span class="fw-medium d-block small" id="lblNameUser">Arturo Morales Villavicencio</span>
+                      <small class="text-muted">Usuario</small>
+                    </div>
+                  </div>
+                </a>
+              </li>
+              <li>
+                <div class="dropdown-divider"></div>
+              </li>
+              <li>
+                <a class="dropdown-item waves-effect" href="perfiladmin.html">
+                  <i class="ri-user-3-line ri-22px me-3"></i><span class="align-middle">Mi Perfil</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item waves-effect" href="addempresa.html">
+                  <i class="ri-settings-4-line ri-22px me-3"></i><span class="align-middle">Ajustes</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item waves-effect" href="facturacion.html">
+                  <span class="d-flex align-items-center align-middle">
+                    <i class="flex-shrink-0 ri-file-text-line ri-22px me-3"></i>
+                    <span class="flex-grow-1 align-middle">Facturación</span>
+                    <!--<span class="flex-shrink-0 badge badge-center rounded-pill bg-danger">4</span>-->
+                  </span>
+                </a>
+              </li>
+              <li>
+                <div class="dropdown-divider"></div>
+              </li>
+            
+              <li>
+                <div class="d-grid px-4 pt-2 pb-1">
+                  <a class="btn btn-sm btn-danger d-flex waves-effect waves-light" href="#" onclick="cerrar()">
+                    <small class="align-middle">Cerrar sesión</small>
+                    <i class="ri-logout-box-r-line ms-2 ri-16px"></i>
+                  </a>
+                </div>
+              </li>
+            </ul>
+          </li>
+          <!--/ User -->
+          
+  
+  
+        </ul>
+      </div>
+
+      
+      <!-- Search Small Screens -->
+      <div class="navbar-search-wrapper search-input-wrapper  d-none">
+        <input type="text" class="form-control search-input container-xxl border-0" placeholder="Search..." aria-label="Search...">
+        <i class="ri-close-fill search-toggler cursor-pointer"></i>
+      </div>
+      
+      
+  
+</nav>
+
+<!-- / Navbar -->
+
+      
+
+      <!-- Content wrapper -->
+      <div class="content-wrapper">
+
+        <!-- Content -->
+        
+          
+
+
+
+
+
+
+          <div class="flex-grow-1 container-p-y container-fluid">
+            
+            <div class="row" id="divCategorias" >
+
+                 <div class="col-xl-12 col-lg-7 col-md-7 order-0 order-md-1">
+              
+                <!-- Change Password -->
+                <div class="card mb-12">
+                  <h5 class="card-header">Caracteristicas del Servicio</h5>
+                  <div class="card-body">
+                    <form id="formChangePassword" method="GET" onsubmit="return false" class="fv-plugins-bootstrap5 fv-plugins-framework" novalidate="novalidate">
+                    
+                      <div class="row gx-5">
+
+                        <div class="mb-3 col-12 col-sm-4 fv-plugins-icon-container">
+                          <div class="input-group input-group-merge">
+                            <div class="form-floating form-floating-outline">
+                              <select class="form-select" id="txtNombreSuc" name="tipoServicio">
+                                <option value="" selected disabled>Seleccione una opción</option>
+                                <option value="Nuevo Paciente">Nuevo Paciente</option>
+                                <option value="Paciente existente">Paciente existente</option>
+                              </select>
+                              <label for="txtNombreSuc">Selecciona el usuario</label>
+                            </div>
+                          </div>
+                        </div>
+
+       
+                        <div class="mb-3 col-12 col-sm-4 fv-plugins-icon-container">
+                          <div class="input-group input-group-merge">
+                            <div class="form-floating form-floating-outline">
+                              <select class="form-control multiselect-doctorino" name="patient_id" id="cboPaciente" onchange="verImagen()" >
+                                <option>Seleccione paciente</option>
+                              </select>
+                              <label for="txtNombreSuc">Selecciona el usuario</label>
+                            </div>
+                          </div>
+                        </div>
+
+
+                        
+                        
+
+                        <div class="mb-3 col-12 col-sm-4 fv-plugins-icon-container">
+                          <div class="input-group input-group-merge">
+                            <div class="form-floating form-floating-outline">
+                              <select class="form-select" id="txtNombreSuc" name="tipoServicio">
+                                <option value="" selected disabled>Seleccione una opción</option>
+                                <option value="consulta">Consulta médica</option>
+                                <option value="enfermeria">Servicio de enfermería</option>
+                                <option value="rehabilitacion">Rehabilitación</option>
+                                <option value="cuidados_domicilio">Cuidados a domicilio</option>
+                                <option value="urgencia">Atención de urgencia</option>
+                              </select>
+                              <label for="txtNombreSuc">¿Qué tipo de servicio requiere el paciente?</label>
+                            </div>
+                          </div>
+                        </div>
+
+
+                        <div class="mb-3 col-12 col-sm-4 fv-plugins-icon-container">
+                          <div class="input-group input-group-merge">
+                            <div class="form-floating form-floating-outline">
+                              <select class="form-select" id="txtRfcSuc" name="categoriaProfesional">
+                                <option value="" selected disabled>Seleccione una opción</option>
+                                <option value="medico_general">Médico General</option>
+                                <option value="especialista">Médico Especialista</option>
+                                <option value="enfermero">Enfermero(a)</option>
+                                <option value="fisioterapeuta">Fisioterapeuta</option>
+                                <option value="cuidador">Cuidador(a)</option>
+                              </select>
+                              <label for="txtRfcSuc">¿Qué categoría de profesional de salud requiere el paciente?</label>
+                            </div>
+                          </div>
+                        </div>
+
+
+
+                        <div class="mb-3 col-12 col-sm-4 fv-plugins-icon-container">
+                          <div class="input-group input-group-merge">
+                            <div class="form-floating form-floating-outline">
+                              <select class="form-select" id="txtNombreSuc" name="tipoServicio">
+                                <option value="" selected disabled>Seleccione una opción</option>
+                                <option value="consulta">Asegurado</option>
+                                <option value="enfermeria">No asegurado</option>
+                              </select>
+                              <label for="txtNombreSuc">¿El paciente cuenta con cobertura de seguro médico?*</label>
+                            </div>
+                          </div>
+                        </div>
+
+
+                        <div class="mb-3 col-12 col-sm-4 fv-plugins-icon-container">
+                          <div class="input-group input-group-merge">
+                            <div class="form-floating form-floating-outline">
+                              <select class="form-select" id="txtRfcSuc" name="categoriaProfesional">
+                                <option value="" selected disabled>Seleccione una opción</option>
+                                <option value="medico_general">Seguros Monterrey</option>
+                                <option value="medico_general">GNP Seguros</option>
+                                <option value="especialista">Seguros Mapfre</option>
+                                <option value="enfermero">BBVA Seguros</option>
+                              </select>
+                              <label for="txtRfcSuc">Aseguradora*</label>
+                            </div>
+                          </div>
+                        </div>
+
+
+                        <div class="mb-3 col-12 col-sm-4 fv-plugins-icon-container">
+                          <div class="input-group input-group-merge">
+                            <div class="form-floating form-floating-outline">
+                              <select class="form-select" id="txtRfcSuc" name="categoriaProfesional">
+                                <option value="" selected disabled>Seleccione una opción</option>
+                                <option value="medico_general">Fresno</option>
+                                <option value="medico_general">Caoba</option>
+                              </select>
+                              <label for="txtRfcSuc">¿Cual es el nivel de póliza?*</label>
+                            </div>
+                          </div>
+                        </div>
+
+
+       
+
+                      </div>
+                 </form>
+                  </div>
+                </div>
+                <!--/ Change Password -->
+            
+     
+            
+          
+            
+            
+              </div>
+              
+            </div>
+       
+            
+            <div class="row">
+              <!-- Customer-detail Sidebar -->
+              <div class="col-xl-6 col-lg-5 col-md-5 order-1 order-md-0">
+                <!-- Customer-detail Card -->
+                <div class="card mb-6">
+                  <div class="card-body ">
+                    <div class="customer-avatar-section">
+                      <div class="d-flex align-items-center flex-column">
+                        
+
+
+                       <div class="d-flex align-items-start align-items-sm-center gap-6">
+                          <img id="blah" src="img/avatar.png" alt="your image" width="100" /><br>
+        
+                          <img id="imgPreview" style="display:none;">
+                          <div class="button-wrapper">
+                            <label for="imgInp" class="btn btn-primary me-3 mb-4 waves-effect waves-light" tabindex="0">
+                              <span class="d-none d-sm-block">Seleccionar foto</span>
+                              <i class="ri-upload-2-line d-block d-sm-none"></i>
+                                           
+                     
+                                <input type="file" class="form-control" id="imgInp" name="logo" accept=".jpg, .jpeg, .png">
+
+                            
+                            </label>
+                            <button type="button" id="btnReset" class="btn btn-outline-danger account-image-reset mb-4 waves-effect">
+                              <i class="ri-refresh-line d-block d-sm-none"></i>
+                              <span class="d-none d-sm-block">Borrar</span>
+                            </button>
+                
+                            <div>JPG, o PNG permitidos. Tamaño máximo de 800K</div>
+                          </div>
+                      </div>
+
+
+                      </div>
+                    </div>
+
+                    <br>
+
+                    <div class=" justify-content-around flex-wrap mb-6 gap-4 gap-md-3 gap-lg-4">
+                     
+                      
+                        <!--aqui el mapa-->
+                        <div class="card font-sans-serif" >
+                          <center>
+                          <p id="labelMapa" style="margin-bottom: 0px!important">Selecciona la dirección en el Mapa
+                             <div id="Mapa" width="100%" style="height: 350px;"></div>   
+               
+                             <div id="direcciones"></div><br>
+                           </center>
+                         </div>
+
+
+                    </div>
+            
+                   
+                  </div>
+                </div>
+                <!-- /Customer-detail Card -->
+                <!-- Plan Card -->
+            
+             
+            
+                <!-- /Plan Card -->
+              </div>
+              <!--/ Customer Sidebar -->
+            
+            
+              <!-- Customer Content -->
+              <div class="col-xl-6 col-lg-7 col-md-7 order-0 order-md-1">
+              
+                <!-- Change Password -->
+                <div class="card mb-6">
+                  <h5 class="card-header">Datos del Paciente</h5>
+                  <div class="card-body">
+                    <form id="formChangePassword" method="GET" onsubmit="return false" class="fv-plugins-bootstrap5 fv-plugins-framework" novalidate="novalidate">
+                    
+                      <div class="row gx-5">
+
+                      <div class="mb-3 col-12 col-sm-6 form-password-toggle fv-plugins-icon-container">
+                          <div class="input-group input-group-merge">
+                            <div class="form-floating form-floating-outline">
+                              <input type="text" class="form-control" id="txtNombrePaciente" name="name">
+                              <label for="newPassword">Nombre</label>
+                            </div>
+                            <!--<span class="input-group-text cursor-pointer"><i class="ri-eye-off-line"></i></span>-->
+                          </div>
+                      </div>
+
+                      <div class="mb-3 col-12 col-sm-6 form-password-toggle fv-plugins-icon-container">
+                          <div class="input-group input-group-merge">
+                            <div class="form-floating form-floating-outline">
+                              <input type="text" class="form-control" id="txtApellidosPaciente" name="name">
+                              <label for="confirmPassword">Apellidos</label>
+                            </div>
+                          </div>
+                      </div>
+
+                       <div class="mb-3 col-12 col-sm-6 form-password-toggle fv-plugins-icon-container">
+                          <div class="input-group input-group-merge">
+                            <div class="form-floating form-floating-outline">
+                              <input type="text" class="form-control" id="txtEmailPaciente" name="name">
+                              <label for="confirmPassword">Dirección de correo</label>
+                            </div>
+                          </div>
+                      </div>
+
+                      <div class="mb-3 col-12 col-sm-6 form-password-toggle fv-plugins-icon-container">
+                          <div class="input-group input-group-merge">
+                            <div class="form-floating form-floating-outline">
+                              <input type="text" class="form-control" id="txtTelefonoPaciente" name="name">
+                              <label for="confirmPassword">Telefono</label>
+                            </div>
+                          </div>
+                      </div>
+
+                      <div class="mb-3 col-4 col-sm-6 fv-plugins-icon-container">
+                          <div class="input-group input-group-merge">
+                            <div class="form-floating form-floating-outline">
+                              <select class="form-select" id="txtGeneroPaciente" name="categoriaProfesional">
+                                <option value="" selected disabled>Seleccione una opción</option>
+                                <option value="H">Masculino</option>
+                                <option value="M">Femenino</option>
+                              </select>
+                              <label for="txtRfcSuc">Genero</label>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="mb-3 col-12 col-sm-6 fv-plugins-icon-container">
+                          <div class="input-group input-group-merge">
+                            <div class="form-floating form-floating-outline">
+                              <input type="text" class="form-control" id="txtPesoPaciente" name="name">
+                              <label for="confirmPassword">Peso</label>
+                            </div>
+                          </div>
+                        </div>
+
+
+
+                       <div class="mb-3 col-12 col-sm-6 form-password-toggle fv-plugins-icon-container">
+                          <div class="input-group input-group-merge">
+                            <div class="form-floating form-floating-outline">
+                              <input type="text" class="form-control" id="txtCumplePaciente" name="name">
+                              <label for="confirmPassword">Cumpleaños</label>
+                            </div>
+                          </div>
+                      </div>
+
+                       <div class="mb-3 col-12 col-sm-6 form-password-toggle fv-plugins-icon-container">
+                          <div class="input-group input-group-merge">
+                            <div class="form-floating form-floating-outline">
+                              <input type="text" class="form-control" id="txtFamResponsable" name="name">
+                              <label for="confirmPassword">Nombre de Familiar Responsable</label>
+                            </div>
+                          </div>
+                      </div>
+
+                      <div class="mb-3 col-12 col-sm-6 form-password-toggle fv-plugins-icon-container">
+                          <div class="input-group input-group-merge">
+                            <div class="form-floating form-floating-outline">
+                              <input type="text" class="form-control" id="txtParentesco" name="name">
+                              <label for="confirmPassword">Parentesco</label>
+                            </div>
+                          </div>
+                      </div>
+
+                      <div class="mb-3 col-12 col-sm-6 form-password-toggle fv-plugins-icon-container">
+                          <div class="input-group input-group-merge">
+                            <div class="form-floating form-floating-outline">
+                              <input type="text" class="form-control" id="txtContactoFamiliar" name="name">
+                              <label for="confirmPassword">Contacto</label>
+                            </div>
+                          </div>
+                      </div>
+
+                      <div class="mb-3 col-12 col-sm-6 form-password-toggle fv-plugins-icon-container">
+                        <div class="input-group input-group-merge">
+                          <div class="form-floating form-floating-outline" data-bs-toggle="tooltip" 
+                                data-bs-placement="top" 
+                                title="Selecciona un punto en el mapa">
+                            <input type="text" class="form-control" id="txtCalle" name="name" disabled>
+                            <label for="confirmPassword">Calle</label>
+                          </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3 col-12 col-sm-6 form-password-toggle fv-plugins-icon-container">
+                      <div class="input-group input-group-merge">
+                        <div class="form-floating form-floating-outline" data-bs-toggle="tooltip" 
+                          data-bs-placement="top" 
+                          title="Selecciona un punto en el mapa">
+                          <input type="text" class="form-control" id="txtCp" name="name" disabled>
+                          <label for="confirmPassword">C.P.</label>
+                        </div>
+                      </div>
+                  </div>
+
+                  <div class="mb-3 col-12 col-sm-6 form-password-toggle fv-plugins-icon-container">
+                    <div class="input-group input-group-merge">
+                      <div class="form-floating form-floating-outline" data-bs-toggle="tooltip" 
+                        data-bs-placement="top" 
+                        title="Selecciona un punto en el mapa">
+                        <input type="text" class="form-control" id="txtPais" name="name" disabled>
+                        <label for="confirmPassword">Pais</label>
+                      </div>
+                    </div>
+                </div>
+
+                <div class="mb-3 col-12 col-sm-6 form-password-toggle fv-plugins-icon-container">
+                  <div class="input-group input-group-merge">
+                    <div class="form-floating form-floating-outline">
+                      <input type="number" class="form-control" id="txtExterior" name="name">
+                      <label for="confirmPassword">Número</label>
+                    </div>
+                  </div>
+              </div>
+
+              <div class="mb-3 col-12 col-sm-6 form-password-toggle fv-plugins-icon-container">
+                <div class="input-group input-group-merge">
+                  <div class="form-floating form-floating-outline" data-bs-toggle="tooltip" 
+             data-bs-placement="top" 
+             title="Selecciona un punto en el mapa">
+                    <input type="text" class="form-control" id="txtMunicipio" name="name" disabled>
+                    <label for="confirmPassword">Municipio</label>
+                  </div>
+                </div>
+            </div>
+
+            <div class="mb-3 col-12 col-sm-6 form-password-toggle fv-plugins-icon-container">
+              <div class="input-group input-group-merge">
+                <div class="form-floating form-floating-outline" data-bs-toggle="tooltip" 
+             data-bs-placement="top" 
+             title="Selecciona un punto en el mapa">
+                  <input type="text" class="form-control" id="txtEst" name="name" disabled>
+                  <label for="confirmPassword">Estado</label>
+                </div>
+              </div>
+          </div>
+
+          <div class="mb-3 col-12 col-sm-6 form-password-toggle fv-plugins-icon-container">
+            <div class="input-group input-group-merge">
+              <div class="form-floating form-floating-outline" data-bs-toggle="tooltip" 
+             data-bs-placement="top" 
+             title="Selecciona un punto en el mapa">
+                <input type="text" class="form-control" id="txtColonia" name="name" disabled>
+                <label for="confirmPassword">Colonia</label>
+              </div>
+            </div>
+        </div>
+
+        <div class="mb-3 col-12 col-sm-6 form-password-toggle fv-plugins-icon-container">
+          <div class="input-group input-group-merge">
+            <div class="form-floating form-floating-outline" data-bs-toggle="tooltip" 
+             data-bs-placement="top" 
+             title="Selecciona un punto en el mapa">
+              <input type="text" class="form-control" id="txtIndicaciones" name="name">
+              <label for="confirmPassword">Indicaciones</label>
+            </div>
+          </div>
+      </div>
+
+           
+                    <input type="text" class="form-control" id="txtLatitud" name="name" style="display: none;">
+                
+
+                    <input type="text" class="form-control" id="txtLongitud" name="name" style="display: none;">
+
+                    
+
+                        <div>
+                          <!--<button type="submit" class="btn btn-success me-2 waves-effect waves-light">Guardar</button>-->
+                          <button type="button" class="btn btn-primary" style="float: inline-end;" onclick="InsertarPaciente()">Guardar</button>
+                          <br>     <br>
+                        </div>
+
+                        
+
+
+
+                      </div>
+                    <input type="hidden"></form>
+                  </div>
+                </div>
+                <!--/ Change Password -->
+            
+     
+            
+          
+            
+            
+              </div>
+              <!--/ Customer Content -->
+            </div>
+            
+        
+            
+            <!-- Enable OTP Modal -->
+            <div class="modal fade" id="enableOTP" tabindex="-1" aria-hidden="true">
+              <div class="modal-dialog modal-simple modal-enable-otp modal-dialog-centered">
+                <div class="modal-content">
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                  <div class="modal-body p-0">
+                    <div class="text-center mb-6">
+                      <h4 class="mb-2">Enable One Time Password</h4>
+                      <p>Verify Your Mobile Number for SMS</p>
+                    </div>
+                    <p class="mb-5">Enter your mobile phone number with country code and we will send you a verification code.</p>
+                    <form id="enableOTPForm" class="row g-5 fv-plugins-bootstrap5 fv-plugins-framework" onsubmit="return false" novalidate="novalidate">
+                      <div class="col-12 fv-plugins-icon-container">
+                        <div class="input-group input-group-merge">
+                          <span class="input-group-text">US (+1)</span>
+                          <div class="form-floating form-floating-outline">
+                            <input type="text" id="modalEnableOTPPhone" name="modalEnableOTPPhone" class="form-control phone-number-otp-mask" placeholder="202 555 0111">
+                            <label for="modalEnableOTPPhone">Phone Number</label>
+                          </div>
+                        </div>
+                      <div class="fv-plugins-message-container fv-plugins-message-container--enabled invalid-feedback"></div></div>
+                      <div class="col-12 d-flex flex-wrap justify-content-center gap-4 row-gap-4">
+                        <button type="submit" class="btn btn-primary waves-effect waves-light">Submit</button>
+                        <button type="reset" class="btn btn-outline-secondary waves-effect" data-bs-dismiss="modal" aria-label="Close">Cancel</button>
+                      </div>
+                    <input type="hidden"></form>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!--/ Enable OTP Modal -->
+            
+            <!-- Upgrade Plan -->
+            <div class="modal fade" id="upgradePlanModal" tabindex="-1" aria-hidden="true">
+              <div class="modal-dialog modal-dialog-centered modal-simple modal-upgrade-plan">
+                <div class="modal-content p-8 p-md-12">
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                  <div class="modal-body pt-md-0 px-0">
+                    <div class="text-center mb-6">
+                      <h4 class="mb-2">Upgrade Plan</h4>
+                      <p class="mb-10">Choose the best plan for user.</p>
+                    </div>
+                    <form id="upgradePlanForm" class="row g-4 d-flex align-items-center" onsubmit="return false">
+                      <div class="col-sm-9">
+                        <select id="choosePlan" name="choosePlan" class="form-select form-select-sm" aria-label="Choose Plan">
+                          <option selected="">Choose Plan</option>
+                          <option value="standard">Standard - $99/month</option>
+                          <option value="exclusive">Exclusive - $249/month</option>
+                          <option value="Enterprise">Enterprise - $499/month</option>
+                        </select>
+                      </div>
+                      <div class="col-sm-3 d-flex align-items-end">
+                        <button type="submit" class="btn btn-primary waves-effect waves-light">Upgrade</button>
+                      </div>
+                    </form>
+                  </div>
+                  <hr class="my-1">
+                  <div class="modal-body pb-md-0 px-0">
+                    <p class="mb-1">User current plan is standard plan</p>
+                    <div class="d-flex justify-content-between align-items-center flex-wrap">
+                      <div class="d-flex justify-content-center me-2 mt-4">
+                        <sup class="h5 pricing-currency mt-5 mb-0 me-1 text-primary">$</sup>
+                        <h1 class="mb-0 text-primary">99</h1>
+                        <sub class="h5 pricing-duration mt-auto mb-3 small fw-normal">/month</sub>
+                      </div>
+                      <button class="btn btn-outline-danger cancel-subscription mt-4 waves-effect">Cancel Subscription</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!--/ Upgrade Plan -->
+            
+            <!-- /Modal -->
+                      </div>
+
+
+
+
+
+          <!-- / Content -->
+
+          
+          
+
+<!-- Footer -->
+<footer class="content-footer footer bg-footer-theme">
+  <div class="container-xxl">
+    <div class="footer-container d-flex align-items-center justify-content-between py-4 flex-md-row flex-column">
+      <div class="text-body mb-2 mb-md-0">
+        © <script>
+        document.write(new Date().getFullYear())
+
+        </script>
+        
+        <span class="text-danger"> by <a href="/" target="_blank" class="footer-link"><i class="tf-icons ri-heart-fill"></i></span>Amelia</a>
+      </div>
+      <div class="d-none d-lg-inline-block">
+        
+        <a href="/" class="footer-link me-4" target="_blank">Licencia</a>
+      <a href="/politica.html" target="_blank" class="footer-link me-4">Política de privacidad</a>
+      
+      <!--<a href="https://demos.pixinvent.com/materialize-html-admin-template/documentation/" target="_blank" class="footer-link me-4">Documentation</a>-->
+      
+      
+      <a href="soporte.html" target="_blank" class="footer-link d-none d-sm-inline-block">Soporte</a>
+        
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- / Footer -->
+
+          
+          <div class="content-backdrop fade"></div>
+        </div>
+        <!-- Content wrapper -->
+      </div>
+      <!-- / Layout page -->
+    </div>
+
+    
+    
+    <!-- Overlay -->
+    <div class="layout-overlay layout-menu-toggle"></div>
+    
+    
+    <!-- Drag Target Area To SlideIn Menu On Small Screens -->
+    <div class="drag-target"></div>
+    
+  </div>
+  <!-- / Layout wrapper -->
+
+  
+
+
+  
+
+  <!-- Core JS -->
+  <!-- build:js assets/vendor/js/core.js -->
+  <script src="js/jquery.js"></script>
+<script src="js/popper.js"></script>
+<script src="js/bootstrap.js"></script>
+<script src="js/node-waves.js"></script>
+<script src="js/perfect-scrollbar.js"></script>
+<script src="js/hammer.js"></script>
+<script src="js/pages-account-settings-account.js"></script>
+<script src="dashboard/js/interfaz/menu-amelia.js?v=2"></script>
+
+  <!--<script src="../../assets/vendor/libs/i18n/i18n.js"></script>-->
+  <script src="js/typeahead.js"></script>
+<script src="js/menu.js"></script>
+  
+  <!-- endbuild -->
+
+  <!-- Vendors JS -->
+  <script src="js/datatables-bootstrap5.js"></script>
+<script src="js/select2.js"></script>
+
+  <!-- Main JS -->
+  <script src="js/main.js"></script>
+
+  <script src="/js/jquery-3.7.1.min.js"></script>
+
+  
+
+  <!--<script src="dashboard/js/interfaz/profesionalesadd.js"></script>-->
+
+  <script src="dashboard/js/cute-alert.js"></script>
+  <script src="dashboard/js/notis.js"></script>
+  
+  <script src="dashboard/vendor/jquery/jquery.min.js"></script>
+  <!-- Page JS -->
+  <script src="js/app-ecommerce-product-list.js"></script>
+
+ 
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+      
+        cboPacientes();
+
+      fetch("menu.html?v=2")
+        .then(response => response.text())
+        .then(html => {
+          document.getElementById("dynamic-menu").innerHTML = html;
+        })
+        .catch(error => console.error("Error cargando el menú:", error));
+
+
+
+
+        document.getElementById("btnReset").addEventListener("click", function() {
+            let inputFile = document.getElementById("imgInp");
+            let avatarImg = document.getElementById("blah");
+
+          
+                inputFile.value = ""; // Resetea el input file
+                avatarImg.src = "img/avatar.png"; // Cambia a la imagen por defecto
+            
+        });
+
+    });
+
+
+    document.getElementById("upload").addEventListener("change", function(event) {
+    const file = event.target.files[0]; // Obtiene el archivo seleccionado
+    if (file) {
+        const reader = new FileReader(); // Crea un lector de archivos
+        reader.onload = function(e) {
+            document.getElementById("uploadedAvatar").src = e.target.result; // Actualiza la imagen
+        };
+        reader.readAsDataURL(file); // Lee el archivo como una URL de datos
+    }
+});
+
+
+
+
+  function cboPacientes(){
+    var idu = localStorage.getItem("idu");
+    var html = "";
+          $.ajax({
+              url:cn + "DropPacientes&id="+idu, 
+              success: function (result) {    
+                var x = result.replace(/\\r\\n/g, '');  
+                localStorage.setItem("prod", x);  
+                var data = JSON.parse(x)  
+                for (var i = 0; i < data.length; i++) {
+                  html = html + `<option value="${data[i].idUser}">${data[i].nombre}</option>`; 
+                }
+
+                var inid = '<option value="-">Seleccione paciente</option>';
+                var find = '</select><input type="hidden" name="_token" >'
+                document.getElementById("cboPaciente").innerHTML = inid + html;
+                            
+              }
+          });
+
+  }
+
+
+
+
+
+  </script>
+
+<script>
+  function readURL(input) {
+      if (input.files && input.files[0]) {
+      var reader = new FileReader();
+
+      reader.onload = function (e) {
+      $('#blah').attr('src', e.target.result);
+      }
+
+      reader.readAsDataURL(input.files[0]);
+      console.log(input.files[0]);
+      }
+  }
+
+  $("#imgInp").change(function(){
+    readURL(this);
+  });
+
+
+
+
+  //const funcionInit = () => {
+  function GetGeoDataUser() {
+    if (!"geolocation" in navigator) {
+      return alert("Tu navegador no soporta el acceso a la ubicación. Intenta con otro");
+    }
+
+    const onUbicacionConcedida = ubicacion => {
+    const coordenadas = ubicacion.coords;
+    var lat = coordenadas.latitude;
+    var long = coordenadas.longitude;
+
+    //alert(lat+" | "+long);
+    initialize(lat, long);
+    }
+    const onErrorDeUbicacion = err => {
+      console.log("Error obteniendo ubicación: " + err);
+    }
+
+    const opcionesDeSolicitud = {
+      enableHighAccuracy: true, // Alta precisión
+      maximumAge: 0, // No queremos caché
+      timeout: 5000 // Esperar solo 5 segundos
+    };
+
+    const geolocationID = navigator.geolocation.getCurrentPosition(onUbicacionConcedida, onErrorDeUbicacion, opcionesDeSolicitud);
+    navigator.geolocation.clearWatch(geolocationID);
+  };
+
+</script>
+
+
+
+
+
+
+<script type="application/javascript">
+var map;
+var marker;
+
+var geocoder = window.google?.maps ? new google.maps.Geocoder() : null;
+
+function initialize(lat1, long1) { if(!window.google?.maps)return window.initSandboxMap();
+
+var mapOptions = {
+zoom: 17,
+zoomControl: true, // para quitar los controles de zoom
+mapTypeControl: false, // para quitar los tipos de vistas
+streetViewControl: false, // para el muñeco amarillo
+fullscreenControl: false, //para pantalla completa
+center: new google.maps.LatLng(lat1, long1),
+mapTypeId: google.maps.MapTypeId.ROADMAP,
+
+
+
+
+};
+map = new google.maps.Map(document.getElementById("Mapa"), mapOptions);
+var marker;
+google.maps.event.addListener(map, 'click', function(event) {
+placeMarker(event.latLng);
+});
+
+
+const contentString =
+'<div id="content">' +
+'<div id="siteNotice">' +
+"</div>" +
+'<h1 id="firstHeading" class="firstHeading"></h1>' +
+'<div id="bodyContent">' +
+'<p><img src="img/menu/2.png" width="30px"><b>   Tu ubicación</b>' +
+"</div>" +
+"</div>";
+const infowindow = new google.maps.InfoWindow({
+content: contentString
+});
+
+
+const mark = new google.maps.Marker({
+position: { lat: lat1, lng: long1 },
+map,
+title: "Mi ubicacion",
+icon: 'img/menu/loc3.png'
+
+});
+
+mark.addListener("click", () => {
+infowindow.open({
+anchor: mark,
+map,
+});
+});
+
+
+}
+
+//  google.maps.event.addDomListener(window, 'load', initialize);
+
+function placeMarker(location) {
+if (marker == null)
+{
+marker = new google.maps.Marker({
+  position: location,
+  map: map,
+  zoom:13
+});
+}
+else
+{
+marker.setPosition(location);
+}
+geocoder.geocode(
+{ location: location },
+(
+results = google.maps.formatted_address,
+status= google.maps.GeocoderStatus
+) => {
+if (status === "OK") {
+
+ // console.log  (results);
+ document.getElementById("direcciones").innerHTML="";
+ var html = "";
+for (var i = 0; i < results.length; i++) {
+ var address_componentsx = results[i].address_components;
+ var componentsx={};
+          jQuery.each(address_componentsx,function(k,v1) {jQuery.each(v1.types,function(k2, v2){componentsx[v2]=v1.long_name});});
+
+          if(componentsx.route != undefined){
+
+              var numeroext = componentsx.street_number;
+
+              if (numeroext == undefined) {
+                   numeroext = "0";
+              }
+
+              var match = numeroext.match(/^\d+/);
+              numeroext = match ? match[0] : "0"; // Si no hay coincidencia, usar "0"
+
+              var num =numeroext;
+              var cp = componentsx.postal_code;
+              var calle = componentsx.route;
+              var ciudad = componentsx.locality;
+              var colonia = componentsx.sublocality;
+              var estado = componentsx.administrative_area_level_1;
+              var pais = componentsx.country;
+              var lat =  marker.getPosition().lat();
+              var lon = marker.getPosition().lng(); 
+
+              if(num == undefined){
+                  num = "SN";
+              }
+
+              html = html + `
+          <a href="#" style="margin-top: 5px; border-color:#20BFBA" class="btn btn-light btn-sm rounded-pill" id="${cp}|${calle}|${num}|${ciudad}|${estado}|${pais}|${lat}|${lon}|${colonia}" onclick="seleccionarCalle(this.id)">
+            <img src="img/menu/location.gif" width="20px">
+            ${componentsx.route}</a>
+          `;
+          }
+}
+document.getElementById("direcciones").innerHTML = '<p style="margin-bottom: 0px!important">Selecciona la calle</p> <button class="btn btn-blapeertemp-default btn-sm me-2" onclick="verMapa()" type="button">Ver mapa <span class="fas fa-map fs--2"></span></button>' + html ;
+document.getElementById("Mapa").style.display = 'none';
+document.getElementById("labelMapa").style.display = 'none';
+document.getElementById("direcciones").style.display = 'block';
+  
+} else {
+  window.alert("Geocoder failed due to: " + status);
+}
+}
+);
+}
+
+
+function seleccionarCalle(data){
+
+var dato = data.split('|');
+
+// document.getElementById("camposDir").style.display = 'block';
+document.getElementById("Mapa").style.display = 'none';
+//  document.getElementById("labelMapa").style.display = 'none';
+
+
+$('#txtCp').val(dato[0]);
+$('#txtCalle').val(dato[1]);
+$('#txtExterior').val(dato[2]);
+$('#txtMunicipio').val(dato[3]);
+$('#txtEst').val(dato[4]);
+$('#txtPais').val(dato[5]);
+//  $('#input-interior-number').val('0');
+$('#txtLatitud').val(dato[6]);
+$('#txtLongitud').val(dato[7]);
+$('#txtColonia').val(dato[8]);
+
+}
+
+function verMapa(){
+
+document.getElementById("Mapa").style.display = 'block';
+document.getElementById("labelMapa").style.display = 'block';
+document.getElementById("direcciones").style.display = 'none';
+
+
+}
+
+
+function registrarDomicilio(rfc){
+var codigopostal = $('#txtCp').val();
+var calle = $('#txtCalle').val();
+var nexterior = $('#txtExterior').val();
+var municipio = $('#txtMunicipio').val();
+var estado = $('#txtEst').val();
+var pais = $('#txtPais').val();
+var calle1 = "";
+var calle2 = "";
+var colonia = $('#txtColonia').val();
+var ninterior = 0;
+var indicaciones  = $('#txtIndicaciones').val();
+var idu = localStorage.getItem("idu");
+var lat = $('#txtLatitud').val();
+var lon = $('#txtLongitud').val();
+var teld = "";
+if(nexterior == "SN"){nexterior = 0;}
+$.ajax({
+type: "GET",
+url: cn + "AgregarDomicilioAmahProv&CP=" + codigopostal 
++ "&Estado="+estado+"&Municipio="+municipio+"&Colonia="+colonia+"&Calle="+calle+"&ExteriorN="+nexterior+"&InteriorN="+ninterior+"&Calle1="+calle1+"&Calle2="
++calle2+"&Indicaciones="+indicaciones+"&id="+idu+"&Latitud="+lat+"&Longitud="+lon+"&TelD="+teld+"&Pais="+pais+"&RfcProv="+rfc,
+success: function (result) {  
+msgAlert("success", "Mensaje", "Registro agregado")
+  $('#txtCp').val('');
+  $('#txtCalle').val('');
+  $('#txtExterior').val('');
+  $('#txtMunicipio').val('');
+  $('#txtEst').val('');
+  $('#txtPais').val('');
+  $('#txtColonia').val('');
+  $('#txtIndicaciones').val('');
+  $('#txtLatitud').val('');
+  $('#txtLongitud').val('');
+  info();
+//setTimeout(domGuardado, 1000);
+},
+error: function (jqXmlHttpRequest, textStatus, errorThrown) {
+
+}
+});
+}
+
+
+
+document.getElementById('imgInp').addEventListener('change', function(event) {
+var file = event.target.files[0];
+if (file) {
+   var reader = new FileReader();
+   reader.onload = function(e) {
+       var img = document.getElementById('imgPreview');
+       img.src = e.target.result;
+       img.onload = function() {
+           console.log("Imagen cargada y lista para convertir a base64.");
+       };
+   };
+   reader.readAsDataURL(file);
+}
+});
+
+function getBase64Image(img) {
+var canvas = document.createElement("canvas");
+canvas.width = img.width;
+canvas.height = img.height;
+var ctx = canvas.getContext("2d");
+ctx.drawImage(img, 0, 0);
+var dataURL = canvas.toDataURL("image/png"); // Puedes especificar el formato de la imagen aquí
+return dataURL;
+}
+
+function InsertarPaciente() {
+  var imgElement = document.getElementById("imgPreview");
+  if (imgElement.src) {
+    var img2 = getBase64Image(imgElement);
+    var jsonImg = '{' + 'Base64:' + '\"' + img2 + '\"}';
+    var nombre = document.getElementById("txtNombrePaciente").value;
+    var apellidos = document.getElementById("txtApellidosPaciente").value;
+    var email = document.getElementById("txtEmailPaciente").value;
+    var tel = document.getElementById("txtTelefonoPaciente").value;
+    var genero = document.getElementById("txtGeneroPaciente").value;
+    var peso = document.getElementById("txtPesoPaciente").value;
+    var cumple = document.getElementById("txtCumplePaciente").value;
+    var familiar = document.getElementById("txtFamResponsable").value;
+    var parentesco = document.getElementById("txtParentesco").value;
+    var contactofamiliar = document.getElementById("txtContactoFamiliar").value;
+    if(nombre == "" || email == "" || tel == ""){
+        msgAlert("info", "Mensaje", "Agregue los datos solicitados")
+    }
+    else{
+        $.ajax({
+            type: "post",
+            url: cn + "InsertarPacienteAdmin"
+            + "&Nom=" + nombre
+            + "&Apellidos=" + apellidos
+            + "&Email=" + email
+            + "&Tel=" + tel
+            + "&Genero=" + genero
+            + "&Peso=" + peso
+            + "&Nacimiento=" + cumple
+            + "&NombreFamiar=" + familiar
+            + "&Parentesco=" + parentesco
+            + "&ContactoFamiliar=" + contactofamiliar
+            + "&Pwd=" + tel
+            + "&Rol=37",
+            data: jsonImg,  
+            success: function(result) {
+                //registrarDomicilio(rfc);
+                msgAlert("success", "Mensaje", "Paciente Agregado")
+            },
+            error: function(jqXmlHttpRequest, textStatus, errorThrown) {
+                //console.error('Error al insertar la sucursal:', textStatus, errorThrown);
+                msgAlert("warning", "Mensaje", "Ocurrio un error, intentalo de nuevo")
+            }
+        });
+    }
+  } else {
+    //console.error("Por favor, selecciona una imagen primero.");
+    msgAlert("info", "Mensaje", "Selecciona el logo de tu empresa")
+  }
+}
+
+
+
+
+function info(){
+var user = localStorage.getItem('usuario');
+$.ajax({
+type: "GET",
+url: cn + "Infouserapp&User=" + user,
+success: function (result) {
+  console.log(result);
+  result = result.split("<");
+  result = result[0];
+     var dato = result.split('|');
+     localStorage.setItem("idprovsalud", dato[37]);
+     setTimeout(function(){location.href="panelprincipal.html"} , 1000); 
+},
+error: function (jqXmlHttpRequest, textStatus, errorThrown) {   
+}
+});
+}
+
+</script>
+  
+</body>
+
+</html>
+
+<!-- beautify ignore:end -->
+

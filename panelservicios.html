@@ -1,5 +1,5 @@
 <html lang="en" class="layout-navbar-fixed layout-wide layout-menu-fixed" dir="ltr" data-theme="theme-semi-dark" data-assets-path="js/" data-template="vertical-menu-template-bordered" data-style="dark"><head>
-<script src="/dashboard/js/interfaz/cn.js"></script>
+<script src="/dashboard/js/interfaz/cn.js?v=sandbox2"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
 
@@ -8,14 +8,14 @@
   
   <meta name="description" content="Materialize – is the most developer friendly &amp; highly customizable Admin Dashboard Template.">
   <meta name="keywords" content="dashboard, material, material design, bootstrap 5 dashboard, bootstrap 5 design, bootstrap 5">
-  
+  <!-- Canonical SEO -->
   <link rel="canonical" href="https://1.envato.market/materialize_admin">
+  <!-- ? PROD Only: Google Tag Manager (Default ThemeSelection: GTM-5DDHKGP, PixInvent: GTM-5J3LMKC) -->
   
-  
-  
-  
+  <!-- End Google Tag Manager -->
+  <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="/img/amelia.svg">
-  
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;ampdisplay=swap" rel="stylesheet">
@@ -519,7 +519,7 @@
 
 
 
-  </style> 
+  </style> <!--? Config:  Mandatory theme config file contain global vars & default theme options, Set your preferred theme option in this file.  -->
   <script src="js/config.js"></script>
 <link rel="stylesheet" href="/css/amelia.css">
 <script defer src="/js/amelia-marca.js"></script>
@@ -611,14 +611,14 @@
                     <span class="dropdown-shortcuts-icon rounded-circle mb-3">
                       <i class="ri-user-line ri-26px text-heading"></i>
                     </span>
-                    <a href="#" aria-disabled="true" title="Módulo pendiente de publicación" onclick="return false" class="stretched-link">Pacientes</a>
+                    <a href="addPaciente.html" class="stretched-link">Pacientes</a>
                     <small class="mb-0">Gestión de pacientes</small>
                   </div>
                   <div class="dropdown-shortcuts-item col">
                     <span class="dropdown-shortcuts-icon rounded-circle mb-3">
                       <i class="ri-computer-line ri-26px text-heading"></i>
                     </span>
-                    <a href="#" aria-disabled="true" title="Módulo pendiente de publicación" onclick="return false" class="stretched-link">Gestion de roles</a>
+                    <a href="roles.html" class="stretched-link">Gestion de roles</a>
                     <small class="mb-0">Permisos</small>
                   </div>
                 </div>
@@ -628,14 +628,14 @@
                     <span class="dropdown-shortcuts-icon rounded-circle mb-3">
                       <i class="ri-settings-4-line ri-26px text-heading"></i>
                     </span>
-                    <a href="#" aria-disabled="true" title="Módulo pendiente de publicación" onclick="return false" class="stretched-link">Ajustes</a>
+                    <a href="addempresa.html" class="stretched-link">Ajustes</a>
                     <small class="mb-0">Account Settings</small>
                   </div>
                   <div class="dropdown-shortcuts-item col">
                     <span class="dropdown-shortcuts-icon rounded-circle mb-3">
                       <i class="ri-tv-2-line ri-26px text-heading"></i>
                     </span>
-                    <a href="#" aria-disabled="true" title="Módulo pendiente de publicación" onclick="return false" class="stretched-link">Alertas</a>
+                    <a href="alertas.html" class="stretched-link">Alertas</a>
                     <small class="mb-0">Useful Popups</small>
                   </div>
                 </div>
@@ -697,7 +697,7 @@
           </a>
           <ul class="dropdown-menu dropdown-menu-end">
             <li>
-              <a class="dropdown-item waves-effect" href="#" aria-disabled="true" title="Módulo pendiente de publicación" onclick="return false">
+              <a class="dropdown-item waves-effect" href="addempresa.html">
                 <div class="d-flex">
                   <div class="flex-shrink-0 me-2">
                     <div class="avatar avatar-online">
@@ -715,21 +715,21 @@
               <div class="dropdown-divider"></div>
             </li>
             <li>
-              <a class="dropdown-item waves-effect" href="#" aria-disabled="true" title="Módulo pendiente de publicación" onclick="return false">
+              <a class="dropdown-item waves-effect" href="perfiladmin.html">
                 <i class="ri-user-3-line ri-22px me-3"></i><span class="align-middle">Mi Perfil</span>
               </a>
             </li>
             <li>
-              <a class="dropdown-item waves-effect" href="#" aria-disabled="true" title="Módulo pendiente de publicación" onclick="return false">
+              <a class="dropdown-item waves-effect" href="addempresa.html">
                 <i class="ri-settings-4-line ri-22px me-3"></i><span class="align-middle">Ajustes</span>
               </a>
             </li>
             <li>
-              <a class="dropdown-item waves-effect" href="#" aria-disabled="true" title="Módulo pendiente de publicación" onclick="return false">
+              <a class="dropdown-item waves-effect" href="facturacion.html">
                 <span class="d-flex align-items-center align-middle">
                   <i class="flex-shrink-0 ri-file-text-line ri-22px me-3"></i>
                   <span class="flex-grow-1 align-middle">Facturación</span>
-                  
+                  <!--<span class="flex-shrink-0 badge badge-center rounded-pill bg-danger">4</span>-->
                 </span>
               </a>
             </li>
@@ -768,7 +768,7 @@
               justify-content-md-between justify-content-start mx-5
               flex-md-row flex-column gap-6">
 
-    
+    <!-- Información de la sucursal -->
     <div class="user-profile-info">
       <h4 class="mb-2" id="lblNomSucursal"></h4>
 
@@ -791,10 +791,10 @@
       </ul>
     </div>
 
-    
+    <!-- Filtros y botón -->
     <div class="d-flex align-items-end flex-wrap gap-3">
 
-      
+      <!-- Filtro de estatus -->
       <div>
         <label for="filtroEstatus" class="form-label mb-1">
           Estatus
@@ -806,7 +806,7 @@
         </select>
       </div>
 
-      
+      <!-- Filtro de tipo -->
       <div>
         <label for="filtroTipo" class="form-label mb-1">
           Tipo
@@ -818,8 +818,8 @@
         </select>
       </div>
 
-      
-      <a href="#" aria-disabled="true" title="Módulo pendiente de publicación" onclick="return false"
+      <!-- Agregar servicio -->
+      <a href="addServicioSolicitado.html"
          class="btn btn-primary waves-effect waves-light">
         <i class="ri-heart-add-line ri-24px me-2"></i>
         Agregar Servicio
@@ -997,12 +997,12 @@
     <div class="d-none d-lg-inline-block">
       
       <a href="/" class="footer-link me-4" target="_blank">Licencia</a>
-      <a href="#" aria-disabled="true" title="Módulo pendiente de publicación" onclick="return false" target="_blank" class="footer-link me-4">Política de privacidad</a>
+      <a href="/politica.html" target="_blank" class="footer-link me-4">Política de privacidad</a>
+      
+      <!--<a href="https://demos.pixinvent.com/materialize-html-admin-template/documentation/" target="_blank" class="footer-link me-4">Documentation</a>-->
       
       
-      
-      
-      <a href="#" aria-disabled="true" title="Módulo pendiente de publicación" onclick="return false" target="_blank" class="footer-link d-none d-sm-inline-block">Soporte</a>
+      <a href="soporte.html" target="_blank" class="footer-link d-none d-sm-inline-block">Soporte</a>
       
     </div>
   </div>
@@ -1202,7 +1202,10 @@
                       <div class="modal-header">
                         <h5 class="modal-title">Ajustes del servicio: 
                           <input type="text" style="border: none; width: auto;" disabled id="txtIdPedidoAjustes" value="Pedido n.° 32543"></h5>
-                            
+                            <!---
+                          <span class="badge bg-label-success me-2 ms-2 rounded-pill"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Pagado</font></font></span>
+                            <span class="badge bg-label-info rounded-pill"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Listo para recoger</font></font></span>
+                        -->
                         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                       </div>
                       <div class="modal-body">
@@ -1210,7 +1213,7 @@
                         
           
                             
-                              
+                              <!-- Order Details Table -->
                             
                               <div class="row">
 
@@ -1231,7 +1234,7 @@
                                           <img src="img/avatar.png" alt="Avatar" class="rounded-circle">
                                         </div>
                                         <div class="d-flex flex-column">
-                                          <a href="#" aria-disabled="true" title="Módulo pendiente de publicación" onclick="return false">
+                                          <a href="app-user-view-account.html">
                                             <h6 class="mb-0"><font dir="auto" style="vertical-align: inherit;">
                                               <font dir="auto" style="vertical-align: inherit;" id="lblPacienteAjustes">Arthur Villavicencio</font></font></h6>
                                           </a>
@@ -1241,7 +1244,10 @@
                                       
                                       <div class="d-flex justify-content-between">
                                         <h6 class="mb-1"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Información de contacto</font></font></h6>
-                                        
+                                        <!--<h6 class="mb-1"><a href=" javascript:;" data-bs-toggle="modal" data-bs-target="#editUser">
+                                          <font dir="auto" style="vertical-align: inherit;">
+                                          <font dir="auto" style="vertical-align: inherit;">Editar</font></font></a>
+                                        </h6>-->
                                       </div>
                                       <p class="mb-1"><font dir="auto" style="vertical-align: inherit;">
                                         <font dir="auto" style="vertical-align: inherit;">Correo electrónico: <b id="lblEmailClienteAjustes">demo@example.invalid</b></font></font></p>
@@ -1299,10 +1305,17 @@
                                                              value="1">
                                                   </div>
                                                       <div>
-                                                          <a class="text-heading text-truncate fw-medium mb-2 text-wrap" href="#" aria-disabled="true" title="Módulo pendiente de publicación" onclick="return false"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">
+                                                          <a class="text-heading text-truncate fw-medium mb-2 text-wrap" href="app-academy-course-details.html"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">
                                                               Servicio de enfermeria 30 dias
                                                           </font></font></a>
-                                                          
+                                                          <!--<div class="d-flex align-items-center mt-1">
+                                                              <div class="avatar-wrapper me-2">
+                                                                  <div class="avatar avatar-xs">
+                                                                      <img src="../../assets/img/avatars/1.png" alt="Avatar" class="rounded-circle">
+                                                                  </div>
+                                                              </div>
+                                                             <small class="text-nowrap text-heading"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Aviva Penvarden</font></font></small>
+                                                          </div>-->
                                                       </div>
                                                   </div>
                                               </td>
@@ -1338,10 +1351,17 @@
                                                              value="1">
                                                   </div>
                                                       <div>
-                                                          <a class="text-heading text-truncate fw-medium mb-2 text-wrap" href="#" aria-disabled="true" title="Módulo pendiente de publicación" onclick="return false"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">
+                                                          <a class="text-heading text-truncate fw-medium mb-2 text-wrap" href="app-academy-course-details.html"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">
                                                               Terapia fisica 7 dias
                                                           </font></font></a>
-                                                          
+                                                          <!--<div class="d-flex align-items-center mt-1">
+                                                              <div class="avatar-wrapper me-2">
+                                                                  <div class="avatar avatar-xs">
+                                                                      <img src="../../assets/img/avatars/6.png" alt="Avatar" class="rounded-circle">
+                                                                  </div>
+                                                              </div>
+                                                              <small class="text-nowrap text-heading"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Nevsa Lawey</font></font></small>
+                                                          </div>-->
                                                       </div>
                                                   </div>
                                               </td><td><span class="fw-medium text-nowrap text-heading"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">19h 21m</font></font></span></td><td>
@@ -1390,7 +1410,7 @@
                                 
                                     <div class="card-body">
                                 
-                                        
+                                        <!-- TIPO DE SELECCIÓN -->
                                         <div class="mb-4">
 
                                           <label class="form-label fw-medium d-block mb-3">
@@ -1422,13 +1442,25 @@
                                                   </div>
                                               </div>
                                       
-                                              
+                                              <!--<div class="col-4" >
+                                      
+                                                  <input class="form-check-input"
+                                                         type="radio"
+                                                         name="tipoFecha"
+                                                         id="tipoDias"
+                                                         value="dias">
+                                      
+                                                  <div class="small mt-2">
+                                                      Días
+                                                  </div>
+                                      
+                                              </div>-->
                                       
                                           </div>
                                       
                                       </div>
                                 
-                                        
+                                        <!-- FECHAS ESPECÍFICAS -->
                                         <div id="divLibre">
                                 
                                             <label class="form-label">
@@ -1439,7 +1471,7 @@
                                 
                                         </div>
                                 
-                                        
+                                        <!-- RANGO -->
                                         <div id="divRango" style="display:none;">
                                 
                                             <label class="form-label">
@@ -1450,7 +1482,7 @@
                                 
                                         </div>
                                 
-                                        
+                                        <!-- GENERAR POR DÍAS -->
                                         <div id="divDias2" style="display:none;">
                                 
                                             <div class="row mb-4">
@@ -1589,7 +1621,7 @@
                                 </div>
                               </div>
                             
-                            
+                            <!-- Edit User Modal -->
                             <div class="modal fade" id="editUser" tabindex="-1" aria-hidden="true">
                               <div class="modal-dialog modal-lg modal-simple modal-edit-user">
                                 <div class="modal-content">
@@ -1705,9 +1737,9 @@
                                 </div>
                               </div>
                             </div>
+                            <!--/ Edit User Modal -->
                             
-                            
-                              
+                              <!-- Add New Address Modal -->
                             <div class="modal fade" id="addNewAddress" tabindex="-1" aria-hidden="true">
                               <div class="modal-dialog modal-lg modal-simple modal-add-new-address">
                                 <div class="modal-content">
@@ -1843,7 +1875,7 @@
                                 </div>
                               </div>
                             </div>
-                            
+                            <!--/ Add New Address Modal -->
                             
                             
                                    
@@ -1862,7 +1894,11 @@
                 </div>
 
           
-              
+              <!--<div class="container mt-5" style="display: none;">
+                <button class="btn btn-primary" onclick="AbrirProgramacionTurnos('f57f4c34351f')" data-bs-toggle="modal" data-bs-target="#modalProgramacionTurnosA">
+                    Abrir Programación
+                </button>
+            </div>-->
             
             <div class="modal fade" id="modalProgramacionTurnosA" tabindex="-1">
                 <div class="modal-dialog modal-xl modal-dialog-scrollable">
@@ -1935,7 +1971,7 @@
                                                 <div class="col-sm-6">
                                                   <div class=" text-md-end">
                                                       <button class="btn btn-outline-secondary me-2" id="btnSeleccionarTodos">Marcar Todos</button>
-                                                      
+                                                      <!--<button class="btn btn-outline-danger">Limpiar</button>-->
                                                       <button class="btn btn-success" id="btnAsignarMarcados">Asignar Marcados</button>
                                                   </div>
                                                 </div>
@@ -2160,8 +2196,8 @@ document.addEventListener('change', function(e) {
 <script src="js/typeahead.js"></script>
 <script src="js/menu.js"></script>
 <script src="/js/jquery-3.7.1.min.js"></script>
-<script src="/sandbox-ajax.js"></script><script src="js/main.js"></script>
-<script src="dashboard/js/interfaz/menu-amelia.js"></script>
+<script src="js/main.js"></script>
+<script src="dashboard/js/interfaz/menu-amelia.js?v=2"></script>
 <script src="dashboard/js/interfaz/empresa.js?v1.0"></script>
 <script src="dashboard/js/interfaz/panel_servicios.js?v4.1"></script>
 <script src="dashboard/js/vue.js"></script>

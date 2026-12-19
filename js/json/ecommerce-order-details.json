@@ -1,0 +1,29 @@
+{
+  "data": [
+    {
+      "id": 1,
+      "product_name": "Producto 1",
+      "product_info": "Descripcion 1",
+      "image": "car.png",
+      "qty": 3,
+      "price": 896
+    },
+    {
+      "id": 2,
+      "product_name": "Producto 2",
+      "product_info": "Descripcion 2",
+      "image": "car.png",
+      "qty": 1,
+      "price": 392
+    },
+    {
+      "id": 3,
+      "product_name": "Producto 3",
+      "product_info": "Descripcion3",
+      "image": "car.png",
+      "qty": 2,
+      "price": 841
+    }
+
+  ]
+}

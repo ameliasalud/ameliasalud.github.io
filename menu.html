@@ -9,5 +9,189 @@
     </a>
   </li>
 
-     <li class="menu-item"><a href="/panelservicios.html" class="menu-link"><i class="menu-icon tf-icons ri-calendar-line"></i>Servicios y turnos</a></li>
+     <!-- e-commerce-app menu start -->
+  <li class="menu-item  ">
+    <a href="javascript:void(0);" class="menu-link menu-toggle waves-effect">
+      <i class="menu-icon tf-icons ri-shopping-bag-3-line"></i>
+      <div data-i18n="eCommerce">E-comerce</div>
+    </a>
+    <ul class="menu-sub">
+    
+       <li class="menu-item">
+        <!--<a href="panelservicios.html" class="menu-link">-->
+          <a href="#" onclick="serviciosSolicitadosMenu();" class="menu-link">
+          <div data-i18n="Dashboard">Servicios Solicitados</div>
+        </a>
+      </li>
+
+    </ul>
+  </li>
+  <!-- e-commerce-app menu end -->
+   
+
+  <li class="menu-item">
+    <a href="javascript:void(0);" class="menu-link menu-toggle waves-effect">
+      <i class="menu-icon tf-icons ri-user-line"></i>
+      <div data-i18n="Users">Pacientes</div>
+    </a>
+    <ul class="menu-sub">
+      <li class="menu-item">
+        <!--<a href="PacientesAdmin.html" class="menu-link">-->
+          <a href="#" onclick="listaPacientesMenu();" class="menu-link">
+          <div data-i18n="List">Lista</div>
+        </a>
+      </li>
+
+      <li class="menu-item">
+        <!--<a href="#" class="menu-link" onclick="limpiarPaciente()">-->
+          <a href="#" onclick="addPacienteMenu();" class="menu-link">
+          <div>Agregar paciente</div>
+        </a>
+      </li>
+    
+    </ul>
+  </li>
+
+
+  <li class="menu-item">
+    <a href="javascript:void(0);" class="menu-link menu-toggle waves-effect">
+      <i class="menu-icon tf-icons ri-nurse-line"></i>
+      <div data-i18n="Users">Profesionales</div>
+    </a>
+    <ul class="menu-sub">
+      <li class="menu-item">
+        <!--<a href="profesionales.html" class="menu-link">-->
+          <a href="#" onclick="listaProfesionalesMenu();" class="menu-link">
+          <div data-i18n="List">Lista</div>
+        </a>
+      </li>
+
+      <li class="menu-item">
+        <!--<a onclick="limpiarProfesional()" class="menu-link">-->
+          <a href="#" onclick="addProfesionalesMenu();" class="menu-link">
+          <div data-i18n="List">Agregar profesional</div>
+        </a>
+      </li>
+    
+    </ul>
+  </li>
+
+
+  <li class="menu-item" id="menu_citas" style="display: none;">
+    <a href="javascript:void(0);" class="menu-link menu-toggle waves-effect">
+      <i class="menu-icon tf-icons ri-calendar-line"></i>
+      <div data-i18n="Users">Citas</div>
+    </a>
+    <ul class="menu-sub">
+      <li class="menu-item">
+        <a href="citas.html" class="menu-link">
+          <div data-i18n="List">Lista</div>
+        </a>
+      </li>
+
+      <li class="menu-item">
+        <a href="citas_add.html" class="menu-link">
+          <div data-i18n="List">Agregar cita</div>
+        </a>
+      </li>
+    
+    </ul>
+  </li>
+ <li class="menu-item" id="menu_recetas" style="display: none;">
+    <a href="javascript:void(0);" class="menu-link menu-toggle waves-effect">
+      <i class="menu-icon tf-icons ri-bill-line"></i>
+      <div data-i18n="eCommerce">Recetas</div>
+    </a>
+    <ul class="menu-sub">
+      <li class="menu-item">
+        <a href="recetas.html" class="menu-link">
+          <div data-i18n="Dashboard">Lista</div>
+        </a>
+      </li>
+      <li class="menu-item">
+        <a href="receta_add.html" class="menu-link">
+          <div data-i18n="Dashboard">Agregar receta</div>
+        </a>
+      </li>
+    
+ 
+
+    </ul>
+  </li>
+
+  <li class="menu-item  " >
+    <a href="javascript:void(0);" class="menu-link menu-toggle waves-effect">
+      <i class="menu-icon tf-icons ri-list-check-2"></i>
+      <div data-i18n="eCommerce">Catálogos</div>
+    </a>
+    <ul class="menu-sub">
+    
+      <li class="menu-item ">
+        <a href="#" onclick="servicios();" class="menu-link">
+          <div data-i18n="Dashboard">Servicios Clínicos</div>
+        </a>
+      </li>
+
+    </ul>
+  </li>
+
+    <li class="menu-item  " id="menu_labs" style="display: none;">
+    <a href="javascript:void(0);" class="menu-link menu-toggle waves-effect">
+      <i class="menu-icon tf-icons ri-flask-line"></i>
+      <div data-i18n="eCommerce">Laboratorios</div>
+    </a>
+    <ul class="menu-sub">
+    
+      <li class="menu-item ">
+        <a href="CotizacionesPendientes.html"  class="menu-link">
+          <div data-i18n="Dashboard">Cotizaciones</div>
+        </a>
+      </li>
+
+    </ul>
+  </li>
+
+
+  <!-- e-commerce-app menu start -->
+  <li class="menu-item active ">
+    <a href="javascript:void(0);" class="menu-link menu-toggle waves-effect">
+      <i class="menu-icon icon-base ri ri-shield-keyhole-line"></i>
+      <div data-i18n="eCommerce">Admin</div>
+    </a>
+    <ul class="menu-sub">
+      <li class="menu-item">
+        <a href="addempresa.html" class="menu-link">
+          <div data-i18n="Dashboard">Ajustes</div>
+        </a>
+      </li>
+
+   
+      <li class="menu-item">
+        <a href="roles.html" class="menu-link">
+          <div data-i18n="Dashboard">Roles</div>
+        </a>
+      </li>
+      <li class="menu-item">
+        <a href="permisos.html" class="menu-link">
+          <div data-i18n="Dashboard">Permisos</div>
+        </a>
+      </li>
+
+    </ul>
+  </li>
+
+  
+ 
+  <!-- e-commerce-app menu start -->
+  <!-- Misc -->
+  <li class="menu-header mt-5">
+    <span class="menu-header-text" data-i18n="Misc">Ver más</span>
+  </li>
+  <li class="menu-item">
+    <a href="soporte.html" target="_blank" class="menu-link">
+      <i class="menu-icon tf-icons ri-lifebuoy-line"></i>
+      <div data-i18n="Support">Soporte</div>
+    </a>
+  </li>
+
 <li class="menu-item"><a href="index.html" onclick="cerrar();return false" class="menu-link"><i class="menu-icon tf-icons ri-logout-box-line"></i>Cerrar sesión</a></li>

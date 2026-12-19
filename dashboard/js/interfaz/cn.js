@@ -1,14 +1,16 @@
-// AmeliaAdmin usa el mismo origen. servidor.cjs obtiene la URL de Visual Studio.
 (function () {
     'use strict';
-    const baseImagenes = 'https://apiameliasandbox.somee.com/';
+    // Activa una sola base. El proxy local de AmeliaAdmin escucha en 55894.
+    // const apiBase = 'http://127.0.0.1:55894/';
+    const apiBase = 'https://apiameliasandbox.somee.com/';
+    const baseImagenes = apiBase;
     const baseLogos = baseImagenes + 'img/prov/';
     const baseFotos = baseImagenes + 'img/users/';
     function imagenAPI(valor) {
         const ruta = String(valor || '').trim().replace(/\\/g, '/');
         const normal = ruta.startsWith(baseImagenes) ? ruta.slice(baseImagenes.length) : ruta;
         const local=normal.match(/^\/?img\/local\/([a-f0-9]{32})\.png$/i);
-        if(local)return window.root+'Admin/index.ashx?Comando=ImagenLocal&foto='+local[1];
+        if(local)return apiBase+'Admin/index.ashx?Comando=ImagenLocal&foto='+local[1];
         const foto = normal.match(/^\/?img\/(prov|users)\/([a-z0-9_-][\w.-]*\.(?:png|jpe?g|webp|gif))$/i);
         if (foto) return (foto[1].toLowerCase()==='prov' ? baseLogos : baseFotos) + foto[2];
         return /^\/?img\/(?!prov\/|users\/)[\w/-]+\.(?:png|jpe?g|webp|gif)$/i.test(normal)
@@ -81,19 +83,35 @@
     const handler = pantallas[pagina];
     // No usar REQ como respaldo. Las pantallas sin contrato quedan sin ruta.
     window.imagenAPI = imagenAPI;
-    window.root = 'https://apiameliasandbox.somee.com/';
+    window.root = apiBase;
     window.ameliaEndpoint = handler ? window.root + handler : '/sin-interfaz';
     window.cn = window.ameliaEndpoint + '?Comando=';
     window.ameliaPendientes = ["CatalogoMedikit"];
 
     if (pagina==='index.html') window.ameliaPendientes=window.ameliaPendientes.filter(x=>x!=='Infouserapp');
     if (typeof document==='undefined') return;
+    window.ameliaFetch = (url, options={}) => fetch(url, {...options, credentials:'include'});
+    // Las páginas cargan distintas versiones de jQuery. Aplicar la cookie solo a la API.
+    const open = XMLHttpRequest.prototype.open;
+    XMLHttpRequest.prototype.open = function(method, url, ...args) {
+        const result = open.call(this,method,url,...args);
+        if (new URL(url,location.href).origin === new URL(apiBase).origin && new URL(url,location.href).pathname.startsWith('/Admin/')) {
+            this.withCredentials=true;
+            this.addEventListener('load',()=>{
+                if(this.status===401 && localStorage.getItem('sesion')==='1' && pagina!=='index.html'){
+                    localStorage.removeItem('sesion');
+                    location.replace('/index.html');
+                }
+            },{once:true});
+        }
+        return result;
+    };
     let saliendo=false;
     async function salir(){
         if(saliendo)return;
         saliendo=true;
         try{
-            const r=await fetch(window.root+'Admin/index.ashx?Comando=CerrarSesion',{credentials:'include',method:'POST',headers:{'X-Amelia':'Admin'}});
+            const r=await fetch(apiBase+'Admin/index.ashx?Comando=CerrarSesion',{credentials:'include',method:'POST',headers:{'X-Amelia':'Admin'}});
             if(!r.ok)throw Error();
             localStorage.clear();sessionStorage.clear();location.replace('/index.html');
         }catch(e){saliendo=false;alert('No se pudo cerrar la sesión. Revisa la conexión y vuelve a intentarlo.');}
@@ -108,7 +126,7 @@
     if(pagina!=='index.html'){
         window.addEventListener('pageshow',async()=>{
             try{
-                const r=await fetch(window.root+'Admin/index.ashx?Comando=Infouserapp',{cache:'no-store', credentials:'include'});
+                const r=await fetch(apiBase+'Admin/index.ashx?Comando=Infouserapp',{cache:'no-store', credentials:'include'});
                 if(r.status===401){localStorage.clear();location.replace('/index.html');}
             }catch(e){}
         });

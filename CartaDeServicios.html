@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<script src="/dashboard/js/interfaz/cn.js?v=sandbox2"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carta de Servicios de Enfermería</title>
+
+<style>
+    body{
+        font-family: Arial, Helvetica, sans-serif;
+        margin: 40px;
+        line-height: 1.6;
+        color:#222;
+    }
+
+    .logo{
+        text-align:center;
+        margin-bottom:20px;
+    }
+
+    .logo img{
+        max-width:180px;
+    }
+
+    h1{
+        text-align:center;
+        margin-bottom:0;
+    }
+
+    h2{
+        text-align:center;
+        margin-top:5px;
+        margin-bottom:30px;
+        font-weight:normal;
+    }
+
+    .seccion{
+        margin-top:35px;
+    }
+
+    .titulo-seccion{
+        font-weight:bold;
+        text-transform:uppercase;
+        margin-bottom:10px;
+    }
+
+    ol{
+        margin-left:20px;
+    }
+
+    ol ol{
+        margin-top:8px;
+    }
+
+    .firma{
+        margin-top:60px;
+        text-align:center;
+    }
+
+    .linea{
+        margin-top:60px;
+        border-top:1px solid #000;
+        width:300px;
+        margin-left:auto;
+        margin-right:auto;
+    }
+
+    @media print{
+        body{
+            margin:20px;
+        }
+    }
+
+    body{
+    text-align: justify;
+    text-justify: inter-word;
+    margin: 50px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+.datos{
+    width:100%;
+}
+
+.fila{
+    display:flex;
+    gap:40px;
+    margin-bottom:15px;
+}
+
+.campo{
+    flex:1;
+    display:flex;
+    align-items:center;
+}
+
+.campo.full{
+    flex:100%;
+}
+
+.linea-input{
+    flex:1;
+    border-bottom:1px solid #000;
+    margin-left:10px;
+}
+
+
+
+
+
+.encabezado{
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    align-items: center;
+
+}
+
+.logo-container{
+    text-align: left;
+}
+
+.logo-container img{
+    max-width: 160px;
+}
+
+.titulo-container{
+    text-align: center;
+}
+
+.titulo-container h1{
+    margin: 0;
+}
+
+
+</style>
+
+</head>
+<body>
+
+<!-- LOGO -->
+<div class="encabezado">
+    <div class="logo-container">
+        <img src="/img/avatarp.png" alt="Logo Empresa">
+    </div>
+
+    <div class="titulo-container">
+        <h2>CARTA DE SERVICIOS DE ENFERMERÍA</h2>
+    </div>
+
+    <div></div> <!-- Espacio vacío para balancear -->
+</div>
+
+
+
+<div class="seccion datos">
+    <div class="fila">
+        <div class="campo">
+            <strong>Lugar:</strong>
+            <span class="linea-input"></span>
+        </div>
+
+        <div class="campo">
+            <strong>Fecha:</strong>
+            <span class="linea-input"></span>
+        </div>
+    </div>
+
+    <div class="fila">
+        <div class="campo full">
+            <strong>Paciente:</strong>
+            <span class="linea-input"></span>
+        </div>
+    </div>
+</div>
+
+<p>
+A continuación se enlistan las obligaciones y los derechos que por política de la empresa,
+el prestador de servicio está autorizado a realizar y en facultad cumplir.
+
+</p>
+</div>
+
+<!-- OBLIGACIONES -->
+<div class="seccion">
+<p class="titulo-seccion">Son obligaciones del personal de enfermería:</p>
+
+<ol>
+<li>Asistir a la guardia asignada con 15 minutos de anticipación a su hora de entrada para entrega de
+guardia previa y conocimientos generales durante la misma.
+</li>
+
+<li>Asistir al turno con buena presentación, en caso del personal masculino cabello corto, en personal
+femenino cabello recogido. Ambos personales deberán presentarse con uniforme sin excepciones
+(Filipina, pantalón blanco o quirúrgico sin logos) uñas limpias y cortas.</li>
+
+<li>Tratar con respeto, educación, dignidad y profesionalismo al paciente, familiares y compañeros de
+trabajo.
+</li>
+
+<li>Llevar su kit de trabajo el cual consta de:
+    <ol type="a">
+        <li>Estetoscopio</li>
+        <li>Baumanómetro</li>
+        <li>Termómetro</li>
+        <li>Tijeras lister ("de botón")</li>
+    </ol>
+</li>
+
+<li>En el caso de enfermería general, las actividades a realizar durante el servicio son:
+    <ol type="a">
+        <li>Cumplimiento sin excepción alguna las indicaciones del médico tratante.</li>
+        <li>Cambios de posición corporal del paciente.</li>
+        <li>Cuidar y mantener la higiene de la piel.</li>
+        <li>Asistencia en la alimentación e hidratación oral.</li>
+        <li> Asistencia en eliminación de excretas (Cambio de pañal, cambio o cuidado de sonda
+Foley, registro de ingresos y egresos de líquidos en caso de ser indicados por médico tratante).</li>
+        <li>Actividad Física (Apoyo en el vestido y realización de actividades).</li>
+        <li>Administración de medicamentos (vía oral, intravenosa, o tópicos).</li>
+        <li>Toma de signos vitales (De forma periódica, la frecuencia de los mismos será
+determinada de acuerdo a la indicación del médico tratante).</li>
+        <li>Aspiración de secreciones.(orales)</li>
+        <li>Oxigenoterapia NO invasiva (Esto es la aplicación de oxígeno por medio de tanque o
+concentrador, puntas nasales o mascarilla con o sin reservorio).</li>
+        <li>Curaciones de heridas o cambios de apósitos.</li>
+        <li>Observación, registro y comunicación al paciente o familiares responsables de posibles
+complicaciones sin excepción alguna</li>
+        <li>Registrar todas las actividades realizadas en la bitácora de enfermería diaria y llenar con
+cada guardia la lista de asistencia sin excepción alguna.</li>
+    </ol>
+</li>
+
+<li>En caso de ser enfermería especializada, se deberán cumplir los incisos anteriores más los siguientes:
+    <ol type="a">
+        <li>Alimentación enteral o parenteral.</li>
+        <li>Aseo y manejo de ostomías (Gastrostomía, traqueostomía, colostomía, etc).</li>
+        <li>Aspiración de secreciones por traqueostomía.</li>
+        <li>Aplicación de medicamento por catéter venoso central.</li>
+        <li>Manejo y cuidados de catéter venoso central y/o central con inserción periférica.</li>
+        <li>Monitorización continua de signos vitales.</li>
+    </ol>
+</li>
+
+</ol>
+</div>
+
+<!-- DERECHOS -->
+<div class="seccion">
+<p class="titulo-seccion">Son derechos del prestador del servicio de enfermería:</p>
+
+<ol>
+<li>Ser tratado por el paciente, familiares y compañeros de trabajo con respeto, educación,
+dignidad y sin ningún tipo de agresión física, verbal o psicológica; acoso, amenazas o
+discriminación de ninguna índole.</li>
+<li>Contar como mínimo 30 minutos para consumir alimentos en el desayuno, comida y cena
+cada uno.</li>
+<li>Abstenerse de compartir información personal y laboral con el paciente, familiares y
+compañeros de trabajo.</li>
+<li> No permanecer solo(a) con el paciente durante la guardia o turno, siempre debe estar
+presente un familiar responsable del paciente.</li>
+<li>Informar sobre cualquier eventualidad durante la guardia o turno.</li>
+
+<li>ABSTENERSE DE REALIZAR ACTIVIDADES NO CLÍNICAS O QUE ESTÉN FUERA DE
+LAS ANTES MENCIONADAS, TALES COMO:
+    <ol type="a">
+        <li>Preparación de alimentos para el paciente y/o familiares.</li>
+        <li>Lavado de ropa o artículos de cocina.</li>
+        <li>Limpieza de la casa donde se encuentra el paciente.</li>
+        <li>Traslados del paciente, familia o actividades de chofer.</li>
+        <li>Compras de alimentos o artículos del hogar del paciente.</li>
+        <li>Compra de medicamentos y/o materiales médicos necesarios durante el turno.</li>
+        <li>El personal no está autorizado para el traslado de los equipos fuera del domicilio
+establecido por la aseguradora o particular.</li>
+        <li>Actividades como electricista, plomería, jardinería, cuidadores o cualquier
+mantenimiento al domicilio del cliente.</li>
+        <li>Manejo de efectivo así como retiro del mismo de cajeros automáticos, etc.</li>
+        <li>Cuidado de otra persona que no sea el paciente asignado por la aseguradora o
+particular</li>
+        <li>Prestar servicios de enfermería fuera del domicilio establecido al inicio del servicio
+por la aseguradora o particular.</li>
+        <li>Realizar actividades laborales fuera de las horas establecidas por el personal de
+coordinación de enfermería o gerencia de servicios clínicos.</li>
+    </ol>
+</li>
+</ol>
+</div>
+
+<!-- POLÍTICAS -->
+<div class="seccion">
+<p class="titulo-seccion">POLÍTICAS DE LA EMPRESA RESPECTO AL SERVICIO DE ENFERMERÍA</p>
+
+<ol>
+<li>Salud y Hogar mantiene una relación laboral con su personal de enfermería, misma que
+determinamos conforme a la Ley mantenerse ESTRICTAMENTE PRIVADA.</li>
+<li>Los servicios de enfermería se proporcionan solamente en el domicilio indicado por la
+aseguradora.</li>
+<li>Si el paciente cambia de residencia o sale de vacaciones, deberá informar a su aseguradora,
+de contar con la autorización de esta, Salud y Hogar se reserva el derecho de continuar
+brindando el servicio de acuerdo a la disponibilidad del personal.</li>
+<li>En caso de que la aseguradora autorice el cambio de residencia, Salud y Hogar se reserva el
+derecho de cubrir gastos extra como, alimentos y transporte para el personal de enfermería.</li>
+<li>En caso de que se realice el servicio en otro domicilio que no sea el establecido por la
+aseguradora, Salud y Hogar se deslinda de cualquier falla o mal funcionamiento del equipo
+por el traslado.</li>
+<li>No se cubren los servicios de enfermería cuando el paciente se encuentre hospitalizado, a
+menos que:
+a. Se cuente con la autorización de la aseguradora y el hospital.
+b. Se realice el pago correspondiente como cliente particular durante la estancia
+hospitalaria</li>
+<li>Toda comunicación necesaria con respecto al servicio e insumos recibidos, deberá realizarse
+directamente al área comercial de Salud y Hogar con su ejecutiva asignada.</li>
+<li>Toda comunicación que implique un requerimiento adicional a lo autorizado por su
+aseguradora debe ser tratado directamente con ellos.</li>
+<li>Será necesario asignar al menos a 2 elementos de enfermería en los servicios de 12 horas y
+para los servicios de 24 horas se valorará individualmente, lo anterior para cubrir los 7 días
+de la semana contemplando <b>DESCANSOS, EVENTUALIDADES, VACACIONES E
+INCLUSO INCAPACIDADES DEL PERSONAL. Nos reservamos el derecho de hacer
+CAMBIOS EN EL ROL DE ENFERMERÍA, CUANDO ESTO OCURRA LO
+NOTIFICAREMOS EN SU MOMENTO (Mismo rol puede ser asignado o reasignado por
+el personal de Coordinación y Gerencia de Servicios Clínicos y de uso exclusivo del
+departamento).</b></li>
+<li>Queda a disposición de la familia del paciente si decide compartir alimentos con el personal
+clínico, en caso de no ser así, es responsabilidad del personal llevar sus alimentos a la
+guardia asignando un lugar permitido para poder guardar sus alimentos, calentarlos y
+consumirlos.</li>
+<li>Se solicita al paciente y familiares no dejar objetos de valor así como efectivo al alcance o de
+fácil acceso y designar un área específica dentro del hogar para que el personal clínico
+desarrolle sus labores sólo en espacios permitidos por el paciente y/o familiares.</li>
+<li>Salud y Hogar se reserva el derecho de permanencia de su personal al área y paciente
+asignados, en caso de que el paciente o familiares soliciten prescindir de un personal
+asignado, deberá ser por motivos de índole CLÍNICA-PROFESIONAL o que IRRUMPA EN
+EL REGLAMENTO DE ENFERMERÍA DE LA EMPRESA, de tal motivo, se deberá informar
+a la Coordinación de Servicios Clínicos para su debido seguimiento.</li>
+<li>Todo personal de enfermería reporta sus labores con el departamento de Servicios Clínicos,
+por lo tanto LOS CAMBIOS AL ROL DE GUARDIAS Y LA ASIGNACIÓN DE
+PACIENTE-ENFERMERO SON ESTRICTA Y EXCLUSIVAMENTE DETERMINADOS Y
+AUTORIZADOS POR EL ÁREA DE SERVICIOS CLÍNICOS (COORDINACIÓN Y
+GERENCIA).</li>
+<li>Se solicita al paciente y/o familiares responsables de firmar diariamente la papelería
+correspondiente tales como bitácoras y listas de asistencia o de lo contrario nos reservamos
+el derecho de permanencia de nuestro personal ante cualquier negativa de lo ya antes
+mencionado.</li>
+<li>CLÁUSULA DE NO DISCRIMINACIÓN, RESPETO Y LIMITACIONES PROFESIONALES:
+El Cliente se compromete a tratar con dignidad y respeto al personal de Salud y Hogar,
+reconociéndolo como personal sanitario en comisión clínica, no como personal doméstico o
+de apoyo familiar.
+Cualquier trato degradante, discriminatorio, violento o que solicite actividades ajenas al
+cuidado clínico (ej. aseo profundo, conducción, mandados, atención a terceros, manipulación
+3
+de bienes no relacionados) facultará a Salud y Hogar a retirar, suspender o reprogramar el
+servicio de forma inmediata, sin que esto se considere incumplimiento contractual o genere
+responsabilidad para la Empresa.
+La Empresa dejará constancia interna del hecho para justificar la medida.</li>
+<li>CLÁUSULA DE EXENCIÓN DE RESPONSABILIDAD CLÍNICA Y DESLINDE DE
+RESPONSABILIDADES SANITARIAS:
+La Empresa y el personal siempre seguirán las indicaciones médicas prescritas, conforme a
+la Ley General de Salud y Normas Oficiales Mexicanas de enfermería y atención domiciliaria.
+Cualquier modificación al tratamiento, dosis, medicamentos, terapias, traslados o decisiones
+sanitarias sin la autorización del médico tratante, ejecutada por el Cliente, familiares o
+terceros, libera y deslinda a Salud y Hogar y a su personal de toda responsabilidad legal,
+sanitaria, civil o penal derivada de dichas acciones y sus consecuencias, aun si se advirtió
+verbalmente o por escrito sobre el riesgo, lo cual deberá constar en la Nota de Enfermería o
+expediente digital.</li>
+<li> CLÁUSULA EN SITUACIONES DE HURTO:
+DE LA RESPONSABILIDAD PATRIMONIAL: Salud y Hogar actúa como intermediario de
+servicios profesionales. En caso de presunto robo, la empresa coadyuvará con las
+autoridades. No obstante, al amparo del principio de presunción de inocencia, el reembolso
+de cualquier bien o cantidad sólo será procedente una vez que el cliente exhiba la
+sentencia judicial firme o el dictamen pericial de la autoridad competente que acredite
+la responsabilidad directa del personal asignado. La empresa no se hace responsable
+por objetos de valor, dinero en efectivo o joyas que no hayan sido declarados o puestos bajo
+resguardo bajo inventario previo al inicio del servicio.</li>
+<li>CLÁUSULA DE CONTINUIDAD DE SERVICIO DE ENFERMERÍA POR PLAGAS EN EL
+DOMICILIO:
+● Plazo para la Intervención del Cliente: Si el personal de SALUD Y HOGAR detecta la
+presencia de plagas o parásitos en el domicilio, el cliente dispondrá de un plazo de 24 a 48
+horas para contratar y ejecutar una fumigación o saneamiento profesional con un proveedor
+debidamente autorizado.
+● Reactivación del Servicio: La prestación del servicio presencial se reanudará únicamente
+cuando el cliente presente el siguiente documento:
+○ Certificado o constancia de fumigación o saneamiento, emitido por el proveedor
+autorizado, que incluya los permisos sanitarios o municipales pertinentes.
+● Consecuencias por Incumplimiento: En caso de que el cliente no realice la fumigación o
+saneamiento dentro del plazo establecido, Salud y Hogar podrá optar por una de las
+siguientes acciones:
+○ Reprogramar el servicio.
+○ Dar por terminado el contrato. En este caso, la terminación no generará
+responsabilidad patrimonial ni laboral para Salud y Hogar, y la causal se registrará
+como "riesgo no atendido por el cliente".</li>
+</ol>
+</div>
+
+<!-- PENALIZACIONES -->
+<div class="seccion">
+
+
+
+<h3>PENALIZACIONES A PACIENTE Y/O FAMILIARES:</h3>
+<ol>
+<li>En caso de que lo antes mencionado no se cumpla, el personal de enfermería informará a
+sus superiores los motivos de su queja y en caso de aplicar, coordinación y gerencia de
+servicios clínicos hará de su conocimiento al familiar y/o paciente la situación. De tal forma,
+siendo esta una amonestación escrita y archivada en el expediente del paciente.</li>
+<li>En caso de acontecer lo anterior en tres ocasiones, Salud y Hogar rescindirá la prestación de
+los servicios clínicos y se informará a la aseguradora para dar el seguimiento
+correspondiente.</li>
+</ol>
+
+<h3>PENALIZACIONES AL PERSONAL DE ENFERMERÍA:</h3>
+<ol>
+<li>En el caso de que el personal clínico irrumpa en lo antes establecido, será obligación del
+familiar y/o paciente informar a coordinación de servicios clínicos mediante un correo
+electrónico, whatsapp y/o llamada telefónica explicando de manera detallada los motivos de
+la misma queja. Dicho lo anterior el departamento evaluará la situación en particular y en
+caso de ser admisible, el personal de enfermería será acreedor a una amonestación escrita y
+archivada en su expediente.</li>
+<li>En caso de acontecer lo anterior en tres ocasiones, Salud y Hogar tomará las medidas
+correspondientes para asignación de un nuevo personal clínico y toma de medidas con el
+elemento según sea el caso y magnitud de la misma.</li>
+</ol>
+
+</div>
+
+<!-- FIRMA -->
+<div class="firma">
+
+<p>Agradecemos de antemano su preferencia y le reiteramos nuestro compromiso para coadyuvar en la
+recuperación y mejora de la calidad de vida de su paciente.
+</p>
+
+<div class="linea"></div>
+<p>Familiar Responsable y (o) Paciente</p>
+
+</div>
+
+</body>
+</html>

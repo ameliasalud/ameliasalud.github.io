@@ -1,0 +1,3514 @@
+<!DOCTYPE html>
+
+<html lang="en" class="light-style layout-navbar-fixed layout-compact layout-menu-fixed layout-menu-collapsed" dir="ltr" data-theme="theme-bordered" data-assets-path="js/" data-template="vertical-menu-template-bordered" data-style="light">
+
+  <head>
+<script src="/dashboard/js/interfaz/cn.js?v=sandbox2"></script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
+
+    <title>Servicios</title>
+
+        <!-- ? PROD Only: Google Tag Manager (Default ThemeSelection: GTM-5DDHKGP, PixInvent: GTM-5J3LMKC) -->
+        
+        <!-- End Google Tag Manager -->
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/img/amelia.svg">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;ampdisplay=swap" rel="stylesheet">
+  
+    <!-- Icons -->
+    <link rel="stylesheet" href="css/remixicon.css">
+    <link rel="stylesheet" href="css/flag-icons.css">
+    <!-- Menu waves for no-customizer fix -->
+    <link rel="stylesheet" href="css/node-waves.css">
+    <!-- Core CSS -->
+    <link rel="stylesheet" href="css/demo.css">
+    <!-- Vendors CSS -->
+    <link rel="stylesheet" href="css/perfect-scrollbar.css">
+    <link rel="stylesheet" href="css/typeahead.css"> 
+
+    <link rel="stylesheet" href="css/datatables.bootstrap5.css" />
+    <link rel="stylesheet" href="css/responsive.bootstrap5.css" />
+    <link rel="stylesheet" href="css/buttons.bootstrap5.css" />
+    <link rel="stylesheet" href="css/datatables.checkboxes.css">
+    <link rel="stylesheet" href="css/select2.css">
+  
+    <!-- Helpers -->
+    <script src="js/helpers.js"></script>
+    <script src="js/template-customizer.js"></script>
+    <script src="js/config.js"></script>
+
+    <link href="dashboard/css/style-alert.css" rel="stylesheet" media="all">
+
+    <!-- CSS -->
+    <link href="/css/select2-4.1.0-rc.0.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="css/core.css" />
+    <link rel="stylesheet" href="css/tagify.css" />
+    <link rel="stylesheet" href="/css/flatpickr.min.css">
+
+ 
+    <style type="text/css">
+      input[type="file"] {
+      display: none;
+      }
+      .custom-file-upload {
+      border: 1px solid #ccc;
+      display: inline-block;
+      padding: 6px 12px;
+      cursor: pointer;
+      }
+
+    .nav-tabs.nav-tabs-widget .nav-link {
+        height: 86px !important;
+        width: 92px !important;
+        border-radius: .625rem;
+        border: 2px dashed #e5e6e8;
+    }
+
+   
+
+   </style>
+    
+<link rel="stylesheet" href="/css/amelia.css">
+<script defer src="/js/amelia-marca.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css"><script src="/mapa-servicio.js"></script></head>
+
+<body>
+
+  <!-- Layout wrapper -->
+<div class="layout-wrapper layout-content-navbar  ">
+  <div class="layout-container">
+
+<!-- Menu -->
+
+<aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme" data-bg-class="bg-menu-theme" style="touch-action: none; user-select: none; -webkit-user-drag: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);">
+
+  <div class="app-brand demo ">
+    <a href="index.html" class="app-brand-link">
+      <span class="amelia-marca"><img src="/img/amelia-02.png" alt="Amelia"></span>
+    </a>
+  
+    <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M8.47365 11.7183C8.11707 12.0749 8.11707 12.6531 8.47365 13.0097L12.071 16.607C12.4615 16.9975 12.4615 17.6305 12.071 18.021C11.6805 18.4115 11.0475 18.4115 10.657 18.021L5.83009 13.1941C5.37164 12.7356 5.37164 11.9924 5.83009 11.5339L10.657 6.707C11.0475 6.31653 11.6805 6.31653 12.071 6.707C12.4615 7.09747 12.4615 7.73053 12.071 8.121L8.47365 11.7183Z" fill-opacity="0.9"></path>
+        <path d="M14.3584 11.8336C14.0654 12.1266 14.0654 12.6014 14.3584 12.8944L18.071 16.607C18.4615 16.9975 18.4615 17.6305 18.071 18.021C17.6805 18.4115 17.0475 18.4115 16.657 18.021L11.6819 13.0459C11.3053 12.6693 11.3053 12.0587 11.6819 11.6821L16.657 6.707C17.0475 6.31653 17.6805 6.31653 18.071 6.707C18.4615 7.09747 18.4615 7.73053 18.071 8.121L14.3584 11.8336Z" fill-opacity="0.4"></path>
+      </svg>
+    </a>
+  </div>
+  
+  <div class="menu-inner-shadow" style="display: block;"></div>
+  
+  
+  
+  
+  <ul id="dynamic-menu" class="menu-inner py-1 overflow-auto"></ul>
+  
+  
+  
+  </aside>
+  <!-- / Menu -->
+<!-- / Menu -->
+
+    
+
+    <!-- Layout container -->
+    <div class="layout-page">
+      
+      
+
+
+
+<!-- Navbar -->
+
+<nav class="layout-navbar container-xxl navbar navbar-expand-xl navbar-detached align-items-center bg-navbar-theme" id="layout-navbar">
+  
+
+  
+
+      
+      
+
+      
+      
+      <div class="layout-menu-toggle navbar-nav align-items-xl-center me-4 me-xl-0   d-xl-none ">
+        <a class="nav-item nav-link px-0 me-xl-6" href="javascript:void(0)">
+          <i class="ri-menu-fill ri-22px"></i>
+        </a>
+      </div>
+      
+
+      <div class="navbar-nav-right d-flex align-items-center" id="navbar-collapse">
+
+      
+
+      
+
+      
+
+        <ul class="navbar-nav flex-row align-items-center ms-auto">
+  
+          
+          
+          <!-- Style Switcher -->
+          <li class="nav-item dropdown-style-switcher dropdown me-1 me-xl-0">
+            <a class="nav-link btn btn-text-secondary rounded-pill btn-icon dropdown-toggle hide-arrow waves-effect waves-light" href="javascript:void(0);" data-bs-toggle="dropdown">
+              <i class="ri-22px ri-sun-line"></i>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end dropdown-styles">
+              <li>
+                <a class="dropdown-item waves-effect active" href="javascript:void(0);" data-theme="light">
+                  <span class="align-middle"><i class="ri-sun-line ri-22px me-3"></i>Claro</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item waves-effect" href="javascript:void(0);" data-theme="dark">
+                  <span class="align-middle"><i class="ri-moon-clear-line ri-22px me-3"></i>Oscuro</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item waves-effect" href="javascript:void(0);" data-theme="system">
+                  <span class="align-middle"><i class="ri-computer-line ri-22px me-3"></i>Sistema</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+          <!-- / Style Switcher-->
+          
+          <!-- Quick links  -->
+          <li class="nav-item dropdown-shortcuts navbar-dropdown dropdown me-1 me-xl-0">
+            <a class="nav-link btn btn-text-secondary rounded-pill btn-icon dropdown-toggle hide-arrow waves-effect waves-light" href="javascript:void(0);" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+              <i class="ri-star-smile-line ri-22px"></i>
+            </a>
+            <div class="dropdown-menu dropdown-menu-end py-0">
+              <div class="dropdown-menu-header border-bottom py-50">
+                <div class="dropdown-header d-flex align-items-center py-2">
+                  <h6 class="mb-0 me-auto">Principales</h6>
+                  <a href="javascript:void(0)" class="btn btn-text-secondary rounded-pill btn-icon dropdown-shortcuts-add text-heading waves-effect waves-light" data-bs-toggle="tooltip" data-bs-placement="top" aria-label="Add shortcuts" data-bs-original-title="Add shortcuts"><i class="ri-add-line ri-24px"></i></a>
+                </div>
+              </div>
+              <div class="dropdown-shortcuts-list scrollable-container ps">
+                <div class="row row-bordered overflow-visible g-0">
+                  <div class="dropdown-shortcuts-item col">
+                    <span class="dropdown-shortcuts-icon rounded-circle mb-3">
+                      <i class="ri-pie-chart-2-line ri-26px text-heading"></i>
+                    </span>
+                    <a href="panelprincipal.html" class="stretched-link">Panel</a>
+                    <small class="mb-0">Resumen del sistema</small>
+                  </div>
+                  <div class="dropdown-shortcuts-item col">
+                    <span class="dropdown-shortcuts-icon rounded-circle mb-3">
+                      <i class="ri-file-text-line ri-26px text-heading"></i>
+                    </span>
+                    <a href="panelservicios.html" class="stretched-link">Servicios</a>
+                    <small class="mb-0">Solicitudes y asignaciones</small>
+                  </div>
+                </div>
+                <div class="row row-bordered overflow-visible g-0">
+                  <div class="dropdown-shortcuts-item col">
+                    <span class="dropdown-shortcuts-icon rounded-circle mb-3">
+                      <i class="ri-user-line ri-26px text-heading"></i>
+                    </span>
+                    <a href="addPaciente.html" class="stretched-link">Pacientes</a>
+                    <small class="mb-0">Gestión de pacientes</small>
+                  </div>
+                  <div class="dropdown-shortcuts-item col">
+                    <span class="dropdown-shortcuts-icon rounded-circle mb-3">
+                      <i class="ri-computer-line ri-26px text-heading"></i>
+                    </span>
+                    <a href="roles.html" class="stretched-link">Gestion de roles</a>
+                    <small class="mb-0">Permisos</small>
+                  </div>
+                </div>
+                <div class="row row-bordered overflow-visible g-0">
+                 
+                  <div class="dropdown-shortcuts-item col">
+                    <span class="dropdown-shortcuts-icon rounded-circle mb-3">
+                      <i class="ri-settings-4-line ri-26px text-heading"></i>
+                    </span>
+                    <a href="addempresa.html" class="stretched-link">Ajustes</a>
+                    <small class="mb-0">Account Settings</small>
+                  </div>
+                  <div class="dropdown-shortcuts-item col">
+                    <span class="dropdown-shortcuts-icon rounded-circle mb-3">
+                      <i class="ri-tv-2-line ri-26px text-heading"></i>
+                    </span>
+                    <a href="alertas.html" class="stretched-link">Alertas</a>
+                    <small class="mb-0">Useful Popups</small>
+                  </div>
+                </div>
+             
+              <div class="ps__rail-x" style="left: 0px; bottom: 0px;"><div class="ps__thumb-x" tabindex="0" style="left: 0px; width: 0px;"></div></div><div class="ps__rail-y" style="top: 0px; right: 0px;"><div class="ps__thumb-y" tabindex="0" style="top: 0px; height: 0px;"></div></div></div>
+            </div>
+          </li>
+          <!-- Quick links -->
+  
+          <!-- Notification -->
+          <li class="nav-item dropdown-notifications navbar-dropdown dropdown me-4 me-xl-1">
+            <a class="nav-link btn btn-text-secondary rounded-pill btn-icon dropdown-toggle hide-arrow waves-effect waves-light" href="javascript:void(0);" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+              <i class="ri-notification-2-line ri-22px"></i>
+              <span class="position-absolute top-0 start-50 translate-middle-y badge badge-dot bg-danger mt-2 border"></span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end py-0">
+              <li class="dropdown-menu-header border-bottom py-50">
+                <div class="dropdown-header d-flex align-items-center py-2">
+                  <h6 class="mb-0 me-auto">Notificaciones</h6>
+                  <div class="d-flex align-items-center">
+                    <span class="badge rounded-pill bg-label-primary fs-xsmall me-2">8 nuevas</span>
+                    <a href="javascript:void(0)" class="btn btn-text-secondary rounded-pill btn-icon dropdown-notifications-all waves-effect waves-light" data-bs-toggle="tooltip" data-bs-placement="top" aria-label="Mark all as read" data-bs-original-title="Mark all as read"><i class="ri-mail-open-line text-heading ri-20px"></i></a>
+                  </div>
+                </div>
+              </li>
+              <li class="dropdown-notifications-list scrollable-container ps">
+               <ul class="list-group list-group-flush">
+          <li class="list-group-item list-group-item-action dropdown-notifications-item waves-effect">
+            <div class="d-flex">
+              <div class="flex-shrink-0 me-3">
+                <div class="avatar">
+                  <img src="/img/amelia.svg" alt="" class="rounded-circle">
+                </div>
+              </div>
+              <div class="flex-grow-1">
+                <h6 class="small mb-1">Notificacion de prueba 🎉</h6>
+                <small class="mb-1 d-block text-body">Descripción de la notificación</small>
+                <small class="text-muted">20/02/2026</small>
+              </div>
+              <div class="flex-shrink-0 dropdown-notifications-actions">
+                <a href="javascript:void(0)" class="dropdown-notifications-read"><span class="badge badge-dot"></span></a>
+                <a href="javascript:void(0)" class="dropdown-notifications-archive"><span class="ri-close-line ri-20px"></span></a>
+              </div>
+            </div>
+          </li>
+
+        </ul>
+              <div class="ps__rail-x" style="left: 0px; bottom: 0px;"><div class="ps__thumb-x" tabindex="0" style="left: 0px; width: 0px;"></div></div><div class="ps__rail-y" style="top: 0px; right: 0px;"><div class="ps__thumb-y" tabindex="0" style="top: 0px; height: 0px;"></div></div></li>
+              <li class="border-top">
+                <div class="d-grid p-4">
+                  <a class="btn btn-primary btn-sm d-flex waves-effect waves-light" href="javascript:void(0);">
+                    <small class="align-middle">Ver todas las notificaciones</small>
+                  </a>
+                </div>
+              </li>
+            </ul>
+          </li>
+          <!--/ Notification -->
+  
+          <!-- User -->
+          <li class="nav-item navbar-dropdown dropdown-user dropdown">
+            <a class="nav-link dropdown-toggle hide-arrow" href="javascript:void(0);" data-bs-toggle="dropdown">
+              <div class="avatar avatar-online">
+                <img src="img/avatar.png"" alt="" class="rounded-circle img-usuario">
+              </div>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li>
+                <a class="dropdown-item waves-effect" href="addempresa.html">
+                  <div class="d-flex">
+                    <div class="flex-shrink-0 me-2">
+                      <div class="avatar avatar-online">
+                        <img src="img/avatar.png"" alt="" class="rounded-circle img-usuario">
+                      </div>
+                    </div>
+                    <div class="flex-grow-1">
+                      <span class="fw-medium d-block small" id="lblNameUser">Arturo Morales Villavicencio</span>
+                      <small class="text-muted">Usuario</small>
+                    </div>
+                  </div>
+                </a>
+              </li>
+              <li>
+                <div class="dropdown-divider"></div>
+              </li>
+              <li>
+                <a class="dropdown-item waves-effect" href="perfiladmin.html">
+                  <i class="ri-user-3-line ri-22px me-3"></i><span class="align-middle">Mi Perfil</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item waves-effect" href="addempresa.html">
+                  <i class="ri-settings-4-line ri-22px me-3"></i><span class="align-middle">Ajustes</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item waves-effect" href="facturacion.html">
+                  <span class="d-flex align-items-center align-middle">
+                    <i class="flex-shrink-0 ri-file-text-line ri-22px me-3"></i>
+                    <span class="flex-grow-1 align-middle">Facturación</span>
+                    <!--<span class="flex-shrink-0 badge badge-center rounded-pill bg-danger">4</span>-->
+                  </span>
+                </a>
+              </li>
+              <li>
+                <div class="dropdown-divider"></div>
+              </li>
+          
+              <li>
+                <div class="d-grid px-4 pt-2 pb-1">
+                  <a class="btn btn-sm btn-danger d-flex waves-effect waves-light" href="#" onclick="cerrar()">
+                    <small class="align-middle">Cerrar sesión</small>
+                    <i class="ri-logout-box-r-line ms-2 ri-16px"></i>
+                  </a>
+                </div>
+              </li>
+            </ul>
+          </li>
+
+        </ul>
+      </div>
+
+      <div class="navbar-search-wrapper search-input-wrapper  d-none">
+        <input type="text" class="form-control search-input container-xxl border-0" placeholder="Search..." aria-label="Search...">
+        <i class="ri-close-fill search-toggler cursor-pointer"></i>
+      </div>
+      
+</nav>
+
+      <div class="content-wrapper">
+        <!-- Content -->
+          <div class="flex-grow-1 container-p-y container-fluid">
+              <div class="row" id="divSeccionServicio" >
+                <div class="col-xl-4 col-lg-7 col-md-7 order-0 order-md-1">
+                  <div class="card mb-1">
+                    <h5 class="card-header">Fecha del Servicio</h5>
+                    <div class="card-body">
+                      <form id="formChangePassword" method="GET" onsubmit="return false" class="fv-plugins-bootstrap5 fv-plugins-framework" novalidate="novalidate">
+                        <div class="row gx-5">
+  
+                          <div class="mb-1 col-12 col-sm-12 fv-plugins-icon-container">
+                              <center><label class="form-label fw-medium d-block mb-1">Tipo de selección</label></center>
+                          </div>
+  
+  
+                          <div class="mb-2 col-12 col-sm-12 fv-plugins-icon-container">
+                            <div class="row text-center">       
+                              <div class="col-6">
+                                  <input class="form-check-input"
+                                         type="radio"
+                                         name="tipoFecha"
+                                         id="tipoLibre"
+                                         value="libre"
+                                         checked>
+                                  <div class="small mt-2">
+                                      Libre
+                                  </div>
+                              </div>
+                              <div class="col-6">
+                                  <input class="form-check-input"
+                                         type="radio"
+                                         name="tipoFecha"
+                                         id="tipoRango"
+                                         value="rango">
+                                  <div class="small mt-2">
+                                      Rango
+                                  </div>
+                              </div>
+                            </div>
+                          </div>
+  
+
+                          <div class="mb-3 col-12 col-sm-12 fv-plugins-icon-container d-flex flex-column align-items-center">
+                           <!-- FECHAS ESPECÍFICAS -->
+                            <div id="divLibre">
+                                  
+                            <label class="form-label">
+                                Seleccione las fechas requeridas
+                            </label>
+                
+                            <div id="flatpickr-multi"></div>
+                
+                            </div>
+                    
+                            <!-- RANGO -->
+                            <div id="divRango" style="display:none;">
+                    
+                                <label class="form-label">
+                                    Seleccione el rango de fechas
+                                </label>
+                    
+                                <div id="flatpickr-range"></div>
+                    
+                            </div>
+
+                            <input type="hidden" id="fechasLibres">
+                            <input type="hidden" id="fechasRango">
+
+                          </div>
+                          
+  
+                        </div>
+                   </form>
+                    </div>
+                  </div>
+                </div>
+              <div class="col-xl-8 col-lg-7 col-md-7 order-0 order-md-1">
+                <div class="card mb-1">
+                  <h5 class="card-header">Caracteristicas del Servicio</h5>
+                  <div class="card-body">
+                    <form id="formChangePassword" method="GET" onsubmit="return false" class="fv-plugins-bootstrap5 fv-plugins-framework" novalidate="novalidate">
+                      <div class="row gx-5">
+
+
+                        <div class="mb-3 col-12 col-sm-8 fv-plugins-icon-container">
+                          <div class="input-group input-group-merge">
+                            <div class="form-floating form-floating-outline">
+                              <select class="form-select" id="cboServicios" name="tipoServicio">
+                                <option value="" selected disabled>Seleccione una opción</option>
+                                <option value="consulta">Consulta médica</option>
+                                <option value="enfermeria">Servicio de enfermería</option>
+                                <option value="rehabilitacion">Rehabilitación</option>
+                                <option value="cuidados_domicilio">Cuidados a domicilio</option>
+                                <option value="urgencia">Atención de urgencia</option>
+                              </select>
+                              <label for="txtNombreSuc">¿Qué tipo de servicio requiere el paciente?*</label>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="mb-3 col-12 col-sm-4 fv-plugins-icon-container">
+                          <div class="input-group input-group-merge">
+                            <div class="form-floating form-floating-outline">
+                              <select class="form-select" id="txtRfcSuc1" name="categoriaProfesional">
+                                <option value="" disabled>Seleccione una opción</option>
+                                <option value="enfermero" selected disabled>Enfermero(a)</option>
+                              </select>
+                              <label for="txtRfcSuc">¿Qué categoría de profesional de salud requiere el paciente?</label>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="mb-3 col-12 col-sm-4 fv-plugins-icon-container">
+                          <div class="input-group input-group-merge">
+                            <div class="form-floating form-floating-outline">
+                              <select class="form-select" id="txtRfcSuc" name="categoriaProfesional">
+                                <option value="-" selected>Seleccione una opción</option>
+                                <option value="SupervisorClínico">Supervisor Clínico</option>
+                                <option value="CoordinadoClínico">Coordinado Clínico</option>
+                                <option value="AuxiliarenEnfermeria">Auxiliar en Enfermeria</option>
+                                <option value="EnfermeríaGeneral">Enfermería General</option>
+                                <option value="EnfermeríaEspecializada">Enfermería Especializada</option>
+                                <option value="cuidador">Cuidador</option>
+                                <option value="LicenciadoenEnfermeria">Licenciado en Enfermeria</option>
+                              </select>
+                              <label for="txtRfcSuc">¿Qué subcategoría de profesional de salud?</label>
+                            </div>
+                          </div>
+                        </div>
+
+
+                        <div class="mb-3 col-12 col-sm-4 fv-plugins-icon-container" style="display: none;">
+                          <div class="input-group input-group-merge">
+                            <div class="form-floating form-floating-outline">
+                              <input type="date" class="form-control" name="FechaIni" id="txtFechaIni">
+                              <label for="txtFechaIni">Fecha de Inicio</label>
+                            </div>
+                          </div>
+                        </div>
+
+
+                        <div class="mb-3 col-12 col-sm-4 fv-plugins-icon-container" style="display: none;">
+                          <div class="input-group input-group-merge">
+                            <div class="form-floating form-floating-outline">
+                              <input type="date" class="form-control" name="FechaFin" id="txtFechaFin">
+                              <label for="txtFechaFin">Fecha de Final</label>
+                            </div>
+                          </div>
+                        </div>
+
+
+                        <div class="mb-3 col-12 col-sm-4 fv-plugins-icon-container" style="display: none;">
+                          <div class="input-group input-group-merge">
+                            <div class="form-floating form-floating-outline">
+                              <input type="time" class="form-control" name="FechaFin" id="txtHoraInicio">
+                              <label for="txtHoraInicio">Hora de inicio</label>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="mb-3 col-12 col-sm-4 fv-plugins-icon-container" style="display: none;" >
+                          <div class="input-group input-group-merge">
+                            <div class="form-floating form-floating-outline">
+                              <select class="form-select" id="txtDuracionServicio" name="categoriaProfesional" disabled>
+                                <option value="-" selected disabled>Seleccione una opción</option>
+                                <option value="express" selected disabled>Express</option>
+                                <option value="1">1 hora</option>
+                                <option value="2">2 horas</option>
+                                <option value="3">3 horas</option>
+                                <option value="4">4 horas</option>
+                                <option value="5">5 horas</option>
+                                <option value="6">6 horas</option>
+                                <option value="7">7 horas</option>
+                                <option value="8">8 horas</option>
+                                <option value="9">9 horas</option>
+                                <option value="10">10 horas</option>
+                                <option value="11">11 horas</option>
+                                <option value="12">12 horas</option>
+                                <option value="13">13 horas</option>
+                                <option value="14">14 horas</option>
+                                <option value="15">15 horas</option>
+                                <option value="16">16 horas</option>
+                                <option value="17">17 horas</option>
+                                <option value="18">18 horas</option>
+                                <option value="19">19 horas</option>
+                                <option value="20">20 horas</option>
+                                <option value="21">21 horas</option>
+                                <option value="22">22 horas</option>
+                                <option value="23">23 horas</option>
+                                <option value="24">24 horas</option>
+                              </select>
+                              <label for="txtDuracionServicio">Duración del servicio</label>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="mb-3 col-12 col-sm-4 fv-plugins-icon-container" style="display: none;">
+                          <div class="input-group input-group-merge">
+                            <div class="form-floating form-floating-outline">
+                              <select class="form-select" id="txtDuracionTurno" name="categoriaProfesional" >
+                                <option value="-" selected disabled>Seleccione una opción</option>
+                                <option value="express" selected disabled>Express</option>
+                                <option value="1">1 hora</option>
+                                <option value="2">2 horas</option>
+                                <option value="3">3 horas</option>
+                                <option value="4">4 horas</option>
+                                <option value="5">5 horas</option>
+                                <option value="6">6 horas</option>
+                                <option value="7">7 horas</option>
+                                <option value="8">8 horas</option>
+                                <option value="9">9 horas</option>
+                                <option value="10">10 horas</option>
+                                <option value="11">11 horas</option>
+                                <option value="12">12 horas</option>
+                                <option value="13">13 horas</option>
+                                <option value="14">14 horas</option>
+                                <option value="15">15 horas</option>
+                                <option value="16">16 horas</option>
+                                <option value="17">17 horas</option>
+                                <option value="18">18 horas</option>
+                                <option value="19">19 horas</option>
+                                <option value="20">20 horas</option>
+                                <option value="21">21 horas</option>
+                                <option value="22">22 horas</option>
+                                <option value="23">23 horas</option>
+                                <option value="24">24 horas</option>
+                              </select>
+                              <label for="txtDuracionTurno">Duración del turno</label>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="mb-3 col-12 col-sm-8 fv-plugins-icon-container">
+                          <button type="button" class="btn btn-primary" style="float: inline-end!important;" onclick="agregarServicio()">
+                            Agregar al pedido
+                          </button>  
+                        </div>
+
+
+                        <div class="mb-3 col-12">
+                          <textarea placeholder="Notas y Observaciones" id="txtObservaciones" class="form-control" rows="3" style="resize: none;"></textarea>
+                        </div>
+
+
+                        <div class="mb-3 col-12">
+                            <div class="table-responsive mt-4">
+                              <table class="table table-bordered" id="tblServiciosPedido">
+                                  <thead>
+                                      <tr>
+                                          <th>ID Servicio</th>
+                                          <th>Servicio</th>
+                                          <th>Precio</th>
+                                          <th>Fechas</th>
+                                          <th width="80">Acción</th>
+                                      </tr>
+                                  </thead>
+                                  <tbody>
+                                  </tbody>
+                              </table>
+
+                             
+
+                              <div id="divTotal" style="display: none; overflow: hidden;">
+
+    <div class="row align-items-start">
+
+        <!-- LADO IZQUIERDO: TRES CAMPOS EN UNA FILA -->
+        <div class="col-md-8">
+            <div class="row">
+
+               
+
+
+              <!-- ID DE SOLICITUD -->
+<div class="col-md-6 mb-2">
+    <div class="campo-flotante">
+        <label for="txtSolicitudId">
+            ID de solicitud *
+        </label>
+        <input type="text"
+               id="txtSolicitudId"
+               class="form-control"
+               placeholder="Ej. HL-1792174661877-PLNV9">
+    </div>
+</div>
+
+
+<!-- TELÉFONO DEL PACIENTE -->
+<div class="col-md-4 mb-2">
+    <div class="campo-flotante">
+        <label for="txtTelefonoPacienteBot">
+            Whatsapp *
+        </label>
+
+        <input
+    type="text"
+    id="txtTelefonoPacienteBot"
+    name="campo_auxiliar_7x29"
+    class="form-control"
+    placeholder="5212881209736"
+    autocomplete="off"
+    readonly
+    onfocus="this.removeAttribute('readonly')">
+    </div>
+</div>
+                        
+
+
+
+<!-- CLAVE DE CONEXIÓN -->
+<div class="col-md-4 mb-2" style="display: none;">
+    <div class="campo-flotante">
+        <label for="txtClaveBotLocal">
+            Clave de conexión local *
+        </label>
+        <input type="password"
+               id="txtClaveBotLocal" disabled
+               class="form-control"
+               placeholder="Escribe tu clave de conexión">
+    </div>
+</div>
+
+
+
+
+            </div>
+        </div>
+
+        <!-- LADO DERECHO: IMPORTES -->
+        <div class="col-md-4">
+
+            <div class="text-end">
+
+                <p class="mb-0">
+                    <span>SubTotal: $</span>
+                    <input type="text"
+                           id="lblSubtotal"
+                           value="0.00"
+                           style="width: 100px; border: none;
+                                  text-align: end; background: transparent;">
+                </p>
+
+                <p class="mb-0">
+                    <span>Domicilio: $</span>
+                    <input type="text"
+                           id="lblDomicilio"
+                           value="0.00"
+                           style="width: 100px; border: none;
+                                  text-align: end; background: transparent;">
+                </p>
+
+                <p class="mb-0">
+                    <span>IVA: $</span>
+                    <input type="text"
+                           id="lblIva"
+                           value="0.00"
+                           style="width: 100px; border: none;
+                                  text-align: end; background: transparent;">
+                </p>
+
+                <h5 class="mt-1 mb-0">
+                    Total: $
+                    <input type="text"
+                           id="lblTotalPedido"
+                           value="0.00"
+                           style="width: 100px; border: none;
+                                  text-align: end; background: transparent;">
+                </h5>
+            </div>
+        </div>
+
+
+        
+        <!-- BOTONES DEBAJO DE LOS IMPORTES -->
+        <div id="accionesCotizacion" class="mt-4 d-flex justify-content-between align-items-center">
+
+            <button
+                type="button"
+                id="btnEnviarCotizacionWhatsApp"
+                class="btn btn-success">
+                <span class="menu-icon icon-base ri ri-whatsapp-line"></span>
+                Enviar por WhatsApp
+            </button>
+
+            <button
+                type="button"
+                id="btnCotizacion"
+                class="btn btn-danger">
+                <span class="menu-icon icon-base ri ri-file-pdf-2-line"></span>
+                Cotización
+            </button>
+
+        </div>
+
+
+
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+                          </div>
+                        </div>
+
+
+
+                      </div>
+                 </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+             <div class="row" id="divSeccionSeguro" >
+              <div class="col-xl-12 col-lg-7 col-md-7 order-0 order-md-1">
+                <div class="card mb-1">
+                  <h5 class="card-header">Caracteristicas del Seguro</h5>
+                  <div class="card-body">
+                    <form id="formChangePassword" method="GET" onsubmit="return false" class="fv-plugins-bootstrap5 fv-plugins-framework" novalidate="novalidate">
+                    
+                      <div class="row gx-5">
+                          <div class="mb-3 col-12 col-sm-4 fv-plugins-icon-container">
+                          <div class="input-group input-group-merge">
+                            <div class="form-floating form-floating-outline">
+                              <select class="form-select" id="txtAsegurado" name="tipoServicio">
+                                <option value="" selected disabled>Seleccione una opción</option>
+                                <option value="1">Asegurado</option>
+                                <option value="0">No asegurado</option>
+                              </select>
+                              <label for="txtAsegurado">¿El paciente cuenta con cobertura de seguro médico?</label>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="mb-3 col-12 col-sm-4 fv-plugins-icon-container" id="divAseguradora" style="display:none;">
+                          <div class="input-group input-group-merge">
+                            <div class="form-floating form-floating-outline">
+                              <select class="form-select" id="txtAseguradora" name="aseguradora">
+                                <option value="" selected disabled>Seleccione una opción</option>
+                                <option value="segurosmonterrey">Seguros Monterrey</option>
+                                <option value="gnp">GNP Seguros</option>
+                                <option value="mapfre">Seguros Mapfre</option>
+                                <option value="bbva">BBVA Seguros</option>
+                              </select>
+                              <label for="txtAseguradora">Aseguradora*</label>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="mb-3 col-12 col-sm-4 fv-plugins-icon-container" id="divPoliza" style="display:none;">
+                          <div class="input-group input-group-merge">
+                            <div class="form-floating form-floating-outline">
+                              <select class="form-select" id="txtPoliza" name="nivelPoliza">
+                                <option value="" selected disabled>Seleccione una opción</option>
+                                <option value="tabuladora">Tabulador A</option>
+                                <option value="tabuladorb">Tabulador B</option>
+                                <option value="tabuladorc">Tabulador C</option>
+                              </select>
+                              <label for="txtPoliza">¿Cual es el nivel de póliza?*</label>
+                            </div>
+                          </div>
+                        </div>
+
+                      </div>
+                 </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="row" id="divSeccionPaciente" >
+              <div class="col-xl-12 col-lg-7 col-md-7 order-0 order-md-1">
+                <div class="card mb-1">
+                  <h5 class="card-header">Caracteristicas del Usuario</h5>
+                  <div class="card-body">
+                    <form id="formChangePassword" method="GET" onsubmit="return false" class="fv-plugins-bootstrap5 fv-plugins-framework" novalidate="novalidate">
+                    
+                      <div class="row " id="camposUsuario">
+
+                        <div class="mb-3 col-12 col-sm-4 fv-plugins-icon-container">
+                          <div class="input-group input-group-merge">
+                            <div class="form-floating form-floating-outline">
+                              <select class="form-select" id="txtTipoPaciente" name="tipoServicio">
+                                <option value="-" selected disabled>Seleccione una opción</option>
+                                <option value="0">Nuevo Paciente</option>
+                                <option value="1">Paciente existente</option>
+                              </select>
+                              <label for="txtNombreSuc">Tipo de paciente *</label>
+                            </div>
+                          </div>
+                        </div>
+       
+                        <div class="mb-3 col-12 col-sm-4 fv-plugins-icon-container" id="divPaciente" style="display:none;">
+                          <div class="input-group input-group-merge">
+                            <div class="form-floating form-floating-outline">
+                              <select class="form-control multiselect-doctorino" name="patient_id" id="cboPaciente" >
+                                <option>Seleccionar</option>
+                              </select>
+                              <label for="txtNombreSuc">Seleccione el paciente *</label>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="mb-3 col-12 col-sm-4 fv-plugins-icon-container" id="divEmailPaciente" style="display:none;">
+                          <div class="input-group input-group-merge">
+                            <div class="form-floating form-floating-outline">
+                              <input type="text" class="form-control" name="Curp" id="txtDetalleEmail" disabled>
+                              <label for="txtFechaIni">Email del Paciente</label>
+                            </div>
+                          </div>
+                        </div>
+
+                         <div class="mb-3 col-12 col-sm-4 fv-plugins-icon-container" id="divDiagnostico" style="display:block;">
+                          <div class="input-group input-group-merge">
+                            <div class="form-floating form-floating-outline">
+                              <select class="form-control multiselect-doctorino" name="patient_id" id="txtDiagnostico" >
+                                <option>Seleccionar</option>
+                              </select>
+                              <label for="txtNombreSuc">Buscar el Diagnostico</label>
+                            </div>
+                          </div>
+                        </div>
+
+                 
+
+                           <div class="mb-12 col-12 col-sm-12 fv-plugins-icon-container" >
+                        <div class="input-group input-group-merge">
+                          <div class="form-floating form-floating-outline">
+                            <input id="ecommerce-product-tags" class="form-control " name="ecommerce-product-tags" value="" aria-label="Product Tags">
+                            <label for="ecommerce-product-tags">Diagnosticos del paciente</label>
+                          </div>
+                        </div>
+                      </div>
+
+                      </div>
+
+             
+                   
+
+                     
+
+<br>
+                      <button type="button" class="btn btn-primary" id="btnGuardarExistente" style="float: inline-end!important;" onclick="guardarDatos()">Guardar</button>  
+                
+                  </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          
+       
+            
+            <div class="row">
+              <!-- Customer-detail Sidebar -->
+              <div class="col-xl-6 col-lg-5 col-md-5 order-1 order-md-0" id="divMapa" style="display: none;">
+                <!-- Customer-detail Card -->
+                <div class="card mb-6">
+                  <div class="card-body ">
+                    <div class="customer-avatar-section">
+                      <div class="d-flex align-items-center flex-column">
+                        
+
+
+                       <div class="d-flex align-items-start align-items-sm-center gap-6">
+                          <img id="blah" src="img/avatar.png" alt="your image" width="100" /><br>
+        
+                          <img id="imgPreview" style="display:none;">
+                          <div class="button-wrapper">
+                            <label for="imgInp" class="btn btn-primary me-3 mb-4 waves-effect waves-light" tabindex="0">
+                              <span class="d-none d-sm-block">Seleccionar foto</span>
+                              <i class="ri-upload-2-line d-block d-sm-none"></i>
+                                           
+                     
+                                <input type="file" class="form-control" id="imgInp" name="logo" accept=".jpg, .jpeg, .png">
+
+                            
+                            </label>
+                            <button type="button" id="btnReset" class="btn btn-outline-danger account-image-reset mb-4 waves-effect">
+                              <i class="ri-refresh-line d-block d-sm-none"></i>
+                              <span class="d-none d-sm-block">Borrar</span>
+                            </button>
+                
+                            <div>JPG, o PNG permitidos. No requerido</div>
+                          </div>
+                      </div>
+
+
+                      </div>
+                    </div>
+
+                    <br>
+
+                    <div class=" justify-content-around flex-wrap mb-6 gap-4 gap-md-3 gap-lg-4">
+                     
+                      
+                        <!--aqui el mapa-->
+                        <div class="card font-sans-serif" >
+                          <center>
+                          <p id="labelMapa" style="margin-bottom: 0px!important">Selecciona la dirección en el Mapa
+                             <div id="Mapa" width="100%" style="height: 350px;"></div>   
+               
+                             <div id="direcciones"></div><br>
+                           </center>
+                         </div>
+
+
+                    </div>
+            
+                   
+                  </div>
+                </div>
+                <!-- /Customer-detail Card -->
+                <!-- Plan Card -->
+            
+             
+            
+                <!-- /Plan Card -->
+              </div>
+              <!--/ Customer Sidebar -->
+              <!-- Customer Content -->
+              <div class="col-xl-6 col-lg-7 col-md-7 order-0 order-md-1" id="divDatosPaciente" style="display: none;">
+                <div class="card mb-6">
+                  <h5 class="card-header">Datos del Paciente</h5>
+                  <div class="card-body">
+                    <form id="formChangePassword" method="GET" onsubmit="return false" class="fv-plugins-bootstrap5 fv-plugins-framework" novalidate="novalidate">
+                    
+                      <div class="row gx-5">
+
+                      <div class="mb-3 col-12 col-sm-6 form-password-toggle fv-plugins-icon-container">
+                          <div class="input-group input-group-merge">
+                            <div class="form-floating form-floating-outline">
+                              <input type="text" class="form-control" id="txtNombrePaciente" name="name">
+                              <label for="newPassword">Nombre *</label>
+                            </div>
+                            <!--<span class="input-group-text cursor-pointer"><i class="ri-eye-off-line"></i></span>-->
+                          </div>
+                      </div>
+
+                      <div class="mb-3 col-12 col-sm-6 form-password-toggle fv-plugins-icon-container">
+                          <div class="input-group input-group-merge">
+                            <div class="form-floating form-floating-outline">
+                              <input type="text" class="form-control" id="txtApellidosPaciente" name="name">
+                              <label for="confirmPassword">Apellidos *</label>
+                            </div>
+                          </div>
+                      </div>
+
+                       <div class="mb-3 col-12 col-sm-6 form-password-toggle fv-plugins-icon-container">
+                          <div class="input-group input-group-merge">
+                            <div class="form-floating form-floating-outline">
+                              <input type="email"
+                                class="form-control"
+                                id="txtEmailPaciente"
+                                name="email"
+                                required
+                                pattern="^[^\s@]+@[^\s@]+\.[^\s@]+$">
+                              <label for="confirmPassword">Dirección de correo *</label>
+                            </div>
+                          </div>
+                      </div>
+
+                      <div class="mb-3 col-12 col-sm-6 form-password-toggle fv-plugins-icon-container">
+                          <div class="input-group input-group-merge">
+                            <div class="form-floating form-floating-outline">
+                              <input type="tel"
+                                class="form-control"
+                                id="txtTelefonoPaciente"
+                                name="telefono"
+                                required
+                                pattern="^[0-9]{10}$"
+                                maxlength="10"
+                                inputmode="numeric">
+                              <label for="confirmPassword">Teléfono *</label>
+                            </div>
+                          </div>
+                      </div>
+
+                      <div class="mb-3 col-4 col-sm-6 fv-plugins-icon-container">
+                          <div class="input-group input-group-merge">
+                            <div class="form-floating form-floating-outline">
+                              <select class="form-select" id="txtGeneroPaciente" name="categoriaProfesional">
+                                <option value="" selected disabled>Seleccione una opción *</option>
+                                <option value="H">Masculino</option>
+                                <option value="M">Femenino</option>
+                              </select>
+                              <label for="txtRfcSuc">Genero</label>
+                            </div>
+                          </div>
+                      </div>
+
+                      <div class="mb-3 col-12 col-sm-6 fv-plugins-icon-container">
+                        <div class="input-group input-group-merge">
+                          <div class="form-floating form-floating-outline">
+                            <input type="number" class="form-control" id="txtPesoPaciente" name="name">
+                            <label for="confirmPassword">Peso</label>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="mb-3 col-12 col-sm-6 form-password-toggle fv-plugins-icon-container">
+                        <div class="input-group input-group-merge">
+                          <div class="form-floating form-floating-outline">
+                            <input type="date" class="form-control" id="txtCumplePaciente" name="name">
+                            <label for="confirmPassword">Fecha de nacimiento</label>
+                          </div>
+                        </div>
+                      </div>
+                    
+                      </div>
+                    <input type="hidden"></form>
+                  </div>
+                </div>
+
+                <div class="card mb-6">
+                  <h5 class="card-header">Datos del Familiar Responsable</h5>
+                  <div class="card-body">
+                    <form id="formChangePassword" method="GET" onsubmit="return false" class="fv-plugins-bootstrap5 fv-plugins-framework" novalidate="novalidate">
+                    
+                      <div class="row gx-5">
+
+                      <div class="mb-3 col-12 col-sm-6 form-password-toggle fv-plugins-icon-container">
+                        <div class="input-group input-group-merge">
+                          <div class="form-floating form-floating-outline">
+                            <input type="text" class="form-control" id="txtFamResponsable" name="name">
+                            <label for="confirmPassword">Nombre de Familiar Responsable</label>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="mb-3 col-12 col-sm-6 form-password-toggle fv-plugins-icon-container">
+                          <div class="input-group input-group-merge">
+                            <div class="form-floating form-floating-outline">
+                              <input type="text" class="form-control" id="txtParentesco" name="name">
+                              <label for="confirmPassword">Parentesco</label>
+                            </div>
+                          </div>
+                      </div>
+
+                      <div class="mb-3 col-12 col-sm-6 form-password-toggle fv-plugins-icon-container">
+                          <div class="input-group input-group-merge">
+                            <div class="form-floating form-floating-outline">
+                              <input type="tel"
+                                class="form-control"
+                                id="txtContactoFamiliar"
+                                name="telefono"
+                                required
+                                pattern="^[0-9]{10}$"
+                                maxlength="10"
+                                inputmode="numeric">
+                              <label for="confirmPassword">Teléfono del familiar</label>
+                            </div>
+                          </div>
+                      </div>
+
+
+
+
+
+           
+                    <div>
+                         <br><br>
+                        </div>
+                      </div>
+                    <input type="hidden"></form>
+                  </div>
+                </div>
+
+                <div class="card mb-6">
+                  <h5 class="card-header">Datos del Domicilio</h5>
+                  <div class="card-body">
+                    <form id="formChangePassword" method="GET" onsubmit="return false" class="fv-plugins-bootstrap5 fv-plugins-framework" novalidate="novalidate">
+                    
+                      <div class="row gx-5">
+
+                      <div class="mb-3 col-12 col-sm-6 form-password-toggle fv-plugins-icon-container">
+                        <div class="input-group input-group-merge">
+                          <div class="form-floating form-floating-outline" data-bs-toggle="tooltip" 
+                                data-bs-placement="top" 
+                                title="Selecciona un punto en el mapa">
+                            <input type="text" class="form-control" id="txtCalle" name="name" >
+                            <label for="confirmPassword">Calle *</label>
+                          </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3 col-12 col-sm-6 form-password-toggle fv-plugins-icon-container">
+                      <div class="input-group input-group-merge">
+                        <div class="form-floating form-floating-outline" data-bs-toggle="tooltip" 
+                          data-bs-placement="top" 
+                          title="Selecciona un punto en el mapa">
+                          <input type="text" class="form-control" id="txtCp" name="name" >
+                          <label for="confirmPassword">C.P. *</label>
+                        </div>
+                      </div>
+                  </div>
+
+                  <div class="mb-3 col-12 col-sm-6 form-password-toggle fv-plugins-icon-container">
+                    <div class="input-group input-group-merge">
+                      <div class="form-floating form-floating-outline" data-bs-toggle="tooltip" 
+                        data-bs-placement="top" 
+                        title="Selecciona un punto en el mapa">
+                        <input type="text" class="form-control" id="txtPais" value="México" name="name" >
+                        <label for="confirmPassword">Pais *</label>
+                      </div>
+                    </div>
+                </div>
+
+                <div class="mb-3 col-12 col-sm-6 form-password-toggle fv-plugins-icon-container">
+                  <div class="input-group input-group-merge">
+                    <div class="form-floating form-floating-outline">
+                      <input type="number" class="form-control" id="txtExterior" name="name">
+                      <label for="confirmPassword">Número</label>
+                    </div>
+                  </div>
+              </div>
+
+              <div class="mb-3 col-12 col-sm-6 form-password-toggle fv-plugins-icon-container">
+                <div class="input-group input-group-merge">
+                  <div class="form-floating form-floating-outline" data-bs-toggle="tooltip" 
+                    data-bs-placement="top" 
+                    title="Selecciona un punto en el mapa">
+                    <input type="text" class="form-control" id="txtMunicipio" name="name" >
+                    <label for="confirmPassword">Municipio *</label>
+                  </div>
+                </div>
+            </div>
+
+            <div class="mb-3 col-12 col-sm-6">
+            <div class="input-group input-group-merge">
+            <div class="form-floating form-floating-outline"
+                data-bs-toggle="tooltip"
+                data-bs-placement="top"
+                title="Selecciona el estado">
+      
+            <select class="form-select" id="txtEst">
+              <option value="">Selecciona un estado</option>
+              <option>Aguascalientes</option>
+              <option>Baja California</option>
+              <option>Baja California Sur</option>
+              <option>Campeche</option>
+              <option>Chiapas</option>
+              <option>Chihuahua</option>
+              <option>Ciudad de México</option>
+              <option>Coahuila</option>
+              <option>Colima</option>
+              <option>Durango</option>
+              <option>Estado de México</option>
+              <option>Guanajuato</option>
+              <option>Guerrero</option>
+              <option>Hidalgo</option>
+              <option>Jalisco</option>
+              <option>Michoacán</option>
+              <option>Morelos</option>
+              <option>Nayarit</option>
+              <option>Nuevo León</option>
+              <option>Oaxaca</option>
+              <option>Puebla</option>
+              <option>Querétaro</option>
+              <option>Quintana Roo</option>
+              <option>San Luis Potosí</option>
+              <option>Sinaloa</option>
+              <option>Sonora</option>
+              <option>Tabasco</option>
+              <option>Tamaulipas</option>
+              <option>Tlaxcala</option>
+              <option>Veracruz</option>
+              <option>Yucatán</option>
+              <option>Zacatecas</option>
+            </select>
+      <label for="txtEst">Estado *</label>
+    </div>
+  </div>
+</div>
+        <div class="mb-3 col-12 col-sm-6 form-password-toggle fv-plugins-icon-container">
+            <div class="input-group input-group-merge">
+              <div class="form-floating form-floating-outline" data-bs-toggle="tooltip" 
+             data-bs-placement="top" 
+             title="Selecciona un punto en el mapa">
+                <input type="text" class="form-control" id="txtColonia" name="name" >
+                <label for="confirmPassword">Colonia *</label>
+              </div>
+            </div>
+        </div>
+
+        <div class="mb-3 col-12 col-sm-6 form-password-toggle fv-plugins-icon-container">
+          <div class="input-group input-group-merge">
+            <div class="form-floating form-floating-outline" data-bs-toggle="tooltip" 
+             data-bs-placement="top" 
+             title="Selecciona un punto en el mapa">
+              <input type="text" class="form-control" id="txtIndicaciones" name="name">
+              <label for="confirmPassword">Referencias de domicilio</label>
+            </div>
+          </div>
+      </div>
+
+           
+                    <input type="text" class="form-control" id="txtLatitud" name="name" style="display: none;">
+                    <input type="text" class="form-control" id="txtLongitud" name="name" style="display: none;">
+                        <div>
+                              <button type="button" class="btn btn-default border border-dark" id="btnUbicarDireccion" onclick="ubicarDireccionEnMapa()">Comprobar dirección</button>
+                           <button type="button" class="btn btn-primary" style="float: inline-end!important;" onclick="guardarDatos()">Guardar</button>  
+                          <br><br>
+                        </div>
+                      </div>
+                    <input type="hidden"></form>
+                  </div>
+                </div>
+                
+              </div>
+
+              
+           
+
+              <!--/ Customer Content -->
+            </div>
+            
+            <!-- Enable OTP Modal -->
+            <div class="modal fade" id="enableOTP" tabindex="-1" aria-hidden="true">
+              <div class="modal-dialog modal-simple modal-enable-otp modal-dialog-centered">
+                <div class="modal-content">
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                  <div class="modal-body p-0">
+                    <div class="text-center mb-6">
+                      <h4 class="mb-2">Enable One Time Password</h4>
+                      <p>Verify Your Mobile Number for SMS</p>
+                    </div>
+                    <p class="mb-5">Enter your mobile phone number with country code and we will send you a verification code.</p>
+                    <form id="enableOTPForm" class="row g-5 fv-plugins-bootstrap5 fv-plugins-framework" onsubmit="return false" novalidate="novalidate">
+                      <div class="col-12 fv-plugins-icon-container">
+                        <div class="input-group input-group-merge">
+                          <span class="input-group-text">US (+1)</span>
+                          <div class="form-floating form-floating-outline">
+                            <input type="text" id="modalEnableOTPPhone" name="modalEnableOTPPhone" class="form-control phone-number-otp-mask" placeholder="202 555 0111">
+                            <label for="modalEnableOTPPhone">Phone Number</label>
+                          </div>
+                        </div>
+                      <div class="fv-plugins-message-container fv-plugins-message-container--enabled invalid-feedback"></div></div>
+                      <div class="col-12 d-flex flex-wrap justify-content-center gap-4 row-gap-4">
+                        <button type="submit" class="btn btn-primary waves-effect waves-light">Submit</button>
+                        <button type="reset" class="btn btn-outline-secondary waves-effect" data-bs-dismiss="modal" aria-label="Close">Cancel</button>
+                      </div>
+                    <input type="hidden"></form>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!--/ Enable OTP Modal -->
+            
+            <!-- Upgrade Plan -->
+            <div class="modal fade" id="upgradePlanModal" tabindex="-1" aria-hidden="true">
+              <div class="modal-dialog modal-dialog-centered modal-simple modal-upgrade-plan">
+                <div class="modal-content p-8 p-md-12">
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                  <div class="modal-body pt-md-0 px-0">
+                    <div class="text-center mb-6">
+                      <h4 class="mb-2">Upgrade Plan</h4>
+                      <p class="mb-10">Choose the best plan for user.</p>
+                    </div>
+                    <form id="upgradePlanForm" class="row g-4 d-flex align-items-center" onsubmit="return false">
+                      <div class="col-sm-9">
+                        <select id="choosePlan" name="choosePlan" class="form-select form-select-sm" aria-label="Choose Plan">
+                          <option selected="">Choose Plan</option>
+                          <option value="standard">Standard - $99/month</option>
+                          <option value="exclusive">Exclusive - $249/month</option>
+                          <option value="Enterprise">Enterprise - $499/month</option>
+                        </select>
+                      </div>
+                      <div class="col-sm-3 d-flex align-items-end">
+                        <button type="submit" class="btn btn-primary waves-effect waves-light">Upgrade</button>
+                      </div>
+                    </form>
+                  </div>
+                  <hr class="my-1">
+                  <div class="modal-body pb-md-0 px-0">
+                    <p class="mb-1">User current plan is standard plan</p>
+                    <div class="d-flex justify-content-between align-items-center flex-wrap">
+                      <div class="d-flex justify-content-center me-2 mt-4">
+                        <sup class="h5 pricing-currency mt-5 mb-0 me-1 text-primary">$</sup>
+                        <h1 class="mb-0 text-primary">99</h1>
+                        <sub class="h5 pricing-duration mt-auto mb-3 small fw-normal">/month</sub>
+                      </div>
+                      <button class="btn btn-outline-danger cancel-subscription mt-4 waves-effect">Cancel Subscription</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!--/ Upgrade Plan -->
+            <!-- /Modal -->
+                      </div>
+          <!-- / Content -->
+<!-- Footer -->
+<footer class="content-footer footer bg-footer-theme">
+  <div class="container-xxl">
+    <div class="footer-container d-flex align-items-center justify-content-between py-4 flex-md-row flex-column">
+      <div class="text-body mb-2 mb-md-0">
+        © <script>
+        document.write(new Date().getFullYear())
+        </script>
+        <span class="text-danger"> by <a href="/" target="_blank" class="footer-link"><i class="tf-icons ri-heart-fill"></i></span>Amelia</a>
+      </div>
+      <div class="d-none d-lg-inline-block">
+        
+        <a href="/" class="footer-link me-4" target="_blank">Licencia</a>
+      <a href="/politica.html" target="_blank" class="footer-link me-4">Política de privacidad</a>
+      
+      <!--<a href="https://demos.pixinvent.com/materialize-html-admin-template/documentation/" target="_blank" class="footer-link me-4">Documentation</a>-->
+      <a href="soporte.html" target="_blank" class="footer-link d-none d-sm-inline-block">Soporte</a>
+        
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- / Footer -->
+          <div class="content-backdrop fade"></div>
+        </div>
+        <!-- Content wrapper -->
+      </div>
+      <!-- / Layout page -->
+    </div>
+    <!-- Overlay -->
+    <div class="layout-overlay layout-menu-toggle"></div>
+    <!-- Drag Target Area To SlideIn Menu On Small Screens -->
+    <div class="drag-target"></div>
+  </div>
+
+
+
+<script src="js/jquery.js"></script>
+<script src="js/popper.js"></script>
+<script src="js/bootstrap.js"></script>
+<script src="js/node-waves.js"></script>
+<script src="js/perfect-scrollbar.js"></script>
+<script src="js/hammer.js"></script>
+<script src="js/pages-account-settings-account.js"></script>
+<script src="dashboard/js/interfaz/menu-amelia.js?v=2"></script>
+
+<!--<script src="../../assets/vendor/libs/i18n/i18n.js"></script>-->
+<script src="js/typeahead.js"></script>
+<script src="js/menu.js"></script>
+  
+<script src="js/datatables-bootstrap5.js"></script>
+<script src="js/main.js"></script>
+<script src="/js/jquery-3.7.1.min.js"></script>
+
+<!--<script src="dashboard/js/interfaz/profesionalesadd.js"></script>-->
+<script src="dashboard/js/cute-alert.js"></script>
+<script src="dashboard/js/notis.js"></script>
+<script src="dashboard/vendor/jquery/jquery.min.js"></script>
+<script src="js/app-ecommerce-product-list.js"></script>
+<script src="/dashboard/js/select2.min.js"></script>
+<script src="dashboard/js/vue.js"></script>
+<script src="/js/flatpickr.min.js"></script>
+
+<script src="js/tagify.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+
+<script src="dashboard/js/interfaz/aprobarCotizacionWeb.js?v0.1"></script>
+
+
+
+
+ 
+  <script>
+
+    $(document).ready(function () {
+
+    var idprovsalud = localStorage.getItem("idprovsalud");
+
+    console.log("idprovsalud:", idprovsalud);
+
+    if(idprovsalud == "29"){
+      document.getElementById("divTotal").style.display = 'block';
+    }
+
+});
+
+
+    var serviciosPedido = [];
+    var totalPedido = 0;
+
+    function uuidv4() {
+      return 'xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+      var r = Math.random() * 16 | 0, v = c == 'x' ? r : (r & 0x3 | 0x8);
+      return v.toString(16);
+      });
+    }
+
+    var IdCompra = uuidv4();
+
+    function agregarServicio() {
+      var data = document.getElementById("cboServicios").value;
+      
+      if (data == "-") {
+          //alert("Seleccione un servicio");
+          msgAlert("warning", "Mensaje", "Seleccione el tipo de servicio");
+          return;
+      }
+      data = data.split('|');
+      var idServicio = data[0]; // AJUSTA AL ÍNDICE REAL
+      // IdCompra = uuidv4();
+      var nombre = data[4];
+      var precio = data[1];
+      var tipo = data[2];
+      var proveedor = data[3];
+      var descripcion = data[4];
+      var categoria = data[6];
+      // VALIDAR DUPLICADOS
+      var existe = serviciosPedido.find(x => x.name == data[0]);
+      if (existe) {
+          //alert("El servicio ya fue agregado");
+          msgAlert("info", "Mensaje", "Este servicio ya fue agregado");
+          return;
+      }
+      var fechas = "";
+      var tipoFecha = document.querySelector('input[name="tipoFecha"]:checked').value;
+      if (tipoFecha == "libre") {
+        fechas = document.getElementById("fechasLibres").value;
+        if (fechas == "") {
+            //alert("Seleccione las fechas en el calendario");
+            msgAlert("warning", "Mensaje", "Seleccione las fechas en el calendario");
+            return;
+        }
+      }
+
+      if (tipoFecha == "rango") {
+
+    fechas = document.getElementById("fechasRango").value;
+
+    if (fechas.trim() == "") {
+        msgAlert("warning", "Mensaje",
+            "Seleccione el rango de fechas en el calendario");
+        return;
+    }
+
+    var rango = fechas.split(',');
+
+    if (rango.length != 2) {
+        msgAlert("warning", "Mensaje",
+            "Seleccione la fecha inicial y final");
+        return;
+    }
+
+    var inicio = new Date(rango[0].trim() + "T00:00:00");
+    var fin = new Date(rango[1].trim() + "T00:00:00");
+
+    if (isNaN(inicio.getTime()) || isNaN(fin.getTime()) || inicio > fin) {
+        msgAlert("warning", "Mensaje", "El rango de fechas no es válido");
+        return;
+    }
+
+    var listaFechas = [];
+
+    // Generar todos los días comprendidos en el rango
+    while (inicio <= fin) {
+
+        var anio = inicio.getFullYear();
+        var mes = String(inicio.getMonth() + 1).padStart(2, '0');
+        var dia = String(inicio.getDate()).padStart(2, '0');
+
+        listaFechas.push(anio + "-" + mes + "-" + dia);
+
+        inicio.setDate(inicio.getDate() + 1);
+    }
+
+    // Convertir el arreglo en una cadena separada por comas
+    fechas = listaFechas.join(',');
+
+    console.log("Fechas del servicio:", fechas);
+    console.log("Total de días:", listaFechas.length);
+}
+      var arregloFechas = fechas.split(',');
+      var fechaIni = arregloFechas[0].trim();
+      var fechaFin = arregloFechas[arregloFechas.length - 1].trim();
+      document.getElementById("txtFechaIni").value = fechaIni;
+      document.getElementById("txtFechaFin").value = fechaFin;
+      if (tipoFecha == "dias") {
+          fechas = document.getElementById("fechasGeneradas").value;
+      }
+      /*var item = {
+          idco: idServicio,
+          name: nombre,
+          price: precio,
+          tipo: tipo,
+          prov: proveedor,
+          desc: descripcion,
+          fechas: fechas
+      };*/
+      var item = {
+            idco: IdCompra,
+            name: idServicio,
+            price: precio,
+            count: 1,
+            desc: descripcion,
+            tipo: tipo,
+            prov: proveedor,
+            fechai: fechaIni,
+            fechaf: fechaFin,
+            cat: categoria,
+            total: precio,
+            tipofecha: tipoFecha,
+            fechas: fechas,
+            
+      };
+      serviciosPedido.push(item);
+      actualizarTotales();
+      pintarServicios();
+    }
+
+function actualizarTotales() {
+
+    // Recalcular subtotal desde los servicios actuales
+    totalPedido = serviciosPedido.reduce(function (total, item) {
+        return total + Number(item.price || 0);
+    }, 0);
+
+    // Subtotal
+    const subtotal = totalPedido;
+    // IVA 16%
+    const iva = subtotal * 0.16;
+    // Subtotal + IVA
+    const subtotalConIVA = subtotal + iva;
+    // Domicilio
+    const domicilio = subtotalConIVA > 1000 ? 0 : 200;
+    // Total final
+    const totalFinal = subtotalConIVA + domicilio;
+    // Formato moneda con miles y 2 decimales
+    const formatoMoneda = (valor) => {
+        return valor.toLocaleString("es-MX", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+    };
+
+    // Mostrar valores
+    document.getElementById("lblSubtotal").value = formatoMoneda(subtotal);
+    document.getElementById("lblIva").value = formatoMoneda(iva);
+    document.getElementById("lblDomicilio").value = formatoMoneda(domicilio);
+    document.getElementById("lblTotalPedido").value = formatoMoneda(totalFinal);
+}
+
+
+function pintarServicios() {
+  var tbody = document.querySelector("#tblServiciosPedido tbody");
+  tbody.innerHTML = "";
+  serviciosPedido.forEach(function(item, index) {
+      tbody.innerHTML += `
+      <tr>
+          <td>${item.name}</td>
+          <td>${item.desc}</td>
+          <td>$${item.price}</td>
+          <td>
+              <small>
+                  ${item.fechas}
+              </small>
+          </td>
+          <td>
+              <button
+                  type="button"
+                  class="btn btn-sm btn-danger"
+                  onclick="eliminarServicio(${index})">
+                  <i class="ri-delete-bin-line"></i>
+              </button>
+          </td>
+      </tr>
+      `;
+  });
+  $("#cboServicios").val("-").trigger("change");
+  $("#txtRfcSuc").val("-");
+  
+}
+
+
+
+
+
+
+
+function eliminarServicio(index) {
+    serviciosPedido.splice(index, 1);
+
+    actualizarTotales();
+
+    pintarServicios();
+}
+
+
+let tagify; // 🔥 GLOBAL
+    document.addEventListener("DOMContentLoaded", function () {
+
+       const params = new URLSearchParams(window.location.search);
+
+        const solicitudId = params.get("solicitud");
+        const telefonoPaciente = params.get("telefono");
+
+        const inputSolicitud = document.getElementById("txtSolicitudId");
+        const inputTelefono = document.getElementById("txtTelefonoPacienteBot");
+
+        if (solicitudId && inputSolicitud) {
+            inputSolicitud.value = solicitudId;
+        }
+
+        if (telefonoPaciente && inputTelefono) {
+            inputTelefono.value = telefonoPaciente;
+        }
+
+      var input = document.querySelector('#ecommerce-product-tags');
+       tagify = new Tagify(input, {
+        delimiters: null,
+        hooks: {
+            beforeRemoveTag: function(tags){
+                return new Promise((resolve, reject) => {
+                  cuteAlert({
+                    type: "question",
+                    title: "Mensaje",
+                    message: "¿Esta seguro que desea eliminar este diagnostico?",
+                    confirmText: "Si",
+                    cancelText: "Cancelar"
+                  }).then((e)=>{
+                    if (e == ("confirm")){
+                        resolve(); // ✅ elimina
+                    } else {
+                      reject(); // ❌ cancela
+                    }
+                  })
+                });
+            }
+        }
+    });
+      $("#txtDiagnostico").on("change", function () {
+          let texto = $("#txtDiagnostico option:selected").text();
+          let valor = $(this).val();
+          if (!valor || valor === "-" || texto === "Seleccionar") return;
+          let existe = tagify.value.some(t => t.value === texto);
+          if (!existe) {
+              tagify.addTags([texto]);
+              $("#txtDiagnostico").val("-").trigger("change");
+          }
+      });
+       tagify = new Tagify(input);
+       $("#txtDiagnostico").select2({
+        placeholder: "Buscar diagnóstico...",
+        minimumInputLength: 4,
+        width: '100%',
+        ajax: {
+            url: cn + "DropDiagnosticoAdmin",
+            dataType: 'json',
+            delay: 250,
+            data: function (params) {
+            return {
+                Filtro: params.term // 🔥 aquí viaja el texto
+            };
+        },
+            processResults: function (data) {
+                if (typeof data === "string") {
+                    data = JSON.parse(data);
+                }
+                return {
+                    results: data.map(item => ({
+                        id: item.codigo,
+                        text: item.codigo + "-" + item.descripcion
+                    }))
+                };
+            },
+            cache: true
+        }
+    });
+
+
+      cboPacientes();
+      cboServicios();
+      //cboDiagnostico();
+      /*
+fetch("menu.html?v=2")
+    .then(html => {
+        document.getElementById("dynamic-menu").innerHTML = html;
+    })
+    .catch(error => console.error("Error cargando el menú:", error));
+*/
+  
+        document.getElementById("btnReset").addEventListener("click", function() {
+            let inputFile = document.getElementById("imgInp");
+            let avatarImg = document.getElementById("blah");
+                inputFile.value = ""; // Resetea el input file
+                avatarImg.src = "img/avatar.png"; // Cambia a la imagen por defecto    
+        });
+        $("#txtAsegurado").on("change", function(){
+            var valor = $(this).val();
+            if(valor == "1"){ // Asegurado                
+                $("#divAseguradora").show();
+                $("#divPoliza").show();
+            } else {
+                $("#divAseguradora").hide();
+                $("#divPoliza").hide();
+                $("#txtAseguradora").val("");
+                $("#txtPoliza").val("");
+            }
+        });
+        $("#cboPaciente").on("change", function(){
+            var valor = $(this).val();
+            var email = valor.split('|');      
+            $("#txtDetalleEmail").val(email[2]);     
+            let codigo = email[3]; // diagnóstico
+            // 🔥 limpiar siempre
+            // ✅ CASO 1: SI TIENE DIAGNÓSTICO
+            if(codigo && codigo !== "-" && codigo !== "null"){
+                // aquí solo asignas el valor
+                var option = new Option(codigo, codigo, true, true);
+                $("#txtDiagnostico").append(option).trigger('change');
+            }
+        });
+        $("#cboPaciente").on("change", function(){
+            var data = $(this).val();
+            
+        });
+
+        $("#cboServicios").on("change", function(){
+            //var data = $(this).val();
+            //$("#txtDuracionServicio").val(data.split('|')[5]);
+            /*if(data.split('|')[5] == "express"){
+              $("#txtDuracionTurno").val("express");
+              console.log(calcularTurnos($("#txtHoraInicio").val(), $("#txtDuracionServicio").val(), $("#txtDuracionTurno").val(), $("#txtFechaIni").val()));
+            }
+            else{
+              $("#txtDuracionTurno").val("12");
+              console.log(calcularTurnos($("#txtHoraInicio").val(), $("#txtDuracionServicio").val(), $("#txtDuracionTurno").val(), $("#txtFechaIni").val()));
+            }*/
+        });
+
+        $("#txtDuracionTurno").on("change", function(){
+           //console.log(calcularTurnos($("#txtHoraInicio").val(), $("#txtDuracionServicio").val(), $("#txtDuracionTurno").val(), $("#txtFechaIni").val()));
+        });
+
+      $("#txtTelefonoPaciente").on("input", function () {
+          const regex = /^[0-9]{10}$/;
+          
+          if(regex.test(this.value)){
+              $(this).removeClass("is-invalid").addClass("is-valid");
+          } else {
+              $(this).removeClass("is-valid").addClass("is-invalid");
+          }
+      });
+
+      $("#txtContactoFamiliar").on("input", function () {
+          const regex = /^[0-9]{10}$/;
+          if(regex.test(this.value)){
+              $(this).removeClass("is-invalid").addClass("is-valid");
+          } else {
+              $(this).removeClass("is-valid").addClass("is-invalid");
+          }
+      });
+  
+
+      $("#txtEmailPaciente").on("input", function () {
+          const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if (regex.test(this.value)) {
+              $(this).removeClass("is-invalid").addClass("is-valid");
+          } else {
+              $(this).removeClass("is-valid").addClass("is-invalid");
+          }
+      });
+
+      $("#txtCp").on("change", function () {
+          let cp = $(this).val();
+          fetch(`/integracion-no-configurada`)
+              .then(res => res.json())
+              .then(data => {
+                  $('#txtEst').val(data.response.estado);
+                  $('#txtMunicipio').val(data.response.municipio);
+                  let colonias = data.response.asentamiento;
+                  let html = '<option value="">Seleccione colonia</option>';
+                  colonias.forEach(c => {
+                      html += `<option value="${c}">${c}</option>`;
+                  });
+                  $('#txtColonia').html(html);
+              });
+      });
+
+
+    });
+
+document.getElementById("upload")?.addEventListener("change", function(event) {
+    const file = event.target.files[0]; // Obtiene el archivo seleccionado
+    if (file) {
+        const reader = new FileReader(); // Crea un lector de archivos
+        reader.onload = function(e) {
+            document.getElementById("uploadedAvatar").src = e.target.result; // Actualiza la imagen
+        };
+        reader.readAsDataURL(file); // Lee el archivo como una URL de datos
+    }
+});
+
+function obtenerTurno(hora, duracionTurno){
+
+    duracionTurno = parseInt(duracionTurno);
+
+    // turnos de 12 horas
+    if(duracionTurno === 12){
+
+        if(hora >= 7 && hora < 19){
+            return "dia";
+        }
+
+        return "noche";
+    }
+
+    // turnos de 8 horas (su lógica original)
+    if(hora >= 6 && hora < 14){
+        return "matutino";
+    }
+
+    if(hora >= 14 && hora < 22){
+        return "vespertino";
+    }
+
+    return "nocturno";
+}
+
+function obtenerHoraMinutos(horaInicio){
+    if(typeof horaInicio === "string"){
+        let hora = horaInicio.toLowerCase().trim();
+        let esPM = hora.includes("p");
+        let esAM = hora.includes("a");
+        hora = hora.replace(/[^0-9:]/g,"");
+        let partes = hora.split(":");
+        let h = parseInt(partes[0]);
+        let m = parseInt(partes[1]);
+        if(esPM && h < 12) h += 12;
+        if(esAM && h === 12) h = 0;
+        return {h,m};
+    }
+    if(horaInicio instanceof Date){
+        return {
+            h: horaInicio.getHours(),
+            m: horaInicio.getMinutes()
+        };
+    }
+    return {h:0,m:0};
+}
+
+function calcularTurnos(horaInicio, duracionServicio, duracionTurno, fechaini){
+
+    let turnos = [];
+    let totalTurnos = duracionServicio / duracionTurno;
+
+    horaInicio = obtenerHoraMinutos(horaInicio);
+
+    // separar fecha
+    let partesFecha = fechaini.split("-");
+    let anio = parseInt(partesFecha[0]);
+    let mes = parseInt(partesFecha[1]) - 1;
+    let dia = parseInt(partesFecha[2]);
+
+    // separar hora
+    let hora = horaInicio.h;
+    let minutos = horaInicio.m;
+
+    let horaActual = new Date(anio, mes, dia, hora, minutos);
+
+    for(let i=0;i<totalTurnos;i++){
+
+        let inicio = new Date(horaActual);
+
+        let horaTurno = horaActual.getHours();
+        let tipoTurno = obtenerTurno(horaTurno);
+
+        // calcular fin
+        let fin = new Date(horaActual.getTime() + duracionTurno * 60 * 60 * 1000);
+
+        turnos.push({
+            turno: tipoTurno,
+            inicio: formatearHora(inicio),
+            fin: formatearHora(fin)
+        });
+
+        horaActual = fin;
+    }
+
+    return turnos;
+}
+
+function formatearHora(fecha){
+    let h = fecha.getHours().toString().padStart(2,'0');
+    let m = fecha.getMinutes().toString().padStart(2,'0');
+    return h + ":" + m;
+}
+
+function cboPacientes(){
+  var idu = localStorage.getItem("idprovsalud");
+  
+  var html = "";
+  $.ajax({
+      url:cn + "DropPacientesAdmin&id="+idu, 
+      success: function (result) {    
+        var x = result.replace(/\\r\\n/g, '');  
+        localStorage.setItem("prod", x);  
+        var data = JSON.parse(x)  
+        for (var i = 0; i < data.length; i++) {
+          html = html + `<option value="${data[i].idUser}|${data[i].email}|${data[i].diagnostico}">${data[i].nombre}</option>`; 
+        }
+        var inid = '<option value="-">Seleccionar</option>';
+        var find = '</select><input type="hidden" name="_token" >'
+        document.getElementById("cboPaciente").innerHTML = inid + html;
+        $("#cboPaciente").select2({
+            placeholder: "Seleccionar",
+            allowClear: true,
+            width: '100%'
+        });                      
+      }
+  });
+  }
+
+function cboServicios(){
+      var idu = localStorage.getItem("idu");
+     console.log(cn + "DropServiciosAdmin&id="+idu);
+      var html = "";
+            $.ajax({
+                url:cn + "DropServiciosAdmin&id="+idu, 
+                success: function (result) {    
+                
+                  var x = result.replace(/\\r\\n/g, '');  
+                  localStorage.setItem("prod", x);  
+                  var data = JSON.parse(x)  
+                  for (var i = 0; i < data.length; i++) {
+                    html = html + `<option value="${data[i].idproducto}|${data[i].venta}|${data[i].ProveedorId}|${data[i].Proveedor}|${data[i].nombre}|${data[i].duracion}|${data[i].Tipo}">${data[i].nombre}</option>`; 
+                  }
+                  var inid = '<option value="-">Seleccionar</option>';
+                  var find = '</select><input type="hidden" name="_token" >'
+                  document.getElementById("cboServicios").innerHTML = inid + html;
+                  $("#cboServicios").select2({
+                      placeholder: "Seleccionar",
+                      allowClear: true,
+                      width: '100%'
+                  });          
+                }
+            });
+    }
+
+function cboDiagnostico(filtro){
+  var idu = localStorage.getItem("idu");
+  var html = "";
+  $.ajax({
+      url:cn + "DropDiagnosticoAdmin&Filtro="+filtro, 
+      success: function (result) {    
+      console.log(result);
+        var x = result.replace(/\\r\\n/g, '');  
+        localStorage.setItem("prod", x);  
+        var data = JSON.parse(x)  
+        for (var i = 0; i < data.length; i++) {
+          html = html + `<option value="${data[i].codigo}">${data[i].descripcion}</option>`; 
+        }
+        var inid = '<option value="-">Seleccionar</option>';
+        var find = '</select><input type="hidden" name="_token" >'
+        document.getElementById("txtDiagnostico").innerHTML = inid + html;
+        $("#txtDiagnostico").select2({
+            placeholder: "Seleccionar",
+            allowClear: true,
+            width: '100%'
+        });                      
+      }
+  });
+  }
+
+</script>
+
+<script>
+  function readURL(input) {
+      if (input.files && input.files[0]) {
+      var reader = new FileReader();
+
+      reader.onload = function (e) {
+      $('#blah').attr('src', e.target.result);
+      $('#imgPreview').attr('src', e.target.result);
+      }
+
+      reader.readAsDataURL(input.files[0]);
+      console.log(input.files[0]);
+      }
+  }
+
+  $("#imgInp").change(function(){
+    readURL(this);
+  });
+
+
+  let cargandoMapa=false;
+        $("#txtTipoPaciente").on("change", function(){
+            var valor = $(this).val();
+            if(valor == "1"){ // existente                
+                $("#divPaciente").show();
+                $("#divEmailPaciente").show();
+               // $("#divDiagnostico").show();
+                $("#divDatosPaciente").hide();
+                $("#divMapa").hide();
+                $("#btnGuardarExistente").attr("style","float: inline-end !important;");
+            } else {
+                $("#divPaciente").hide();
+                $("#divEmailPaciente").hide();
+               // $("#divDiagnostico").hide();
+                $("#divDatosPaciente").show();
+                $("#divMapa").show();
+                solicitarMapa();
+                $("#btnGuardarExistente").attr("style","display:none !important;");
+            }
+        });
+
+
+  function avisoMapaServicio(){
+    cargandoMapa=false;
+    document.getElementById('labelMapa').textContent='Google Maps no disponible. Revisa la conexión y los permisos de la clave para este dominio.';
+  }
+  window.gm_authFailure=avisoMapaServicio;
+  window.iniciarMapaServicio=function(){
+    const respaldo=()=>initialize(19.1738,-96.1342);
+    if (!navigator.geolocation) return respaldo();
+    navigator.geolocation.getCurrentPosition(pos=>initialize(pos.coords.latitude,pos.coords.longitude),respaldo,{timeout:5000});
+  };
+  function solicitarMapa(){
+    if(map || cargandoMapa)return;
+    cargandoMapa=true;
+    if(window.google?.maps?.Map)return iniciarMapaServicio();
+    const script=document.createElement('script');
+    return window.initSandboxMap();
+    script.onerror=avisoMapaServicio;
+    document.head.appendChild(script);
+  }
+</script>
+
+<script type="application/javascript">
+var map = null;
+var marker = null;
+var geocoder = null;
+
+function initialize(lat1, long1) { if(!window.google?.maps)return window.initSandboxMap();
+
+    // Inicializar geocoder cuando ya existe google maps
+    geocoder = window.google?.maps ? new google.maps.Geocoder() : null;
+
+    const mapOptions = {
+        zoom: 17,
+        zoomControl: true,
+        mapTypeControl: false,
+        streetViewControl: false,
+        fullscreenControl: false,
+        center: new google.maps.LatLng(lat1, long1),
+        mapTypeId: google.maps.MapTypeId.ROADMAP
+    };
+
+    map = new google.maps.Map(document.getElementById("Mapa"), mapOptions);
+
+    // Click en el mapa
+    google.maps.event.addListener(map, 'click', function (event) {
+        placeMarker(event.latLng);
+    });
+
+    const contentString =
+        '<div id="content">' +
+        '<div id="siteNotice"></div>' +
+        '<h1 id="firstHeading" class="firstHeading"></h1>' +
+        '<div id="bodyContent">' +
+        '<p><img src="img/menu/2.png" width="30px"><b> Tu ubicación</b></p>' +
+        '</div>' +
+        '</div>';
+
+    const infowindow = new google.maps.InfoWindow({
+        content: contentString
+    });
+
+    /*const mark = new google.maps.Marker({
+        position: { lat: lat1, lng: long1 },
+        map: map,
+        title: "Mi ubicación",
+        icon: {
+            url: 'img/menu/location.gif',
+            scaledSize: new google.maps.Size(45, 45), // tamaño del icono
+            anchor: new google.maps.Point(22, 45) // ajusta la punta del marcador
+        }
+    });
+
+    mark.addListener("click", function () {
+        infowindow.open(map, mark);
+    });*/
+}
+
+function placeMarker(location) {
+
+    if (!map) {
+        console.error("Mapa no inicializado");
+        return;
+    }
+
+    if (!geocoder) {
+        console.error("Geocoder no inicializado");
+        return;
+    }
+
+    if (marker === null) {
+        marker = new google.maps.Marker({
+            position: location,
+            map: map
+        });
+    } else {
+        marker.setPosition(location);
+    }
+
+    geocoder.geocode({ location: location }, function (results, status) {
+
+        if (status === "OK" && results.length > 0) {
+
+            document.getElementById("direcciones").innerHTML = "";
+
+            var html = "";
+
+            for (var i = 0; i < results.length; i++) {
+
+                var address_componentsx = results[i].address_components;
+                var componentsx = {};
+
+                jQuery.each(address_componentsx, function (k, v1) {
+                    jQuery.each(v1.types, function (k2, v2) {
+                        componentsx[v2] = v1.long_name;
+                    });
+                });
+
+                if (componentsx.route !== undefined) {
+
+                    var numeroext = componentsx.street_number || "0";
+
+                    var match = numeroext.match(/^\d+/);
+                    numeroext = match ? match[0] : "0";
+
+                    var num = numeroext || "SN";
+                    var cp = componentsx.postal_code || "";
+                    var calle = componentsx.route || "";
+                    var ciudad = componentsx.locality || "";
+                    var colonia = componentsx.sublocality || "";
+                    var estado = componentsx.administrative_area_level_1 || "";
+                    var pais = componentsx.country || "";
+
+                    var lat = marker.getPosition().lat();
+                    var lon = marker.getPosition().lng();
+
+                    html += `
+                    <a href="#" style="margin-top:5px;border-color:#20BFBA"
+                       class="btn btn-light btn-sm rounded-pill"
+                       id="${cp}|${calle}|${num}|${ciudad}|${estado}|${pais}|${lat}|${lon}|${colonia}"
+                       onclick="seleccionarCalle(this.id)">
+                       <img src="img/menu/2.png" width="20px">
+                       ${calle}
+                    </a>`;
+                }
+            }
+
+            document.getElementById("direcciones").innerHTML =
+                '<p style="margin-bottom:0px!important">Selecciona la calle</p>' +
+                '<button class="btn btn-blapeertemp-default btn-sm me-2" onclick="verMapa()" type="button">Ver mapa</button>' +
+                html;
+
+            document.getElementById("Mapa").style.display = 'none';
+            document.getElementById("labelMapa").style.display = 'none';
+            document.getElementById("direcciones").style.display = 'block';
+
+        } else {
+            console.warn("Geocoder error:", status);
+        }
+
+    });
+}
+
+
+function seleccionarCalle(data){
+
+  var dato = data.split('|');
+  // document.getElementById("camposDir").style.display = 'block';
+  document.getElementById("Mapa").style.display = 'none';
+  //  document.getElementById("labelMapa").style.display = 'none';
+  $('#txtCp').val(dato[0]);
+  $('#txtCalle').val(dato[1]);
+  $('#txtExterior').val(dato[2]);
+  $('#txtMunicipio').val(dato[3]);
+  $('#txtEst').val(dato[4]);
+  $('#txtPais').val(dato[5]);
+  //  $('#input-interior-number').val('0');
+  $('#txtLatitud').val(dato[6]);
+  $('#txtLongitud').val(dato[7]);
+  $('#txtColonia').val(dato[8]);
+  $('html, body').animate({
+      scrollTop: $('#txtColonia').offset().top - 100
+  }, 500);
+
+}
+
+function ubicarDireccionEnMapa() { if(!window.google?.maps)return window.initSandboxMap(true);
+
+    const direccion = `
+        ${$('#txtCalle').val()} 
+        ${$('#txtExterior').val()},
+        ${$('#txtColonia').val()},
+        ${$('#txtMunicipio').val()},
+        ${$('#txtEst').val()},
+        ${$('#txtCp').val()},
+        ${$('#txtPais').val()}
+    `;
+
+     const campos = [
+        $('#txtCalle').val(),
+        $('#txtMunicipio').val(),
+        $('#txtEst').val(),
+        $('#txtCp').val(),
+        $('#txtPais').val(),
+         $('#txtColonia').val()
+    ];
+
+    const vacios = campos.some(c => !c || c.trim() === "");
+
+    if (vacios) {
+        msgAlert("warning", "Domicilio", "Agregue los datos de domicilio");
+        return;
+    }
+
+    
+
+    const geocoder = window.google?.maps ? new google.maps.Geocoder() : null;
+
+    geocoder.geocode({ address: direccion }, function(results, status) {
+        if (status === "OK") {
+
+            const location = results[0].geometry.location;
+
+            map.setCenter(location);
+
+            if (!marker) {
+                marker = new google.maps.Marker({
+                    position: location,
+                    map: map,
+                    draggable: true,
+                    icon: {
+                        url: 'img/menu/location.gif',
+                        scaledSize: new google.maps.Size(45, 45),
+                        anchor: new google.maps.Point(22, 45)
+                    }
+                });
+            } else {
+                marker.setPosition(location);
+            }
+
+            // guardar coordenadas
+            $('#txtLatitud').val(location.lat());
+            $('#txtLongitud').val(location.lng());
+
+            // 🔥 VALIDACIÓN Y CAMBIO DE BOTÓN
+            if (location.lat() && location.lng()) {
+                const btn = $('#btnUbicarDireccion');
+
+                btn.removeClass('btn-default btn-danger')
+                   .addClass('btn-success');
+
+                btn.html('<i class="ri-check-line"></i> Dirección validada');
+                $('html, body').animate({
+                    scrollTop: $('#Mapa').offset().top
+                }, 100);
+            }
+
+        } else {
+            // ❌ si falla también puedes pintarlo en rojo
+            const btn = $('#btnUbicarDireccion');
+            btn.removeClass('btn-default btn-success')
+               .addClass('btn-danger');
+            btn.html('<i class="ri-close-line"></i> Comprobar Dirección ');
+            msgAlert("error", "Mensaje", "No se pudo localizar la dirección" ); //+ status
+        }
+    });
+}
+
+function verMapa(){
+  document.getElementById("Mapa").style.display = 'block';
+  document.getElementById("labelMapa").style.display = 'block';
+  document.getElementById("direcciones").style.display = 'none';
+}
+
+function registrarDomicilio(idu){
+var codigopostal = $('#txtCp').val();
+var calle = $('#txtCalle').val();
+var nexterior = $('#txtExterior').val();
+var municipio = $('#txtMunicipio').val();
+var estado = $('#txtEst').val();
+var pais = $('#txtPais').val();
+var calle1 = "";
+var calle2 = "";
+var colonia = $('#txtColonia').val();
+var ninterior = 0;
+var indicaciones  = $('#txtIndicaciones').val();
+var lat = $('#txtLatitud').val();
+var lon = $('#txtLongitud').val();
+var teld = "";
+if(nexterior == "SN"){nexterior = 0;}
+$.ajax({
+type: "GET",
+url: cn + "AgregarDomicilioAmah&CP=" + codigopostal 
++ "&Estado="+estado+"&Municipio="+municipio+"&Colonia="+colonia+"&Calle="+calle+"&ExteriorN="+nexterior+"&InteriorN="+ninterior+"&Calle1="+calle1+"&Calle2="
++calle2+"&Indicaciones="+indicaciones+"&id="+idu+"&Latitud="+lat+"&Longitud="+lon+"&TelD="+teld+"&Pais="+pais,
+success: function (result) {  
+//msgAlert("success", "Mensaje", "Registro agregado")
+  $('#txtCp').val('');
+  $('#txtCalle').val('');
+  $('#txtExterior').val('');
+  $('#txtMunicipio').val('');
+  $('#txtEst').val('');
+  $('#txtPais').val('');
+  $('#txtColonia').val('');
+  $('#txtIndicaciones').val('');
+  $('#txtLatitud').val('');
+  $('#txtLongitud').val('');
+},
+error: function (jqXmlHttpRequest, textStatus, errorThrown) {
+
+}
+});
+}
+
+document.getElementById('imgInp').addEventListener('change', function(event) {
+var file = event.target.files[0];
+if (file) {
+   var reader = new FileReader();
+   reader.onload = function(e) {
+       var img = document.getElementById('imgPreview');
+       img.src = e.target.result;
+       img.onload = function() {
+           console.log("Imagen cargada y lista para convertir a base64.");
+       };
+   };
+   reader.readAsDataURL(file);
+}
+});
+
+function getBase64Image(img) {
+var canvas = document.createElement("canvas");
+canvas.width = img.width;
+canvas.height = img.height;
+var ctx = canvas.getContext("2d");
+ctx.drawImage(img, 0, 0);
+var dataURL = canvas.toDataURL("image/png"); // Puedes especificar el formato de la imagen aquí
+return dataURL;
+}
+
+function InsertarPaciente() {
+    if(!serviciosPedido.length)return msgAlert("warning","Mensaje","Agrega un servicio al pedido.");
+
+    
+
+    var idPaciente = 0;
+    var imgElement = document.getElementById("imgPreview");
+    var img2 = imgElement.src.startsWith("data:image/") ? imgElement.src : "";
+    var jsonImg = '{' + 'Base64:' + '\"' + img2 + '\"}';
+    var nombre = $("#txtNombrePaciente").val().trim();
+    var apellidos = $("#txtApellidosPaciente").val().trim();
+    var email = $("#txtEmailPaciente").val().trim();
+    var tel = $("#txtTelefonoPaciente").val().trim();
+    var genero = $("#txtGeneroPaciente").val();
+    var peso = $("#txtPesoPaciente").val();
+    var cumple = $("#txtCumplePaciente").val();
+    var familiar = $("#txtFamResponsable").val();
+    var parentesco = $("#txtParentesco").val();
+    var contactofamiliar = $("#txtContactoFamiliar").val();
+    var asegurado = $("#txtAsegurado").val();
+    var tipopoliza = $("#txtPoliza").val();
+    var aseguradora = $("#txtAseguradora").val();
+
+    var notasyobservaciopnes = $("#txtObservaciones").val();
+    var regexCorreo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    var regexTelefono = /^[0-9]{10}$/;
+    if (nombre === "" || email === "" || tel === "") {
+        msgAlert("info", "Mensaje", "Agregue los datos solicitados");
+        return;
+    }
+    if (!regexCorreo.test(email)) {
+        msgAlert("warning", "Correo inválido", "Ingrese un correo correcto");
+        return;
+    }
+    if (!regexTelefono.test(tel)) {
+        msgAlert("warning", "Teléfono inválido", "Debe tener 10 dígitos");
+        return;
+    }
+    if (asegurado === "1") {
+        if (!tipopoliza || !aseguradora) {
+            msgAlert("warning", "Seguro incompleto", "Seleccione aseguradora y póliza");
+            return;
+        }
+    }
+    var idprov = localStorage.getItem("idprovsalud");
+    let diagnosticos = tagify.value.map(t => t.value);
+    $.ajax({
+        type: "post",
+        url: cn + "InsertarPacienteAdminV2",
+        contentType:"application/json; charset=utf-8",
+        data:JSON.stringify({Base64:img2,Diagnosticos:diagnosticos,Nom:nombre,Apellidos:apellidos,
+          Email:email,Tel:tel,Genero:genero,Peso:peso,Nacimiento:cumple,NombreFamiar:familiar,
+          Parentesco:parentesco,ContactoFamiliar:contactofamiliar,Pwd:tel,Asegurado:asegurado,
+          TipoPoliza:tipopoliza,Aseguradora:aseguradora,IdProveedor:idprov,NotasObservaciones:notasyobservaciopnes,
+          Rol:37,CategoriaEnf:0,Cargo:48,id:idPaciente||0}),
+        success: function (result) {
+  
+            //msgAlert("success", "Mensaje", "Paciente Agregado");
+            if($('#txtCp').val() != "" || $('#txtCalle').val() != "" || $('#txtEst').val() != ""){
+              registrarDomicilio(result);
+            }
+            guardarOrden(result);
+           
+        },
+        error: function (xhr) {
+            msgAlert("warning","Mensaje",xhr.status===409?"Ya existe una cuenta con ese correo. Selecciona la ficha existente.":"No se guardó la ficha. HTTP "+xhr.status);
+        }
+    });
+}
+
+function info(){
+var user = localStorage.getItem('usuario');
+$.ajax({
+type: "GET",
+url: cn + "Infouserapp&User=" + user,
+success: function (result) {
+  console.log(result);
+  result = result.split("<");
+  result = result[0];
+     var dato = result.split('|');
+     localStorage.setItem("idprovsalud", dato[37]);
+     setTimeout(function(){location.href="panelprincipal.html"} , 1000); 
+},
+error: function (jqXmlHttpRequest, textStatus, errorThrown) {   
+}
+});
+}
+
+
+let guardandoOrden=false;
+function guardarOrden(iduser){
+  if(guardandoOrden)return;
+  const existente=$("#txtTipoPaciente").val()==="1";
+  const id=existente ? $("#cboPaciente").val()?.split('|')[0] : iduser;
+  if(!Number.isInteger(Number(id)) || Number(id)<=0)return msgAlert("warning","Mensaje","Seleccione el paciente");
+  if(!serviciosPedido.length)return msgAlert("warning","Mensaje","Debe agregar al menos un servicio al pedido");
+  guardandoOrden=true;
+  $('#btnGuardarExistente').prop('disabled',true);
+  function fallo(texto){
+    guardandoOrden=false;
+    $('#btnGuardarExistente').prop('disabled',false);
+    msgAlert("warning","Mensaje",texto);
+  }
+  $.ajax({
+    type:"POST",url:cn+"InsertPedidoAdmin",dataType:"json",contentType:"application/json; charset=utf-8",
+    headers:{"X-Amelia":"Admin"},
+    data:JSON.stringify({IdCompra, id:Number(id), Articulos:JSON.stringify(serviciosPedido)}),
+    success:function(r){
+      if(r?.[0]?.IdCompra!==IdCompra || r[0].Resultado!=="OK")return fallo("No se confirmó el pedido. Revisa el panel antes de reintentar.");
+      msgAlert("success","Mensaje","Solicitud de Servicio Agregada");
+      setTimeout(()=>location.href="panelservicios.html",3000);
+    },
+    error:function(xhr){
+      fallo(({400:"Revisa los servicios y sus fechas.",401:"Sesión vencida. Vuelve a iniciar sesión.",403:"Verifica que el paciente pertenezca a tu proveedor.",409:"El folio ya existe. Revisa el panel de servicios."})[xhr.status]||"No se confirmó el guardado. Revisa el panel antes de reintentar. HTTP "+xhr.status);
+    }
+  });
+}
+
+function guardarTurnos(turnos, IdCompra) {
+    $.ajax({
+        type: "post",
+        url: cn + "GuardarTurnosServicio",
+        data: { idServicio: IdCompra,
+            turnos: JSON.stringify(turnos)},
+        success: function (result) {
+          console.log(result);
+        },
+        error: function (er) {
+            msgAlert("warning", "Mensaje", "Ocurrió un error, inténtalo de nuevo" + er);
+        }
+    });
+}
+
+function guardarDatos(){
+  var tipo = $("#txtTipoPaciente").val();
+   if(tipo == null){
+     msgAlert("warning", "Mensaje", "Seleccione el tipo de paciente");
+     return;
+  }
+
+  
+  if(tipo == "1"){
+    guardarOrden("");
+  }
+  if(tipo == "0"){
+    InsertarPaciente();
+  }
+}
+
+
+document.querySelectorAll('input[name="tipoFecha"]').forEach(radio => {
+
+radio.addEventListener('change', function () {
+
+    document.getElementById('divLibre').style.display = 'none';
+    document.getElementById('divRango').style.display = 'none';
+
+    if (this.value === 'libre') {
+        document.getElementById('divLibre').style.display = 'block';
+    }
+
+    if (this.value === 'rango') {
+        document.getElementById('divRango').style.display = 'block';
+    }
+
+    /*if (this.value === 'dias') {
+        document.getElementById('divDias').style.display = 'block';
+    }*/
+
+});
+
+});
+
+
+
+
+
+
+$("#btnCotizacion").on("click", async function () {
+
+    const { jsPDF } = window.jspdf;
+    const tabla = document.querySelector("#tblServiciosPedido");
+    //const total = $("#lblTotalPedido").val() || "0";
+    const total = ($("#lblTotalPedido").val() || "0").replace(/,/g, "");
+
+    const subtotal = ($("#lblSubtotal").val() || "0").replace(/,/g, "");
+    const totaldomicilio = ($("#lblDomicilio").val() || "0").replace(/,/g, "");
+    const totaliva = ($("#lblIva").val() || "0").replace(/,/g, "");
+
+    const subtotalFormateado = Number(subtotal).toLocaleString("es-MX", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+    const totaldomicilioFormateado = Number(totaldomicilio).toLocaleString("es-MX", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+    const totalivaFormateado = Number(totaliva).toLocaleString("es-MX", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+
+    const totalFormateado = Number(total).toLocaleString("es-MX", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+
+
+
+
+    const logoUrl = "/img/avatarp.png";
+    const logoFooter = "/img/footer7.png";
+    // ============================================================
+    // VALIDAR QUE EXISTAN SERVICIOS
+    // ============================================================
+    if (!tabla || tabla.querySelector("tbody").children.length === 0) {
+        Swal.fire({
+            icon: "warning",
+            title: "Sin servicios",
+            text: "No hay servicios agregados a la cotización."
+        });
+        return;
+    }
+    //============================================================
+    // ESCAPAR HTML
+    // ============================================================
+    function escaparHTML(texto) {
+        return String(texto)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+    }
+    // ============================================================
+    // ESPERAR IMAGEN
+    // ============================================================
+    function esperarImagen(url) {
+        return new Promise(function (resolve, reject) {
+            const img = new Image();
+            img.crossOrigin = "anonymous";
+            img.onload = function () {
+                resolve(img);
+            };
+            img.onerror = function () {
+                reject(new Error("No se pudo cargar la imagen: " + url));
+            };
+            img.src = url;
+        });
+    }
+    // ============================================================
+    // CONVERTIR IMAGEN A DATA URL
+    // ============================================================
+    async function imagenADataURL(url) {
+        const img = await esperarImagen(url);
+        const canvasImg = document.createElement("canvas");
+        canvasImg.width = img.naturalWidth;
+        canvasImg.height = img.naturalHeight;
+        const ctx = canvasImg.getContext("2d");
+        ctx.drawImage(
+            img,
+            0,
+            0,
+            img.naturalWidth,
+            img.naturalHeight
+        );
+        return canvasImg.toDataURL("image/png");
+    }
+    // ============================================================
+    // FECHA
+    // ============================================================
+    const fecha = new Date().toLocaleDateString("es-MX", {
+        day: "2-digit",
+        month: "long",
+        year: "numeric"
+    });
+    // ============================================================
+    // CONTENEDOR TEMPORAL
+    // ============================================================
+    const cotizacion = document.createElement("div");
+    Object.assign(cotizacion.style, {
+        position: "absolute",
+        left: "-100000px",
+        top: "0",
+        width: "794px",
+        boxSizing: "border-box",
+        background: "#ffffff",
+        /*
+         * IMPORTANTE:
+         * Dejamos espacio inferior para que el contenido
+         * no quede pegado al final.
+         *
+         * El footer NO estará dentro de este HTML.
+         * El footer será agregado directamente por jsPDF.
+         */
+        padding: "5px 18px 18px",
+        fontFamily: "Arial, sans-serif",
+        color: "#222222",
+        fontSize: "13px"
+    });
+    // ============================================================
+    // CONSTRUIR FILAS
+    // ============================================================
+    let filasHTML = "";
+    tabla.querySelectorAll("tbody tr").forEach(function (fila) {
+        const celdas = fila.querySelectorAll("td");
+        if (celdas.length < 4) {
+            return;
+        }
+        const servicio = escaparHTML(
+            celdas[0].innerText.trim()
+        );
+        const proveedor = escaparHTML(
+            celdas[1].innerText.trim()
+        );
+        const precio = escaparHTML(
+            celdas[2].innerText.trim()
+        );
+        const fechas = escaparHTML(
+            celdas[3].innerText.trim()
+        );
+        filasHTML += `
+            <tr>
+                <td class="celda">
+                    ${servicio}
+                </td>
+                <td class="celda">
+                    ${proveedor}
+                </td>
+                <td class="celda precio">
+                    ${precio}
+                </td>
+            </tr>
+        `;
+    });
+     // ============================================================
+    // GENERAR IDENTIFICADOR DE COTIZACIÓN
+    // ============================================================
+    const cotizacionUUID = crypto.randomUUID();
+    const folioCotizacion = String(
+        Math.floor(10000000 + Math.random() * 90000000)
+    );
+    
+    // ============================================================
+    // HTML DE LA COTIZACIÓN
+    // ============================================================
+    cotizacion.innerHTML = `
+        <style>
+            .encabezado {
+                width: 100%;
+                display: table;
+                table-layout: fixed;
+                margin-bottom: 10px;
+            }
+            .encabezado-col {
+                display: table-cell;
+                vertical-align: middle;
+            }
+            .logo-col {
+                width: 33%;
+                text-align: left;
+            }
+            .titulo-col {
+                width: 34%;
+                text-align: center;
+                color: #0d2d5a;
+            }
+            .fecha-col {
+                width: 33%;
+                text-align: right;
+                font-size: 13px;
+                color: #444;
+            }
+            .logo {
+                width: 120px;
+                object-fit: contain;
+                display: block;
+            }
+            .titulo-col strong {
+                display: block;
+                font-size: 21px;
+                line-height: 1.2;
+            }
+            .titulo-col span {
+                display: block;
+                margin-top: 4px;
+                font-size: 14px;
+                color: #555;
+            }
+            .linea {
+                height: 5px;
+                background: #0d2d5a;
+                border-bottom: 3px solid #12ae9e;
+                margin: 8px 0 18px;
+            }
+            .fecha {
+                text-align: right;
+                font-size: 14px;
+                font-weight: bold;
+                margin: 10px 0 5px;
+            }
+            .destinatario {
+                text-align: center;
+                line-height: 1.5;
+                margin-bottom: 22px;
+            }
+            .destinatario strong {
+                font-size: 14px;
+            }
+            .introduccion {
+                line-height: 1.5;
+                margin: 15px 0;
+                text-align: justify;
+            }
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                table-layout: fixed;
+                font-size: 12px;
+            }
+            th {
+                background: #0d2d5a;
+                color: #ffffff;
+                padding: 10px 7px;
+                border: 1px solid #0d2d5a;
+                text-align: left;
+            }
+            .celda {
+                padding: 8px 7px;
+                border: 1px solid #bfc6ce;
+                vertical-align: top;
+                overflow-wrap: anywhere;
+            }
+            .precio {
+                text-align: right;
+                white-space: nowrap;
+            }
+            .total {
+                margin-top: 22px;
+                text-align: right;      
+                color: #0d2d5a;
+                border-top: 2px solid #12ae9e;
+                padding-top: 12px;
+            }
+            .condiciones {
+                margin-top: 28px;
+                line-height: 1.6;
+                font-size: 12px;
+            }
+            .firma {
+                text-align: center;
+                margin-top: 30px;
+                line-height: 1.5;
+            }
+        </style>
+        <!-- ================================================= -->
+        <!-- ENCABEZADO -->
+        <!-- ================================================= -->
+        <div class="encabezado">
+            <div class="encabezado-col logo-col">
+                <img
+                    class="logo"
+                    src="${logoUrl}"
+                    crossorigin="anonymous"
+                />
+                <span><b>Homeli Lab</b></span>
+            </div>
+            <div class="encabezado-col titulo-col">
+                <strong>COTIZACIÓN</strong>
+            </div>
+            <div class="encabezado-col fecha-col" style="position: relative; top: 30px;">
+                <svg
+                    id="barcodeCotizacion"
+                    class="barcode">
+                </svg>
+                <div class="folio">
+                    Folio: <strong>${folioCotizacion}</strong>
+                </div>
+                <div class="fecha">
+                    ${escaparHTML(fecha)}
+                </div>
+            </div>
+        </div>
+        <!-- ================================================= -->
+        <!-- LÍNEA -->
+        <!-- ================================================= -->
+        <div class="linea"></div>
+        <!-- ================================================= -->
+        <!-- INTRODUCCIÓN -->
+        <!-- ================================================= -->
+        <div class="introduccion">
+            Por medio del presente, ponemos a su consideración la
+            siguiente cotización de servicios solicitados.
+        </div>
+        <!-- ================================================= -->
+        <!-- TABLA -->
+        <!-- ================================================= -->
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 10%;">
+                        Folio
+                    </th>
+                    <th style="width: 75%;">
+                        Servicio
+                    </th>
+                    <th style="width: 15%; text-align:right;">
+                        Precio
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                ${filasHTML}
+            </tbody>
+        </table>
+        <!-- ================================================= -->
+        <!-- TOTAL -->
+        <!-- ================================================= -->
+        <div class="total">
+    SubTotal: $${escaparHTML(subtotalFormateado)}<br>
+    Domicilio: $${escaparHTML(totaldomicilioFormateado)}<br>
+    IVA: $${escaparHTML(totalivaFormateado)}<br>
+    <strong>TOTAL: $${escaparHTML(totalFormateado)}</strong>
+</div>
+        <!-- ================================================= -->
+        <!-- CONDICIONES -->
+        <!-- ================================================= -->
+       <!-- <div class="condiciones">
+            <strong>
+                Condiciones de la cotización
+            </strong>
+            <br>
+            • Los precios corresponden a los servicios indicados.
+            <br>
+            • La prestación de los servicios está sujeta a disponibilidad
+            y confirmación.
+            <br>
+            • La cotización se emite con base en la información registrada
+            en la solicitud.
+        </div>-->
+        <!-- ================================================= -->
+        <!-- FIRMA -->
+        <!-- ================================================= -->
+        <!-- <div class="firma">
+            Atentamente,
+            <br>
+            <strong>
+                Homeli
+            </strong>
+            <br>
+            Servicios de salud y atención en el hogar
+        </div>   -->
+    `;
+    // ============================================================
+    // GENERAR CÓDIGO DE BARRAS
+    // ============================================================
+    const barcode = cotizacion.querySelector("#barcodeCotizacion");
+    if (barcode && typeof JsBarcode !== "undefined") {
+        JsBarcode(
+            barcode,
+            folioCotizacion,
+            {
+                format: "CODE128",
+                width: 1.5,
+                height: 38,
+                displayValue: false,
+                margin: 0
+            }
+        );
+    }
+    // ============================================================
+    // AGREGAR AL DOM
+    // ============================================================
+    document.body.appendChild(cotizacion);
+    try {
+        // ========================================================
+        // CARGAR LOGO DEL ENCABEZADO
+        // ========================================================
+        const logo = cotizacion.querySelector(".logo");
+        if (logo) {
+            await new Promise(function (resolve) {
+                if (
+                    logo.complete &&
+                    logo.naturalWidth > 0
+                ) {
+                    resolve();
+                    return;
+                }
+                logo.onload = resolve;
+                logo.onerror = resolve;
+            });
+        }
+        // ========================================================
+        // CARGAR FOOTER
+        // ========================================================
+        /*
+         * Lo convertimos a DataURL antes de enviarlo a jsPDF.
+         * Así evitamos problemas con addImage() y la URL remota.
+         */
+        const footerData = await imagenADataURL(
+            logoFooter
+        );
+        // ========================================================
+        // GENERAR CANVAS DEL CONTENIDO
+        // ========================================================
+        const canvas = await html2canvas(
+            cotizacion,
+            {
+                scale: 2,
+                useCORS: true,
+                allowTaint: false,
+                backgroundColor: "#ffffff"
+            }
+        );
+        const imgData = canvas.toDataURL(
+            "image/png"
+        );
+        // ========================================================
+        // CREAR PDF
+        // ========================================================
+        const pdf = new jsPDF({
+            orientation: "portrait",
+            unit: "mm",
+            format: "a4"
+        });
+        const pageWidth =
+            pdf.internal.pageSize.getWidth();
+        const pageHeight =
+            pdf.internal.pageSize.getHeight();
+        // ========================================================
+        // CONFIGURACIÓN DE PÁGINA
+        // ========================================================
+
+        // ========================================================
+        // CONFIGURACIÓN DE PÁGINA
+        // ========================================================
+
+        const margin = 8;
+
+        // Altura del footer en mm
+        const footerHeight = 75;
+
+        // Espacio inferior entre contenido y footer
+        const espacioInferior = 5;
+
+        // ========================================================
+        // DIMENSIONES DEL CONTENIDO
+        // ========================================================
+
+        const imgWidth =
+            pageWidth - (margin * 2);
+
+        const imgHeight =
+            canvas.height *
+            imgWidth /
+            canvas.width;
+
+        // ========================================================
+        // ÁREA REAL DISPONIBLE POR PÁGINA
+        // ========================================================
+        //
+        // El contenido empieza en:
+        //
+        //     margin = 10 mm
+        //
+        // El footer empieza en:
+        //
+        //     pageHeight - footerHeight
+        //
+        // Dejamos además 5 mm de separación
+        // antes del footer.
+        //
+
+        const contentHeight =
+            pageHeight
+            - margin
+            - footerHeight
+            - espacioInferior;
+
+        // ========================================================
+        // RELACIÓN PIXELES / MM
+        // ========================================================
+
+        const pxPorMm =
+            canvas.height / imgHeight;
+
+        // ========================================================
+        // ALTURA DE CADA FRAGMENTO EN PIXELES
+        // ========================================================
+
+        const altoFragmentoPx =
+            Math.floor(
+                contentHeight * pxPorMm
+            );
+
+        // ========================================================
+        // NÚMERO DE PÁGINAS
+        // ========================================================
+
+        const paginas =
+            Math.max(
+                1,
+                Math.ceil(
+                    canvas.height /
+                    altoFragmentoPx
+                )
+            );
+
+        // ========================================================
+        // GENERAR CADA PÁGINA
+        // ========================================================
+
+        for (
+            let pagina = 0;
+            pagina < paginas;
+            pagina++
+        ) {
+
+            // ----------------------------------------------------
+            // NUEVA PÁGINA
+            // ----------------------------------------------------
+
+            if (pagina > 0) {
+                pdf.addPage();
+            }
+
+            // ----------------------------------------------------
+            // POSICIÓN VERTICAL DENTRO DEL CANVAS ORIGINAL
+            // ----------------------------------------------------
+
+            const inicioY =
+                pagina * altoFragmentoPx;
+
+            // ----------------------------------------------------
+            // ALTURA DEL FRAGMENTO ACTUAL
+            // ----------------------------------------------------
+
+            const altoActualPx =
+                Math.min(
+                    altoFragmentoPx,
+                    canvas.height - inicioY
+                );
+
+            // ----------------------------------------------------
+            // CREAR CANVAS PARA ESTA PÁGINA
+            // ----------------------------------------------------
+
+            const canvasPagina =
+                document.createElement("canvas");
+
+            canvasPagina.width =
+                canvas.width;
+
+            canvasPagina.height =
+                altoActualPx;
+
+            const ctxPagina =
+                canvasPagina.getContext("2d");
+
+            // Fondo blanco
+
+            ctxPagina.fillStyle =
+                "#ffffff";
+
+            ctxPagina.fillRect(
+                0,
+                0,
+                canvasPagina.width,
+                canvasPagina.height
+            );
+            // ----------------------------------------------------
+            // COPIAR SOLAMENTE LA PARTE
+            // CORRESPONDIENTE A ESTA PÁGINA
+            // ----------------------------------------------------
+            ctxPagina.drawImage(
+                canvas,
+                // Fuente
+                0,
+                inicioY,
+                canvas.width,
+                altoActualPx,
+                // Destino
+                0,
+                0,
+                canvasPagina.width,
+                altoActualPx
+            );
+            // ----------------------------------------------------
+            // CONVERTIR FRAGMENTO A IMAGEN
+            // ----------------------------------------------------
+            const paginaData =
+                canvasPagina.toDataURL(
+                    "image/png"
+                );
+            // ----------------------------------------------------
+            // ALTURA REAL DE ESTE FRAGMENTO EN MM
+            // ----------------------------------------------------
+            const alturaPaginaMm =
+                altoActualPx / pxPorMm;
+            // ----------------------------------------------------
+            // AGREGAR CONTENIDO
+            //
+            // TODAS LAS PÁGINAS COMIENZAN
+            // EXACTAMENTE EN EL MISMO MARGEN
+            // ----------------------------------------------------
+            pdf.addImage(
+                paginaData,
+                "PNG",
+                margin,
+                margin,
+                imgWidth,
+                alturaPaginaMm
+            );
+            // ====================================================
+            // FOOTER
+            // ====================================================
+            const footerY =
+                pageHeight - footerHeight;
+            pdf.addImage(
+                footerData,
+                "PNG",
+                0,
+                footerY,
+                pageWidth,
+                footerHeight
+            );
+        }
+      
+        // ========================================================
+        // IMPRIMIR
+        // ========================================================
+        pdf.autoPrint();
+        // ========================================================
+        // ABRIR PDF
+        // ========================================================
+        window.open(
+            pdf.output("bloburl"),
+            "_blank"
+        );
+
+
+
+        
+
+
+        
+        // ============================================================
+        // ENVIAR COTIZACIÓN AL BOT DE HOMELI LAB
+        // ============================================================
+
+        const solicitudIdBot = String(
+            $("#txtSolicitudId").val() || ""
+        ).trim();
+
+        const telefonoBot = String(
+            $("#txtTelefonoPaciente").val() || ""
+        ).trim();
+
+        const claveBot = String(
+            $("#txtClaveBotLocal").val() || ""
+        ).trim();
+
+        // Permitir seguir generando el PDF sin enviarlo al bot
+        // cuando los tres campos estén vacíos.
+        const camposBot = [
+            solicitudIdBot,
+            telefonoBot,
+            claveBot
+        ];
+
+        const algunCampoBotCapturado = false; // El bot local no se ejecuta en GitHub Pages.
+
+        if (algunCampoBotCapturado) {
+
+            if (camposBot.some(valor => !valor)) {
+
+                Swal.fire({
+                    icon: "warning",
+                    title: "Faltan datos para enviar la cotización",
+                    text: "El PDF se generó, pero no se envió al bot. Completa el ID de solicitud, el teléfono y la clave de conexión."
+                });
+
+            } else {
+
+                try {
+
+                    // Convertir importes a números sin separadores de miles.
+                    function convertirImporteBot(valor) {
+                        const limpio = String(valor ?? "0")
+                            .replace(/,/g, "")
+                            .replace(/[$\s]/g, "");
+
+                        const numero = Number(limpio);
+
+                        if (!Number.isFinite(numero) || numero < 0) {
+                            throw new Error(
+                                "Uno de los importes de la cotización no es válido."
+                            );
+                        }
+
+                        return numero;
+                    }
+
+                    // Obtener los servicios y precios de la tabla original.
+                    const detallesBot = [];
+
+                    tabla.querySelectorAll("tbody tr").forEach(function (fila) {
+
+                        const celdas = fila.querySelectorAll("td");
+
+                        if (celdas.length < 4) {
+                            return;
+                        }
+
+                        const nombre = String(
+                            celdas[0].innerText || ""
+                        ).replace(/\s+/g, " ").trim();
+
+                        const precioTexto = String(
+                            celdas[2].innerText || ""
+                        ).replace(/,/g, "").trim();
+
+                        const precio = Number(
+                            precioTexto.replace(/[^\d.-]/g, "")
+                        );
+
+                        if (!nombre || !Number.isFinite(precio) || precio < 0) {
+                            throw new Error(
+                                "Hay un servicio sin nombre o con precio inválido: " +
+                                (nombre || "Servicio sin identificar")
+                            );
+                        }
+
+                        detallesBot.push({
+                            NomAnalisis: nombre,
+                            Precio: precio
+                        });
+
+                    });
+
+                    if (detallesBot.length === 0) {
+                        throw new Error(
+                            "No se encontraron servicios válidos para enviar."
+                        );
+                    }
+
+                    // Construir el JSON que espera el endpoint local.
+                    const datosCotizacionBot = {
+                        solicitudId: solicitudIdBot,
+                        telefono: telefonoBot,
+                        cotizacion: {
+                            detalles: detallesBot,
+                            subtotal: convertirImporteBot(subtotal),
+                            domicilio: convertirImporteBot(totaldomicilio),
+                            iva: convertirImporteBot(totaliva),
+                            total: convertirImporteBot(total)
+                        }
+                    };
+
+                    // Enviar la cotización al bot que corre en esta PC.
+                    const respuestaHttp = await fetch(
+                        "/integracion-no-configurada",
+                        {
+                            method: "POST",
+                            mode: "cors",
+                            targetAddressSpace: "loopback",
+                            headers: {
+                                "Content-Type": "application/json",
+                                "x-api-key": claveBot
+                            },
+                            body: JSON.stringify(datosCotizacionBot)
+                        }
+                    );
+
+                    const resultadoBot = await respuestaHttp.json();
+
+                    if (!respuestaHttp.ok || resultadoBot.ok !== true) {
+                        throw new Error(
+                            resultadoBot.error ||
+                            "El endpoint rechazó la cotización."
+                        );
+                    }
+
+                    console.log(
+                        "✅ Cotización autorizada y enviada por el bot.",
+                        {
+                            solicitudId: solicitudIdBot,
+                            detalles: detallesBot.length,
+                            total: datosCotizacionBot.cotizacion.total
+                        }
+                    );
+
+                    Swal.fire({
+                        icon: "success",
+                        title: "Cotización enviada",
+                        text: "El bot confirmó el envío de la cotización al chat del paciente."
+                    });
+
+                } catch (errorBot) {
+
+                    console.error(
+                        "❌ Error enviando cotización al bot:",
+                        errorBot.message || errorBot
+                    );
+
+                    Swal.fire({
+                        icon: "warning",
+                        title: "PDF generado, envío pendiente",
+                        text: "El PDF se generó, pero no se pudo completar el envío al bot. Revisa que el bot esté conectado, que el ID y teléfono sean correctos y que Chrome permita el acceso local. Detalle: " +
+                            (errorBot.message || "Error de conexión")
+                    });
+
+                }
+            }
+        }
+
+
+
+
+
+    }
+    catch (error) {
+        console.error(
+            "Error generando cotización:",
+            error
+        );
+        Swal.fire({
+            icon: "error",
+            title: "Error",
+            text: "No fue posible generar la cotización. Verifica que los logotipos sean accesibles y que html2canvas y jsPDF estén cargados."
+        });
+    }
+    finally {
+        // ========================================================
+        // ELIMINAR CONTENEDOR TEMPORAL
+        // ========================================================
+        cotizacion.remove();
+    }
+});
+
+
+
+
+</script>
+  
+<script>
+(function(){
+ const idioma={
+  firstDayOfWeek:1,rangeSeparator:' a ',
+  weekdays:{shorthand:'Dom Lun Mar Mié Jue Vie Sáb'.split(' '),longhand:'Domingo Lunes Martes Miércoles Jueves Viernes Sábado'.split(' ')},
+  months:{shorthand:'Ene Feb Mar Abr May Jun Jul Ago Sep Oct Nov Dic'.split(' '),longhand:'Enero Febrero Marzo Abril Mayo Junio Julio Agosto Septiembre Octubre Noviembre Diciembre'.split(' ')}
+ };
+      // FECHAS ESPECÍFICAS
+      flatpickr("#flatpickr-multi", {
+            inline: true,
+            locale: idioma,
+            mode: "multiple",
+            dateFormat: "Y-m-d",
+            minDate: "today",
+            onChange: function(selectedDates, dateStr) {
+                document.getElementById("fechasLibres").value = dateStr;
+            }
+      });
+
+      // RANGO
+      flatpickr("#flatpickr-range", {
+        inline: true,
+        locale: idioma,
+        mode: "range",
+        dateFormat: "Y-m-d",
+        minDate: "today",
+        onChange: function(selectedDates, dateStr) {
+            document.getElementById("fechasRango").value = "";
+            if (selectedDates.length === 2) {
+                var fechaInicio = flatpickr.formatDate(selectedDates[0],"Y-m-d");
+                var fechaFin = flatpickr.formatDate(selectedDates[1],"Y-m-d");
+                document.getElementById("fechasRango").value =
+                    fechaInicio + "," + fechaFin;
+            }
+        }
+      });
+})();
+</script>
+</body>
+
+</html>
+
+
