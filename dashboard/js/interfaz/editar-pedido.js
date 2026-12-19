@@ -54,6 +54,7 @@ async function editarPedido(locale) {
       select.replaceChildren(new Option('Agregar servicio al pedido…',''));
       for(const s of p.catalogo) if(!lines.some(x=>x.producto===s.producto))
         select.add(new Option(s.nombre+' · '+money(s.total),s.producto));
+      if (!read) $(select).val('').trigger('change.select2');
       total=p.total-p.servicios.reduce((n,s)=>n+s.total,0);
       for(const s of lines){
         total+=price(s);
@@ -113,12 +114,12 @@ async function editarPedido(locale) {
       }
       current.tipo='rango';choose(current);
     };
-    by('nuevoServicio').onchange=e=>{
+    $('#nuevoServicio').on('change.pedido', e=>{
       const c=p.catalogo.find(x=>x.producto===Number(e.target.value));
       if(!c)return;
       const s=init(p.servicios.find(x=>x.producto===c.producto)||{...c,fechas:[],definiciones:[]});
       lines.push(s);choose(s);
-    };
+    });
     save.onclick=async()=>{
       if(read||save.disabled)return;
       let freed=0,added=0,undefinedDays=0;
@@ -139,5 +140,15 @@ async function editarPedido(locale) {
       }catch(e){aviso(e.message);section.inert=false;render();header.scrollIntoView();}
     };
     choose(current);
+    if (!read && $.fn.select2) {
+      $('#nuevoServicio').select2({
+        placeholder: 'Agregar servicio al pedido…',
+        width: '100%',
+        minimumResultsForSearch: 0,
+        language: { noResults: () => 'No se encontraron servicios' }
+      }).on('select2:open', () => {
+        document.querySelector('.select2-container--open .select2-search__field')?.focus();
+      });
+    }
   } catch(e){by('tituloPedido').textContent='Detalle del pedido';aviso(e.message);}
 }
