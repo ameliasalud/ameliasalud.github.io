@@ -3,6 +3,8 @@
 <html lang="en" class="light-style layout-navbar-fixed layout-compact layout-menu-fixed layout-menu-collapsed" dir="ltr" data-theme="theme-bordered" data-assets-path="js/" data-template="vertical-menu-template-bordered" data-style="light">
 
   <head>
+<style>.cargando-edicion .content-wrapper { visibility:hidden }</style>
+<script>if(new URLSearchParams(location.search).get('modo')==='editar') document.documentElement.classList.add('cargando-edicion');</script>
 <script src="/dashboard/js/interfaz/cn.js?v=sandbox2"></script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
@@ -1428,6 +1430,7 @@
 <script src="/dashboard/js/select2.min.js"></script>
 <script src="dashboard/js/vue.js"></script>
 <script src="/js/flatpickr.min.js"></script>
+<script src="dashboard/js/interfaz/editar-pedido.js?v=1"></script>
 
 <script src="js/tagify.js"></script>
 
@@ -1444,7 +1447,9 @@
  
   <script>
 
+    const modoEdicion = new URLSearchParams(location.search).get('modo') === 'editar';
     $(document).ready(function () {
+    if(modoEdicion) return;
 
     var idprovsalud = localStorage.getItem("idprovsalud");
 
@@ -1668,6 +1673,7 @@ function eliminarServicio(index) {
 
 let tagify; // 🔥 GLOBAL
     document.addEventListener("DOMContentLoaded", function () {
+       if(modoEdicion) return;
 
        const params = new URLSearchParams(window.location.search);
 
@@ -2576,6 +2582,7 @@ function guardarDatos(){
 
 document.querySelectorAll('input[name="tipoFecha"]').forEach(radio => {
 
+if(modoEdicion) return;
 radio.addEventListener('change', function () {
 
     document.getElementById('divLibre').style.display = 'none';
@@ -3477,6 +3484,7 @@ $("#btnCotizacion").on("click", async function () {
   months:{shorthand:'Ene Feb Mar Abr May Jun Jul Ago Sep Oct Nov Dic'.split(' '),longhand:'Enero Febrero Marzo Abril Mayo Junio Julio Agosto Septiembre Octubre Noviembre Diciembre'.split(' ')}
  };
       // FECHAS ESPECÍFICAS
+      if(modoEdicion) return editarPedido(idioma);
       flatpickr("#flatpickr-multi", {
             inline: true,
             locale: idioma,

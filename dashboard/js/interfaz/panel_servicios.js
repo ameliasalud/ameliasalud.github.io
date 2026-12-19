@@ -1366,7 +1366,7 @@ function listarServiciosAdmin() {
 
 
 
-                                            <b>${escaparHTML(info.Nombre)}</b>
+                                            <b>${escaparHTML(nombreProgramado(info))}</b>
 
 
 
@@ -1548,7 +1548,7 @@ function listarServiciosAdmin() {
 
                                                 ${iconoServicio}
 
-                                                <b>${escaparHTML(info.Nombre)}</b>
+                                                <b>${escaparHTML(nombreProgramado(info))}</b>
 
 
 
@@ -3311,121 +3311,11 @@ function generarFechas(inicio, fin) {
 }
 
 function ajustesDeServicio(data) {
+    const id = data?.dataset?.id || String(data || '').split('|')[0];
+    if (id) location.href = 'addServicioSolicitado.html?modo=editar&id=' + encodeURIComponent(id);
+}
 
-    // Admite tanto el nuevo botón (elemento HTML) como el formato
-    // de texto separado por | utilizado por versiones anteriores.
-    let datos;
-
-    if (data && typeof data === "object" && data.dataset) {
-        datos = [
-            data.dataset.id || "",
-            data.dataset.inicio || "",
-            data.dataset.fin || "",
-            data.dataset.paciente || "",
-            data.dataset.idcliente || "",
-            data.dataset.telefono || "",
-            data.dataset.email || "",
-            data.dataset.fechas || ""
-        ];
-    } else {
-        datos = String(data || "").split("|");
-    }
-
-    const [
-        idPedido,
-        fechaInicioOriginal,
-        fechaFinOriginal,
-        paciente,
-        idCliente,
-        telefono,
-        email
-    ] = datos;
-
-    const fechasOriginales = datos[7] || "";
-
-    const elemento = id => document.getElementById(id);
-    const modalElemento = elemento("modalAjustesServicios");
-
-    if (!modalElemento) {
-        console.error("No se encontró el modal #modalAjustesServicios.");
-        return;
-    }
-
-    elemento("txtIdPedidoAjustes").value = String(idPedido || "").toUpperCase();
-    elemento("lblPacienteAjustes").innerText = String(paciente || "").toUpperCase();
-    elemento("lblIdPacienteAjustes").innerText = "ID de cliente: " + (idCliente || "");
-    elemento("lblTelefonoClienteAjustes").innerText = telefono || "";
-    elemento("lblEmailClienteAjustes").innerText = email || "";
-
-    // Acepta fechas dd/MM/yyyy o yyyy-MM-dd.
-    const normalizarFecha = fecha => {
-        if (!fecha) return "";
-        const valor = String(fecha).trim();
-        if (/^\d{4}-\d{2}-\d{2}$/.test(valor)) return valor;
-        const partes = valor.split("/");
-        if (partes.length === 3) {
-            return `${partes[2]}-${partes[1].padStart(2, "0")}-${partes[0].padStart(2, "0")}`;
-        }
-        return valor;
-    };
-
-    const fechaInicio = normalizarFecha(fechaInicioOriginal);
-    const fechaFin = normalizarFecha(fechaFinOriginal);
-
-    if (!fechaInicio || !fechaFin) {
-        console.error("No se recibieron las fechas del servicio para abrir sus ajustes.");
-        return;
-    }
-
-    const fechasServicio = generarFechas(fechaInicio, fechaFin);
-
-    // Si el servicio no trae Fechas, se muestran todas las fechas del periodo.
-    const arregloFechasLibres = fechasOriginales
-        ? fechasOriginales.split(",").map(f => normalizarFecha(f.trim())).filter(Boolean)
-        : fechasServicio.slice();
-
-    const fechasBloqueadas = obtenerFechasPasadas(arregloFechasLibres);
-
-    bootstrap.Modal.getOrCreateInstance(modalElemento).show();
-
-    setTimeout(function () {
-        const inputMulti = document.querySelector("#flatpickr-multi");
-        const inputRango = document.querySelector("#flatpickr-range");
-        const campoFechasLibres = elemento("fechasLibres");
-        const campoFechasRango = elemento("fechasRango");
-
-        if (!inputMulti || !inputRango || !campoFechasLibres || !campoFechasRango) {
-            console.error("Faltan elementos del calendario de ajustes en el HTML.");
-            return;
-        }
-
-        if (inputMulti._flatpickr) inputMulti._flatpickr.destroy();
-        if (inputRango._flatpickr) inputRango._flatpickr.destroy();
-
-        flatpickr("#flatpickr-multi", {
-            inline: true,
-            locale: "es",
-            mode: "multiple",
-            dateFormat: "Y-m-d",
-            defaultDate: arregloFechasLibres,
-            disable: fechasBloqueadas,
-            onChange: function (selectedDates, dateStr) {
-                campoFechasLibres.value = dateStr;
-            }
-        });
-
-        flatpickr("#flatpickr-range", {
-            inline: true,
-            locale: "es",
-            mode: "range",
-            dateFormat: "Y-m-d",
-            defaultDate: [fechaInicio, fechaFin],
-            onChange: function (selectedDates, dateStr) {
-                campoFechasRango.value = dateStr;
-            }
-        });
-
-        campoFechasLibres.value = arregloFechasLibres.join(",");
-        campoFechasRango.value = fechaInicio + " to " + fechaFin;
-    }, 300);
+function nombreProgramado(info) {
+    const dias = new Set(String(info.Fechas || '').match(/\d{4}-\d{2}-\d{2}/g)).size;
+    return dias ? String(info.Nombre || '').replace(/\d+\s+d[ií]as?\s*$/i, dias + (dias === 1 ? ' día' : ' días')) : info.Nombre;
 }
