@@ -19,6 +19,13 @@ async function editarPedido(locale) {
   }
   try {
     const p = await api();
+    p.catalogo ??= [];
+    p.servicios ??= [];
+    for (const servicio of p.servicios) {
+      servicio.fechas ??= [];
+      servicio.definiciones ??= [];
+      for (const fecha of servicio.fechas) fecha.turnos ??= [];
+    }
     const read = p.soloLectura;
     by('tituloPedido').textContent = (read?'Consulta':'Editar pedido')+' · '+id;
     by('pacientePedido').textContent = [p.paciente,p.proveedor,read?'Solo lectura':'Las fechas vencidas o con actividad están protegidas. Al cambiar los días se prorratea el importe contratado.'].filter(Boolean).join(' · ');
@@ -74,7 +81,9 @@ async function editarPedido(locale) {
           chip.title=shifts.map(t=>t.turno+' '+t.estatus).join(', ') || (locked?'Protegida':'Quitar fecha');
         }
         if(!read && !s.locked.length && lines.length>1)
-          element(box,'button','btn btn-sm btn-link text-danger','Quitar servicio',()=>{lines.splice(lines.indexOf(s),1);choose(lines[0]);});
+          element(box,'button','btn btn-sm btn-link text-danger','Quitar servicio',async()=>{
+            if(!await confirmarAmelia('¿Quitar '+s.nombre+' del pedido? Los cambios se aplicarán al guardar.'))return;
+            lines.splice(lines.indexOf(s),1);choose(lines[0]);});
       }
       by('importePedido').textContent='Total '+money(total);
       save.disabled=incomplete || !lines.length || lines.some(s=>!s.dates.length) || original===JSON.stringify(payload());
@@ -106,10 +115,10 @@ async function editarPedido(locale) {
       render();
     }
     by('tipoLibre').onchange=()=>{current.tipo='libre';choose(current);};
-    by('tipoRango').onchange=()=>{
+    by('tipoRango').onchange=async()=>{
       if(current.dates.length && !continuous(current.dates)){
         const days=interval(current.dates[0],current.dates.at(-1));
-        if(days.some(d=>d<p.hoy&&!current.dates.includes(d))||!confirm('¿Incluir todos los días intermedios?')){choose(current);return;}
+        if(days.some(d=>d<p.hoy&&!current.dates.includes(d))||!await confirmarAmelia('¿Incluir todos los días intermedios?')){choose(current);return;}
         current.dates=days;
       }
       current.tipo='rango';choose(current);
@@ -131,13 +140,14 @@ async function editarPedido(locale) {
         added+=s.definiciones.length;
         if(!s.definiciones.length)undefinedDays++;
       }
-      if(!confirm(['Asignaciones que se liberan: '+freed,'Turnos nuevos sin asignar: '+added,'Fechas por definir turnos: '+undefinedDays,'Total anterior: '+money(p.total),'Nuevo total: '+money(total),'¿Guardar los cambios?'].join('\n')))return;
+      if(!await confirmarAmelia(['Asignaciones que se liberan: '+freed,'Turnos nuevos sin asignar: '+added,'Fechas por definir turnos: '+undefinedDays,'Total anterior: '+money(p.total),'Nuevo total: '+money(total),'¿Guardar los cambios?'].join('\n')))return;
       save.disabled=true;section.inert=true;
       try{
         const result=await api({id,version:p.version,servicios:payload()});
         if(!result.ok)throw Error('Recarga para verificar el pedido.');
+        await msgAlert('success','Mensaje','Pedido actualizado correctamente.');
         location.href='panelservicios.html';
-      }catch(e){aviso(e.message);section.inert=false;render();header.scrollIntoView();}
+      }catch(e){msgAlert('danger','Mensaje',e.message);section.inert=false;render();header.scrollIntoView();}
     };
     choose(current);
     if (!read && $.fn.select2) {
@@ -150,5 +160,5 @@ async function editarPedido(locale) {
         document.querySelector('.select2-container--open .select2-search__field')?.focus();
       });
     }
-  } catch(e){by('tituloPedido').textContent='Detalle del pedido';aviso(e.message);}
+  } catch(e){by('tituloPedido').textContent='Detalle del pedido';aviso(e.message);msgAlert('danger','Mensaje',e.message);}
 }

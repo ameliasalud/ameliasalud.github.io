@@ -110,6 +110,10 @@
     async function salir(){
         if(saliendo)return;
         saliendo=true;
+        if(!await confirmarAmelia('¿Estás seguro de que deseas cerrar sesión?')){
+            saliendo=false;
+            return;
+        }
         try{
             const r=await fetch(apiBase+'Admin/index.ashx?Comando=CerrarSesion',{credentials:'include',method:'POST',headers:{'X-Amelia':'Admin'}});
             if(!r.ok)throw Error();
@@ -118,8 +122,8 @@
     }
     window.cerrar=salir;
     document.addEventListener('click',e=>{
-        const el=e.target.closest('[onclick*="cerrar("],a[href="index.html"]');
-        if(el && (el.getAttribute('onclick')||/cerrar|salir/i.test(el.textContent))){
+        const el=e.target.closest('[onclick*="cerrar("],a[href="index.html"],[data-target="#logoutModal"],[data-bs-target="#logoutModal"]');
+        if(el && (el.getAttribute('onclick')||el.matches('[data-target="#logoutModal"],[data-bs-target="#logoutModal"]')||/cerrar|salir/i.test(el.textContent))){
             e.preventDefault();e.stopImmediatePropagation();salir();
         }
     },true);

@@ -721,7 +721,7 @@ function mostrarDetalleCotizacion(id) {
             window.alert("Ese estudio ya está incluido en la cotización.");
             return;
         }
-        if (!window.confirm('¿Agregar "' + elegido.nombre + '" por ' + moneda(elegido.precio) + ' MXN a esta cotización?\n\nSe guardará en SQL Server y se recalcularán los importes.')) return;
+        if (!await confirmarAmelia('¿Agregar "' + elegido.nombre + '" por ' + moneda(elegido.precio) + ' MXN a esta cotización?\n\nSe guardará en SQL Server y se recalcularán los importes.')) return;
 
         boton.disabled = true;
         const textoOriginal = boton.innerHTML;
@@ -819,7 +819,7 @@ function mostrarDetalleCotizacion(id) {
 
         const detalle = detalles[indice];
         const nombre = detalle.EstudioSolicitado ?? detalle.estudioSolicitado ?? detalle.NomAnalisis ?? detalle.nomAnalisis ?? detalle.nombre ?? detalle.Nombre ?? "este estudio";
-        if (!window.confirm('¿Deseas eliminar "' + nombre + '" de esta cotización?\n\nLa cotización guardada en SQL Server se actualizará y se recalcularán los importes.')) return;
+        if (!await confirmarAmelia('¿Deseas eliminar "' + nombre + '" de esta cotización?\n\nLa cotización guardada en SQL Server se actualizará y se recalcularán los importes.')) return;
 
         document.querySelectorAll(".btn-eliminar-estudio").forEach(b => { b.disabled = true; });
 
@@ -1111,7 +1111,7 @@ function crearMensajeWhatsApp(obj) {
             return;
         }
 
-        const confirmar = window.confirm(
+        const confirmar = await confirmarAmelia(
             "¿Autorizar el envío de esta cotización por WhatsApp?\\n\\n" +
             "Solicitud: " + solicitudId + "\\nTeléfono: " + telefono +
             "\\n\\nEl bot la enviará automáticamente."

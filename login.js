@@ -49,6 +49,7 @@ document.getElementById('iconPassword').onclick=()=>{pwd.type=pwd.type==='passwo
 form.addEventListener('submit', async event=>{
   event.preventDefault();
   if(btn.disabled)return;
+  if(active && !await confirmarAmelia('¿Estás seguro de que deseas cerrar sesión?'))return;
   btn.disabled=true;
   aviso.textContent='Verificando…';
   try {

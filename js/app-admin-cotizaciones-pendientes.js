@@ -39,7 +39,7 @@
                 console.warn("cuteAlert no pudo mostrarse; se usará la confirmación de respaldo.", error);
             }
         }
-        return window.confirm(String(titulo || "Confirmar") + "\n\n" + String(mensaje || ""));
+        return await confirmarAmelia(String(titulo || "Confirmar") + "\n\n" + String(mensaje || ""));
     }
 
     document.addEventListener("DOMContentLoaded", function () {

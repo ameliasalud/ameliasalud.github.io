@@ -2616,9 +2616,9 @@ function listarTurnosAsignados(idservicio){
     });
 }
 
-function eliminarTurno(idTurno)
+async function eliminarTurno(idTurno)
 {
-    if(!confirm("¿Eliminar este turno?")) return;
+    if(!await confirmarAmelia("¿Eliminar este turno?")) return;
 
    /* $.ajax({
         type: "POST",
@@ -3381,9 +3381,9 @@ function asignarTurnosMarcados(idServicio, idsTurnos, idProfesional, turno, conf
 
       },
       complete:function(){if(boton)boton.disabled=false;},
-      error:function(xhr){
+      error:async function(xhr){
         if(xhr.status===412 && !confirmar){
-          if(window.confirm("Se liberarán turnos asignados que quedaron sin marcar. ¿Continuar?")){
+          if(await confirmarAmelia("Se liberarán turnos asignados que quedaron sin marcar. ¿Continuar?")){
             setTimeout(()=>asignarTurnosMarcados(idServicio,idsTurnos,idProfesional,turno,true),0);
           }
           return;

@@ -572,9 +572,9 @@ function listarTurnosAsignados(idservicio){
 }
 
 
-function eliminarTurno(idTurno)
+async function eliminarTurno(idTurno)
 {
-    if(!confirm("¿Eliminar este turno?")) return;
+    if(!await confirmarAmelia("¿Eliminar este turno?")) return;
 
    /* $.ajax({
         type: "POST",

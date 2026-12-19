@@ -367,3 +367,19 @@
 .info-bg {
     background: #88cef7
 }
+dialog.amelia-alert {
+  position: fixed;
+  inset: 0;
+  padding: 0;
+  margin: auto;
+  border: 0;
+  max-width: calc(100vw - 20px);
+  min-height: min(400px, 90vh);
+  max-height: 90vh;
+  overflow: auto;
+}
+dialog.amelia-alert::backdrop { background: rgba(0,0,0,.3); }
+.amelia-alert .alert-message { white-space: pre-line; overflow-wrap: anywhere; max-width: 100%; }
+.amelia-alert .alert-close { background: transparent; border: 0; padding: 0; }
+.amelia-alert .alert-img { pointer-events: none; }
+.amelia-alert .question-buttons { flex-wrap: wrap; row-gap: 8px; }

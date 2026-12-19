@@ -1,29 +1,65 @@
-function cuteAlert({type,title,message,buttonText="OK",confirmText="OK",cancelText="Cancel",closeStyle,}){return new Promise((resolve)=>{setInterval(()=>{},3000);const body=document.querySelector("body");const scripts=document.getElementsByTagName("script");let currScript="";for(let script of scripts){if(script.src.includes("cute-alert.js")){currScript=script;}}
-let src=currScript.src;src=src.substring(0,src.lastIndexOf("/"));let closeStyleTemplate="alert-close";if(closeStyle==="circle"){closeStyleTemplate="alert-close-circle";}
-let btnTemplate=`
-    <button class="alert-button ${type}-bg ${type}-btn">${buttonText}</button>
-    `;if(type==="question"){btnTemplate=`
-      <div class="question-buttons">
-        <button class="confirm-button ${type}-bg ${type}-btn">${confirmText}</button>
-        <button class="cancel-button error-bg error-btn">${cancelText}</button>
-      </div>
-      `;}
-const template=`
-    <div class="alert-wrapper">
-      <div class="alert-frame">
-        <div class="alert-header ${type}-bg">
-          <span class="${closeStyleTemplate}">X</span>
-          <img class="alert-img" src="${src}/img/${type}.png" />
-        </div>
-        <div class="alert-body">
-          <span class="alert-title">${title}</span>
-          <span class="alert-message">${message}</span>
-          ${btnTemplate}
-        </div>
-      </div>
-    </div>
-    `;body.insertAdjacentHTML("afterend",template);const alertWrapper=document.querySelector(".alert-wrapper");const alertFrame=document.querySelector(".alert-frame");const alertClose=document.querySelector(`.${closeStyleTemplate}`);if(type==="question"){const confirmButton=document.querySelector(".confirm-button");const cancelButton=document.querySelector(".cancel-button");confirmButton.addEventListener("click",()=>{alertWrapper.remove();resolve("confirm");});cancelButton.addEventListener("click",()=>{alertWrapper.remove();resolve();});}else{const alertButton=document.querySelector(".alert-button");alertButton.addEventListener("click",()=>{alertWrapper.remove();resolve();});}
-alertClose.addEventListener("click",()=>{alertWrapper.remove();resolve();});alertWrapper.addEventListener("click",()=>{alertWrapper.remove();resolve();});alertFrame.addEventListener("click",(e)=>{e.stopPropagation();});});}
+// Una sola alerta a la vez, incluso si coinciden varias respuestas AJAX.
+let colaAlertas = Promise.resolve();
+function cuteAlert({type='info',title='Mensaje',message='',buttonText='Ok',confirmText='Ok',cancelText='Cancelar'}) {
+  const mostrar = () => new Promise(resolve => {
+    const tipo = type === 'danger' ? 'error' :
+      ['question','info','warning','success','error'].includes(type) ? type : 'info';
+    const dialog = document.createElement('dialog');
+    dialog.className = 'alert-frame amelia-alert';
+    dialog.setAttribute('aria-labelledby','amelia-alert-title');
+    dialog.setAttribute('aria-describedby','amelia-alert-message');
+    dialog.innerHTML = '<div class="alert-header"><button type="button" class="alert-close" aria-label="Cerrar">X</button><img class="alert-img" alt=""></div>' +
+      '<div class="alert-body"><span class="alert-title" id="amelia-alert-title"></span><span class="alert-message" id="amelia-alert-message"></span><div class="question-buttons"></div></div>';
+    const find = selector => dialog.querySelector(selector);
+    find('.alert-header').classList.add(tipo+'-bg');
+    find('img').src='/dashboard/js/img/'+tipo+'.png';
+    find('.alert-title').textContent=title;
+    find('.alert-message').textContent=String(message).replace(/<br\s*\/?>/gi,'\n').replace(/<\/?(b|strong)>/gi,'');
+    function finish(result){
+      dialog.close(result);
+      dialog.remove();
+      resolve(result);
+    }
+    const cancel=()=>finish('cancel');
+    find('.alert-close').onclick=cancel;
+    function button(label,css,action) {
+      const b=document.createElement('button');
+      b.type='button';
+      b.className=css;
+      b.textContent=label;
+      b.onclick=action;
+      find('.question-buttons').append(b);
+      return b;
+    }
+    const ask=tipo==='question';
+    const ok=button(ask?confirmText:buttonText,(ask?'confirm-button ':'alert-button ')+tipo+'-bg '+tipo+'-btn',()=>finish(ask?'confirm':'ok'));
+    if(ask)button(cancelText,'cancel-button error-bg error-btn',cancel);
+    dialog.oncancel=e=>{e.preventDefault();cancel();};
+    dialog.onclick=e=>{
+      const r=dialog.getBoundingClientRect();
+      if(e.target===dialog && (e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))cancel();
+    };
+    document.body.append(dialog);
+    dialog.showModal();
+    ok.focus({preventScroll:true});
+  });
+  colaAlertas=colaAlertas.then(mostrar,mostrar);
+  return colaAlertas;
+}
+function msgAlert(type,title,message){return cuteAlert({type,title,message});}
+function msgQuestion(title,message){return cuteAlert({type:'question',title,message});}
+async function confirmarAmelia(message){return (await msgQuestion('Mensaje',message))==='confirm';}
+function msgToast(type,message){return cuteToast({type:type==='danger'?'error':type,message,timer:5000});}
+
+// Compatibilidad con las pantallas que aún llaman a alert con texto libre.
+window.alert = function(message){
+  const text=String(message);
+  const type=/error|fall[oó]|no se (pudo|encontró|confirmó)|failed|no soporta/i.test(text)?'danger':
+    /correctamente|éxito|actualizada|guardad[oa]|eliminad[oa]/i.test(text)?'success':
+    /seleccion|revisa|debe|falta|verifica|introduce|escribe|requerid|ya est|no puede|no hay/i.test(text)?'warning':'info';
+  return msgAlert(type,'Mensaje',text);
+};
+
 function cuteToast({type,message,timer=1000}){return new Promise((resolve)=>{if(document.querySelector(".toast-container")){document.querySelector(".toast-container").remove();}
 const body=document.querySelector("body");const scripts=document.getElementsByTagName("script");let currScript="";for(let script of scripts){if(script.src.includes("cute-alert.js")){currScript=script;}}
 var ext = ".png";
