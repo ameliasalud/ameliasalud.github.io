@@ -1,0 +1,2192 @@
+<html lang="en" class="layout-navbar-fixed layout-wide layout-menu-fixed" dir="ltr" data-theme="theme-semi-dark" data-assets-path="js/" data-template="vertical-menu-template-bordered" data-style="dark"><head>
+<script src="/dashboard/js/interfaz/cn.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
+
+  <title>Panel | Servicios</title>
+
+  
+  <meta name="description" content="Materialize – is the most developer friendly &amp; highly customizable Admin Dashboard Template.">
+  <meta name="keywords" content="dashboard, material, material design, bootstrap 5 dashboard, bootstrap 5 design, bootstrap 5">
+  
+  <link rel="canonical" href="https://1.envato.market/materialize_admin">
+  
+  
+  
+  
+  <link rel="icon" type="image/svg+xml" href="/img/amelia.svg">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;ampdisplay=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/remixicon.css">
+  <link rel="stylesheet" href="css/flag-icons.css">
+  <link rel="stylesheet" href="css/node-waves.css">
+  <link rel="stylesheet" href="css/demo.css">
+  <link rel="stylesheet" href="css/perfect-scrollbar.css">
+  <link rel="stylesheet" href="css/typeahead.css"> 
+  <link rel="stylesheet" href="css/page-profile.css">
+  <script src="js/helpers.js"></script>
+  <link rel="stylesheet" href="css/select2.css">
+  <link href="/css/select2-4.1.0-rc.0.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/flatpickr.min.css">
+ 
+  <style type="text/css">
+    .layout-menu-fixed .layout-navbar-full .layout-menu,
+    .layout-menu-fixed-offcanvas .layout-navbar-full .layout-menu {
+    top: 64px !important;
+    }
+    .layout-page {
+    padding-top: 64px !important;
+    }
+    .content-wrapper {
+    padding-bottom: 60.625px !important;
+    }
+    .tooltip {
+      position: fixed !important; /* Evita que se desplace dinámicamente */
+      transform: translateY(-10px); /* Ajusta la posición vertical */
+    }
+
+    .tooltip-arrow {
+      display: block;
+      position: fixed !important;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .box{
+        position: relative;
+        min-width: 250px;
+        background-color: #fff;
+        box-shadow: 2px 3px 30px rgba(0,0,0,0.05);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        margin: 20px;
+        position: relative;
+        border-radius: 10px;
+    }
+    .top-barD{
+        width: 90%;
+        height: 100px;
+        position: absolute;
+        top: 0px;
+        left: 50%;
+        transform: translateX(-50%);
+        border-radius: 0px 0px 10px 10px;
+        background-image: url(img/4.jpg);
+        background-size: 100%;
+        background-repeat: no-repeat;
+    }
+    .top-barS{
+        width: 50%;
+        height: 4px;
+        background: #1cc88a ;
+        position: absolute;
+        top: 0px;
+        left: 50%;
+        transform: translateX(-50%);
+        border-radius: 0px 0px 10px 10px;
+    }
+    .top-barI{
+        width: 50%;
+        height: 4px;
+        background: #e74a3b ;
+        position: absolute;
+        top: 0px;
+        left: 50%;
+        transform: translateX(-50%);
+        border-radius: 0px 0px 10px 10px;
+    }
+    .top{
+        display: flex;
+        justify-content: space-between;
+        align-items:center ;
+        width: 100%;
+    }
+    .fa-check-circle{
+        color: #17b667;
+    }
+    /* creating heart */
+    .heart{
+        color: rgba(155,155,155);
+    }
+    .heart::before{
+        content: '\f004';
+        font-family: fontawesome;
+        line-height: 30px;
+        cursor: pointer;
+        z-index: 1;
+        transition: all 0.3s;
+    }
+    .box .heart-btn:checked ~ .heart::before{
+        color:#e41934
+    }
+    .heart-btn{
+        position: absolute;
+        top: 25px;
+        right: 20px;
+        padding: 1rem;
+        display: none;
+    }
+    .content img{
+        width: 120px;
+        height: 120px;
+        border-radius:100px;
+        overflow: hidden;
+        object-fit: cover;
+        object-position: top;
+        z-index: 10;
+        margin-top: 60px;
+    }
+    .content{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+    :root {
+      --star-size: 40px;
+      --star-color: #dddfeb ;
+      --star-background: #fc0;
+    }
+    .Stars {
+      --percent: calc(var(--rating) / 5 * 100%);
+      display: inline-block;
+      font-size: var(--star-size);
+      font-family: Times; // make sure ★ appears correctly
+      line-height: 1;
+      &::before {
+        content: '★★★★★';
+        letter-spacing: 3px;
+        background: linear-gradient(90deg, var(--star-background) var(--percent), var(--star-color) var(--percent));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+    }
+
+</style>
+  <script src="js/template-customizer.js"></script>
+  <style>
+    #template-customizer {
+      font-family: "Open Sans", BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol" !important;
+      font-size: inherit !important;
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100%;
+      z-index: 99999999;
+      display: -webkit-box;
+      display: -ms-flexbox;
+      display: flex;
+      -webkit-box-orient: vertical;
+      -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+      flex-direction: column;
+      width: 400px;
+      -webkit-box-shadow: 0px 8px 26px 0px rgba(38, 43, 67, .18);
+      box-shadow: 0px 8px 26px 0px rgba(38, 43, 67, .18);
+      -webkit-transition: all .2s ease-in;
+      -o-transition: all .2s ease-in;
+      transition: all .2s ease-in;
+      -webkit-transform: translateX(420px);
+      -ms-transform: translateX(420px);
+      transform: translateX(420px)
+    }
+    .dark-style #template-customizer {
+      -webkit-box-shadow: 0px 8px 26px 0px rgba(16, 17, 33, .3);
+      box-shadow: 0px 8px 26px 0px rgba(16, 17, 33, .3)
+    }
+    #template-customizer h5 {
+      position: relative;
+      font-size: 11px
+    }
+    #template-customizer>h5 {
+      flex: 0 0 auto
+    }
+    #template-customizer .disabled {
+      color: #d1d2d3 !important
+    }
+    #template-customizer .form-label {
+      font-size: .9375rem;
+      font-weight: 500
+    }
+    #template-customizer .form-check-label {
+      font-size: .8125rem;
+      color: var(--bs-body-color)
+    }
+    #template-customizer .template-customizer-t-panel_header {
+      font-size: .9375rem
+    }
+    #template-customizer.template-customizer-open {
+      -webkit-transition-delay: .1s;
+      -o-transition-delay: .1s;
+      transition-delay: .1s;
+      -webkit-transform: none !important;
+      -ms-transform: none !important;
+      transform: none !important
+    }
+    #template-customizer.template-customizer-open .custom-option.checked {
+      color: var(--bs-primary);
+      border-width: 2px;
+      margin: 0
+    }
+    #template-customizer .template-customizer-header a:hover {
+      color: inherit !important
+    }
+    #template-customizer .template-customizer-open-btn {
+      position: absolute;
+      top: 180px;
+      left: 0;
+      z-index: -1;
+      display: block;
+      width: 38px;
+      height: 38px;
+      border-top-left-radius: 50%;
+      border-bottom-left-radius: 50%;
+      background: var(--bs-primary);
+      color: #fff !important;
+      text-align: center;
+      font-size: 18px !important;
+      line-height: 38px;
+      opacity: 1;
+      -webkit-transition: all .1s linear .2s;
+      -o-transition: all .1s linear .2s;
+      transition: all .1s linear .2s;
+      -webkit-transform: translateX(-58px);
+      -ms-transform: translateX(-58px);
+      transform: translateX(-58px)
+    }
+    @media(max-width: 991.98px) {
+      #template-customizer .template-customizer-open-btn {
+        top: 145px
+      }
+    }
+    .dark-style #template-customizer .template-customizer-open-btn {
+      background: var(--bs-primary)
+    }
+    #template-customizer .template-customizer-open-btn::before {
+      content: "";
+      width: 22px;
+      height: 22px;
+      display: block;
+      background-size: 100% 100%;
+      position: absolute;
+      background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAAXNSR0IArs4c6QAABClJREFUaEPtmY1RFEEQhbsjUCIQIhAiUCNQIxAiECIQIxAiECIAIpAMhAiECIQI2vquZqnZvp6fhb3SK5mqq6Ju92b69bzXf6is+dI1t1+eAfztG5z1BsxsU0S+ici2iPB3vm5E5EpEDlSVv2dZswFIxv8UkZcNy+5EZGcuEHMCOBeR951uvVDVD53vVl+bE8DvDu8Pxtyo6ta/BsByg1R15Bwzqz5/LJgn34CZwfnPInI4BUB6/1hV0cSjVxcAM4PbcBZjL0XklIPN7Is3fLCkdQPpPYw/VNXj5IhPIvJWRIhSl6p60ULWBGBm30Vk123EwRxCuIzWkkjNrCZywith10ewE1Xdq4GoAjCz/RTXW44Ynt+LyBEfT43kYfbj86J3w5Q32DNcRQDpwF+dkQXDMey8xem0L3TEqB4g3PZWad8agBMRgZPeu96D1/C2Zbh3X0p80Op1xxloztN48bMQQNoc7+eLEuAoPSPiIDY4Ooo+E6ixeNXM+D3GERz2U3CIqMstLJUgJQDe+7eq6mub0NYEkLAKwEHkiBQDCZtddZCZ8d6r7JDwFkoARklHRPZUFVDVZWbwGuNrC4EfdOzFrRABh3Wnqhv+d70AEBLGFROPmeHlnM81G69UdSd6IUuM0GgUVn1uqWmg5EmMfBeEyB7Pe3txBkY+rGT8j0J+WXq/BgDkUCaqLgEAnwcRog0veMIqFAAwCy2wnw+bI2GaGboBgF9k5N0o0rUSGUb4eO0BeO9j/GYhkSHMHMTIqwGARX6p6a+nlPBl8kZuXMD9j6pKfF9aZuaFOdJCEL5D4eYb9wCYVCanrBmGyii/tIq+SLj/HQBCaM5bLzwfPqdQ6FpVHyra4IbuVbXaY7dETC2ESPNNWiIOi69CcdgSMXsh4tNSUiklMgwmC0aNd08Y5WAES6HHehM4gu97wyhBgWpgqXsrASglprDy7CwhehMZOSbK6JMSma+Fio1KltCmlBIj7gfZOGx8ppQSXrhzFnOhJ/31BDkjFHRvOd09x0mRBA9SFgxUgHpQg0q0t5ymPMlL+EnldFTfDA0NAmf+OTQ0X0sRouf7NNkYGhrOYNrxtIaGg83MNzVDSe3LXLhP7O/yrCsCz1zlWTpjWkuZAOBpX3yVnLqI1yLCOKU6qMrmP7SSrUEw54XF4WBIK5FxCMOr3lVsfGqNSmPzBXUnJTIX1jyVBq9wO6UObOpgC5GjO98vFKnTdQMZXxEsWZlDiCZMIxAbNxQOqlpVZtobejBaZNoBnRDzMFpkxvTQOD36BlrcySZuI6p1ACB6LU3wWuf5581+oHfD1vi89bz3nFUC8Nm7ZlP3nKkFbM4bWPt/MSFwklprYItwt6cmvpWJ2IVcQBCz6bLysSCv3SaANCiTsnaNRrNRqMXVVT1/BrAqz/buu/Y38Ad3KC5PARej0QAAAABJRU5ErkJggg==);
+      margin: 8px 10px
+    }
+    .customizer-hide #template-customizer .template-customizer-open-btn {
+      display: none
+    }
+    [dir=rtl] #template-customizer .template-customizer-open-btn {
+      border-radius: 0;
+      border-top-right-radius: 50%;
+      border-bottom-right-radius: 50%
+    }
+    [dir=rtl] #template-customizer .template-customizer-open-btn::before {
+      margin-left: -2px
+    }
+    #template-customizer.template-customizer-open .template-customizer-open-btn {
+      opacity: 0;
+      -webkit-transition-delay: 0s;
+      -o-transition-delay: 0s;
+      transition-delay: 0s;
+      -webkit-transform: none !important;
+      -ms-transform: none !important;
+      transform: none !important
+    }
+    #template-customizer .template-customizer-inner {
+      position: relative;
+      overflow: auto;
+      -webkit-box-flex: 0;
+      -ms-flex: 0 1 auto;
+      flex: 0 1 auto;
+      opacity: 1;
+      -webkit-transition: opacity .2s;
+      -o-transition: opacity .2s;
+      transition: opacity .2s
+    }
+    #template-customizer .template-customizer-inner>div:first-child>hr:first-of-type {
+      display: none !important
+    }
+    #template-customizer .template-customizer-inner>div:first-child>h5:first-of-type {
+      padding-top: 0 !important
+    }
+    #template-customizer .template-customizer-themes-inner {
+      position: relative;
+      opacity: 1;
+      -webkit-transition: opacity .2s;
+      -o-transition: opacity .2s;
+      transition: opacity .2s
+    }
+    #template-customizer .template-customizer-theme-item {
+      display: -webkit-box;
+      display: -ms-flexbox;
+      display: flex;
+      -webkit-box-align: center;
+      align-items: center;
+      -ms-flex-align: center;
+      -webkit-box-flex: 1;
+      -ms-flex: 1 1 100%;
+      flex: 1 1 100%;
+      -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding: 0 24px;
+      width: 100%;
+      cursor: pointer
+    }
+    #template-customizer .template-customizer-theme-item input {
+      position: absolute;
+      z-index: -1;
+      opacity: 0
+    }
+    #template-customizer .template-customizer-theme-item input~span {
+      opacity: .25;
+      -webkit-transition: all .2s;
+      -o-transition: all .2s;
+      transition: all .2s
+    }
+    #template-customizer .template-customizer-theme-item .template-customizer-theme-checkmark {
+      display: inline-block;
+      width: 6px;
+      height: 12px;
+      border-right: 1px solid;
+      border-bottom: 1px solid;
+      opacity: 0;
+      -webkit-transition: all .2s;
+      -o-transition: all .2s;
+      transition: all .2s;
+      -webkit-transform: rotate(45deg);
+      -ms-transform: rotate(45deg);
+      transform: rotate(45deg)
+    }
+    [dir=rtl] #template-customizer .template-customizer-theme-item .template-customizer-theme-checkmark {
+      border-right: none;
+      border-left: 1px solid;
+      -webkit-transform: rotate(-45deg);
+      -ms-transform: rotate(-45deg);
+      transform: rotate(-45deg)
+    }
+    #template-customizer .template-customizer-theme-item input:checked:not([disabled])~span,
+    #template-customizer .template-customizer-theme-item:hover input:not([disabled])~span {
+      opacity: 1
+    }
+    #template-customizer .template-customizer-theme-item input:checked:not([disabled])~span .template-customizer-theme-checkmark {
+      opacity: 1
+    }
+    #template-customizer .template-customizer-theme-colors span {
+      display: block;
+      margin: 0 1px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      -webkit-box-shadow: 0 0 0 1px rgba(0, 0, 0, .1) inset;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, .1) inset
+    }
+    #template-customizer.template-customizer-loading .template-customizer-inner,
+    #template-customizer.template-customizer-loading-theme .template-customizer-themes-inner {
+      opacity: .2
+    }
+    #template-customizer.template-customizer-loading .template-customizer-inner::after,
+    #template-customizer.template-customizer-loading-theme .template-customizer-themes-inner::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 999;
+      display: block
+    }
+    @media(max-width: 1200px) {
+      #template-customizer {
+        display: none;
+        visibility: hidden !important
+      }
+    }
+    @media(max-width: 575.98px) {
+      #template-customizer {
+        width: 300px;
+        -webkit-transform: translateX(320px);
+        -ms-transform: translateX(320px);
+        transform: translateX(320px)
+      }
+    }
+    .layout-menu-100vh #template-customizer {
+      height: 100vh
+    }
+    [dir=rtl] #template-customizer {
+      right: auto;
+      left: 0;
+      -webkit-transform: translateX(-420px);
+      -ms-transform: translateX(-420px);
+      transform: translateX(-420px)
+    }
+    [dir=rtl] #template-customizer .template-customizer-open-btn {
+      right: 0;
+      left: auto;
+      -webkit-transform: translateX(58px);
+      -ms-transform: translateX(58px);
+      transform: translateX(58px)
+    }
+    [dir=rtl] #template-customizer .template-customizer-close-btn {
+      right: auto;
+      left: 0
+    }
+    #template-customizer .template-customizer-layouts-options[disabled] {
+      opacity: .5;
+      pointer-events: none
+    }
+    [dir=rtl] .template-customizer-t-style_switch_light {
+      padding-right: 0 !important
+    }
+    .mb-1{
+      font-size: 12px;
+    }
+
+    .border-success{
+  border: 1px solid;
+}
+
+    .bg-label-successT {
+    background-color: #bae5a0 !important;
+    color: #72e128 !important;
+}
+
+.border-warning{
+  border: 1px solid;
+}
+
+.bg-label-warningT {
+    background-color: #ffe4b2 !important;
+    color: #fdb528 !important;
+}
+
+.border-primary{
+  border: 1px solid;
+}
+
+.bg-label-primaryT {
+    background-color: #c9c9ff !important;
+    color: #666cff !important;
+}
+
+.border-danger{
+  border: 1px solid;
+}
+
+.bg-label-dangerT {
+    background-color: #e9b1af !important;
+    color: #ff4d49 !important;
+}
+
+
+
+.dias-turnos{
+    display:grid;
+    grid-template-columns:repeat(7,minmax(0,1fr));
+    gap:8px;
+    width:100%;
+}
+
+#divCardsTurnos{
+    display:grid;
+    grid-template-columns:repeat(7,1fr);
+    gap:8px;
+}
+
+#divDias{
+    display:grid;
+    grid-template-columns:repeat(7,1fr);
+    gap:8px;
+}
+
+.celda-calendario{
+    width:100%;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+  </style> 
+  <script src="js/config.js"></script>
+<link rel="stylesheet" href="/css/amelia.css">
+<script defer src="/js/amelia-marca.js"></script>
+</head>
+<body>
+
+
+<div class="layout-wrapper layout-content-navbar  ">
+<div class="layout-container">
+<aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme" data-bg-class="bg-menu-theme" style="touch-action: none; user-select: none; -webkit-user-drag: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);">
+<div class="app-brand demo ">
+  <a href="index.html" class="app-brand-link">
+    <span class="amelia-marca"><img src="/img/amelia-02.png" alt="Amelia"></span>
+  </a>
+  <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M8.47365 11.7183C8.11707 12.0749 8.11707 12.6531 8.47365 13.0097L12.071 16.607C12.4615 16.9975 12.4615 17.6305 12.071 18.021C11.6805 18.4115 11.0475 18.4115 10.657 18.021L5.83009 13.1941C5.37164 12.7356 5.37164 11.9924 5.83009 11.5339L10.657 6.707C11.0475 6.31653 11.6805 6.31653 12.071 6.707C12.4615 7.09747 12.4615 7.73053 12.071 8.121L8.47365 11.7183Z" fill-opacity="0.9"></path>
+      <path d="M14.3584 11.8336C14.0654 12.1266 14.0654 12.6014 14.3584 12.8944L18.071 16.607C18.4615 16.9975 18.4615 17.6305 18.071 18.021C17.6805 18.4115 17.0475 18.4115 16.657 18.021L11.6819 13.0459C11.3053 12.6693 11.3053 12.0587 11.6819 11.6821L16.657 6.707C17.0475 6.31653 17.6805 6.31653 18.071 6.707C18.4615 7.09747 18.4615 7.73053 18.071 8.121L14.3584 11.8336Z" fill-opacity="0.4"></path>
+    </svg>
+  </a>
+</div>
+<div class="menu-inner-shadow" style="display: block;"></div>
+<ul id="dynamic-menu" class="menu-inner py-1 overflow-auto"></ul>
+</aside>
+
+<div class="layout-page window-scrolled">
+    
+<nav class="layout-navbar container-fluid navbar navbar-expand-xl navbar-detached align-items-center bg-navbar-theme" id="layout-navbar">
+
+    <div class="layout-menu-toggle navbar-nav align-items-xl-center me-4 me-xl-0   d-xl-none ">
+      <a class="nav-item nav-link px-0 me-xl-6" href="javascript:void(0)">
+        <i class="ri-menu-fill ri-22px"></i>
+      </a>
+    </div>
+    <div class="navbar-nav-right d-flex align-items-center" id="navbar-collapse">
+      <ul class="navbar-nav flex-row align-items-center ms-auto">
+        <li class="nav-item dropdown-style-switcher dropdown me-1 me-xl-0">
+          <a class="nav-link btn btn-text-secondary rounded-pill btn-icon dropdown-toggle hide-arrow waves-effect waves-light" href="javascript:void(0);" data-bs-toggle="dropdown">
+            <i class="ri-22px ri-sun-line"></i>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end dropdown-styles">
+            <li>
+              <a class="dropdown-item waves-effect active" onclick="def()" href="javascript:void(0);" data-theme="light">
+                <span class="align-middle"><i class="ri-sun-line ri-22px me-3"></i>Claro</span>
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item waves-effect" href="javascript:void(0);" data-theme="dark">
+                <span class="align-middle"><i class="ri-moon-clear-line ri-22px me-3"></i>Oscuro</span>
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item waves-effect" href="javascript:void(0);" data-theme="system">
+                <span class="align-middle"><i class="ri-computer-line ri-22px me-3"></i>Sistema</span>
+              </a>
+            </li>
+          </ul>
+        </li>
+          <li class="nav-item dropdown-shortcuts navbar-dropdown dropdown me-1 me-xl-0">
+            <a class="nav-link btn btn-text-secondary rounded-pill btn-icon dropdown-toggle hide-arrow waves-effect waves-light" href="javascript:void(0);" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+              <i class="ri-star-smile-line ri-22px"></i>
+            </a>
+            <div class="dropdown-menu dropdown-menu-end py-0">
+              <div class="dropdown-menu-header border-bottom py-50">
+                <div class="dropdown-header d-flex align-items-center py-2">
+                  <h6 class="mb-0 me-auto">Principales</h6>
+                  <a href="javascript:void(0)" class="btn btn-text-secondary rounded-pill btn-icon dropdown-shortcuts-add text-heading waves-effect waves-light" data-bs-toggle="tooltip" data-bs-placement="top" aria-label="Add shortcuts" data-bs-original-title="Add shortcuts"><i class="ri-add-line ri-24px"></i></a>
+                </div>
+              </div>
+              <div class="dropdown-shortcuts-list scrollable-container ps">
+                <div class="row row-bordered overflow-visible g-0">
+                  <div class="dropdown-shortcuts-item col">
+                    <span class="dropdown-shortcuts-icon rounded-circle mb-3">
+                      <i class="ri-pie-chart-2-line ri-26px text-heading"></i>
+                    </span>
+                    <a href="panelprincipal.html" class="stretched-link">Panel</a>
+                    <small class="mb-0">Resumen del sistema</small>
+                  </div>
+                  <div class="dropdown-shortcuts-item col">
+                    <span class="dropdown-shortcuts-icon rounded-circle mb-3">
+                      <i class="ri-file-text-line ri-26px text-heading"></i>
+                    </span>
+                    <a href="panelservicios.html" class="stretched-link">Servicios</a>
+                    <small class="mb-0">Solicitudes y asignaciones</small>
+                  </div>
+                </div>
+                <div class="row row-bordered overflow-visible g-0">
+                  <div class="dropdown-shortcuts-item col">
+                    <span class="dropdown-shortcuts-icon rounded-circle mb-3">
+                      <i class="ri-user-line ri-26px text-heading"></i>
+                    </span>
+                    <a href="#" aria-disabled="true" title="Módulo pendiente de publicación" onclick="return false" class="stretched-link">Pacientes</a>
+                    <small class="mb-0">Gestión de pacientes</small>
+                  </div>
+                  <div class="dropdown-shortcuts-item col">
+                    <span class="dropdown-shortcuts-icon rounded-circle mb-3">
+                      <i class="ri-computer-line ri-26px text-heading"></i>
+                    </span>
+                    <a href="#" aria-disabled="true" title="Módulo pendiente de publicación" onclick="return false" class="stretched-link">Gestion de roles</a>
+                    <small class="mb-0">Permisos</small>
+                  </div>
+                </div>
+                <div class="row row-bordered overflow-visible g-0">
+                 
+                  <div class="dropdown-shortcuts-item col">
+                    <span class="dropdown-shortcuts-icon rounded-circle mb-3">
+                      <i class="ri-settings-4-line ri-26px text-heading"></i>
+                    </span>
+                    <a href="#" aria-disabled="true" title="Módulo pendiente de publicación" onclick="return false" class="stretched-link">Ajustes</a>
+                    <small class="mb-0">Account Settings</small>
+                  </div>
+                  <div class="dropdown-shortcuts-item col">
+                    <span class="dropdown-shortcuts-icon rounded-circle mb-3">
+                      <i class="ri-tv-2-line ri-26px text-heading"></i>
+                    </span>
+                    <a href="#" aria-disabled="true" title="Módulo pendiente de publicación" onclick="return false" class="stretched-link">Alertas</a>
+                    <small class="mb-0">Useful Popups</small>
+                  </div>
+                </div>
+             
+              <div class="ps__rail-x" style="left: 0px; bottom: 0px;"><div class="ps__thumb-x" tabindex="0" style="left: 0px; width: 0px;"></div></div><div class="ps__rail-y" style="top: 0px; right: 0px;"><div class="ps__thumb-y" tabindex="0" style="top: 0px; height: 0px;"></div></div></div>
+            </div>
+          </li>
+        <li class="nav-item dropdown-notifications navbar-dropdown dropdown me-4 me-xl-1">
+          <a class="nav-link btn btn-text-secondary rounded-pill btn-icon dropdown-toggle hide-arrow waves-effect waves-light" href="javascript:void(0);" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+            <i class="ri-notification-2-line ri-22px"></i>
+            <span class="position-absolute top-0 start-50 translate-middle-y badge badge-dot bg-danger mt-2 border"></span>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end py-0">
+            <li class="dropdown-menu-header border-bottom py-50">
+              <div class="dropdown-header d-flex align-items-center py-2">
+                <h6 class="mb-0 me-auto">Notificaciones</h6>
+                <div class="d-flex align-items-center">
+                  <span class="badge rounded-pill bg-label-primary fs-xsmall me-2">8 nuevas</span>
+                  <a href="javascript:void(0)" class="btn btn-text-secondary rounded-pill btn-icon dropdown-notifications-all waves-effect waves-light" data-bs-toggle="tooltip" data-bs-placement="top" aria-label="Mark all as read" data-bs-original-title="Mark all as read"><i class="ri-mail-open-line text-heading ri-20px"></i></a>
+                </div>
+              </div>
+            </li>
+            <li class="dropdown-notifications-list scrollable-container ps">
+              <ul class="list-group list-group-flush">
+          <li class="list-group-item list-group-item-action dropdown-notifications-item waves-effect">
+            <div class="d-flex">
+              <div class="flex-shrink-0 me-3">
+                <div class="avatar">
+                  <img src="/img/amelia.svg" alt="" class="rounded-circle">
+                </div>
+              </div>
+              <div class="flex-grow-1">
+                <h6 class="small mb-1">Notificacion de prueba 🎉</h6>
+                <small class="mb-1 d-block text-body">Descripción de la notificación</small>
+                <small class="text-muted">20/02/2026</small>
+              </div>
+              <div class="flex-shrink-0 dropdown-notifications-actions">
+                <a href="javascript:void(0)" class="dropdown-notifications-read"><span class="badge badge-dot"></span></a>
+                <a href="javascript:void(0)" class="dropdown-notifications-archive"><span class="ri-close-line ri-20px"></span></a>
+              </div>
+            </div>
+          </li>
+        </ul>
+            <div class="ps__rail-x" style="left: 0px; bottom: 0px;"><div class="ps__thumb-x" tabindex="0" style="left: 0px; width: 0px;"></div></div><div class="ps__rail-y" style="top: 0px; right: 0px;"><div class="ps__thumb-y" tabindex="0" style="top: 0px; height: 0px;"></div></div></li>
+            <li class="border-top">
+              <div class="d-grid p-4">
+                <a class="btn btn-primary btn-sm d-flex waves-effect waves-light" href="javascript:void(0);">
+                  <small class="align-middle">Ver todas las notificaciones</small>
+                </a>
+              </div>
+            </li>
+          </ul>
+        </li>
+        <li class="nav-item navbar-dropdown dropdown-user dropdown">
+          <a class="nav-link dropdown-toggle hide-arrow" href="javascript:void(0);" data-bs-toggle="dropdown">
+            <div class="avatar avatar-online">
+              <img src="img/avatar.png"  alt="" class="rounded-circle img-usuario">
+            </div>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li>
+              <a class="dropdown-item waves-effect" href="#" aria-disabled="true" title="Módulo pendiente de publicación" onclick="return false">
+                <div class="d-flex">
+                  <div class="flex-shrink-0 me-2">
+                    <div class="avatar avatar-online">
+                      <img src="img/avatar.png" alt="" class="rounded-circle img-usuario">
+                    </div>
+                  </div>
+                  <div class="flex-grow-1">
+                    <span class="fw-medium d-block small" id="lblNameUser">Arturo Morales Villavicencio</span>
+                    <small class="text-muted">Usuario</small>
+                  </div>
+                </div>
+              </a>
+            </li>
+            <li>
+              <div class="dropdown-divider"></div>
+            </li>
+            <li>
+              <a class="dropdown-item waves-effect" href="#" aria-disabled="true" title="Módulo pendiente de publicación" onclick="return false">
+                <i class="ri-user-3-line ri-22px me-3"></i><span class="align-middle">Mi Perfil</span>
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item waves-effect" href="#" aria-disabled="true" title="Módulo pendiente de publicación" onclick="return false">
+                <i class="ri-settings-4-line ri-22px me-3"></i><span class="align-middle">Ajustes</span>
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item waves-effect" href="#" aria-disabled="true" title="Módulo pendiente de publicación" onclick="return false">
+                <span class="d-flex align-items-center align-middle">
+                  <i class="flex-shrink-0 ri-file-text-line ri-22px me-3"></i>
+                  <span class="flex-grow-1 align-middle">Facturación</span>
+                  
+                </span>
+              </a>
+            </li>
+            <li>
+              <div class="dropdown-divider"></div>
+            </li>
+            <li>
+              <div class="d-grid px-4 pt-2 pb-1">
+                <a class="btn btn-sm btn-danger d-flex waves-effect waves-light" href="#" onclick="cerrar()">
+                  <small class="align-middle">Cerrar sesión</small>
+                  <i class="ri-logout-box-r-line ms-2 ri-16px"></i>
+                </a>
+              </div>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+</nav>
+    <div class="content-wrapper">
+        <div class="container-xxl flex-grow-1 container-p-y">
+<div class="row">
+<div class="col-12">
+  <div class="card mb-6">
+    <div class="user-profile-header-banner" style="display: none;">
+      <img src="https://demos.pixinvent.com/materialize-html-admin-template/assets/img/pages/profile-banner.png" alt="Banner image" class="rounded-top">
+    </div>
+    <div class="user-profile-header d-flex flex-column flex-sm-row text-sm-start text-center mb-5">
+      <div class="flex-shrink-0 mt-n2 mx-sm-0 mx-auto " style="margin-top: 1rem !important;">
+        <img src="img/avatar.png" class="" id="imgSucursal" style="width: 100px; " alt="user image" class="d-block h-auto ms-0 ms-sm-5 rounded user-profile-img">
+      </div>
+      
+    
+<div class="flex-grow-1 mt-4 mt-sm-12">
+  <div class="d-flex align-items-md-end align-items-sm-start align-items-center
+              justify-content-md-between justify-content-start mx-5
+              flex-md-row flex-column gap-6">
+
+    
+    <div class="user-profile-info">
+      <h4 class="mb-2" id="lblNomSucursal"></h4>
+
+      <ul class="list-inline mb-0 d-flex align-items-center flex-wrap
+                 justify-content-sm-start justify-content-center gap-4">
+        <li class="list-inline-item">
+          <i class="ri-shield-user-line me-2 ri-24px"></i>
+          <span class="fw-medium">Administrador</span>
+        </li>
+
+        <li class="list-inline-item">
+          <i class="ri-map-pin-line me-2 ri-24px"></i>
+          <span class="fw-medium" id="lblEstadoSucursal"></span>
+        </li>
+
+        <li class="list-inline-item">
+          <i class="ri-calendar-line me-2 ri-24px"></i>
+          <span class="fw-medium" id="lblFechaActual"></span>
+        </li>
+      </ul>
+    </div>
+
+    
+    <div class="d-flex align-items-end flex-wrap gap-3">
+
+      
+      <div>
+        <label for="filtroEstatus" class="form-label mb-1">
+          Estatus
+        </label>
+        <select id="filtroEstatus" class="form-select">
+          <option value="todos">Todos</option>
+          <option value="pendientes">Pendientes</option>
+          <option value="terminados">Terminados</option>
+        </select>
+      </div>
+
+      
+      <div>
+        <label for="filtroTipo" class="form-label mb-1">
+          Tipo
+        </label>
+        <select id="filtroTipo" class="form-select">
+          <option value="todos">Todos</option>
+          <option value="enfermeria" selected>Enfermería</option>
+          <option value="laboratorio">Laboratorio</option>
+        </select>
+      </div>
+
+      
+      <a href="#" aria-disabled="true" title="Módulo pendiente de publicación" onclick="return false"
+         class="btn btn-primary waves-effect waves-light">
+        <i class="ri-heart-add-line ri-24px me-2"></i>
+        Agregar Servicio
+      </a>
+
+    </div>
+  </div>
+</div>
+
+    </div>
+  </div>
+</div>
+</div>
+<div class="row g-6" id="listaServicios">
+    <div class="col-xl-4 col-lg-6 col-md-6" style="display: none;">
+      <div class="card">
+        <div class="card-header pb-4">
+          <div class="d-flex align-items-center">
+            <div class="d-flex align-items-center">
+              <div class="avatar me-4">
+                <img src="https://demos.pixinvent.com/materialize-html-admin-template/assets/img/icons/brands/figma-label.png" alt="Avatar" class="rounded-circle">
+              </div>
+              <div class="me-2">
+                <h5 class="mb-0"><a href="javascript:;" class="stretched-link text-body">Figma Dashboard</a></h5>
+                <div class="client-info text-body"><span class="fw-medium">Client: </span><span>Jerry Greene</span></div>
+              </div>
+            </div>
+            <div class="ms-auto">
+              <div class="dropdown z-2">
+                <button type="button" class="btn dropdown-toggle hide-arrow p-0" data-bs-toggle="dropdown" aria-expanded="false"><i class="ri-more-2-line ri-22px text-muted"></i></button>
+                <ul class="dropdown-menu dropdown-menu-end">
+                  <li><a class="dropdown-item waves-effect" href="javascript:void(0);">Rename project</a></li>
+                  <li><a class="dropdown-item waves-effect" href="javascript:void(0);">View details</a></li>
+                  <li><a class="dropdown-item waves-effect" href="javascript:void(0);">Add to favorites</a></li>
+                  <li>
+                    <hr class="dropdown-divider">
+                  </li>
+                  <li><a class="dropdown-item text-danger waves-effect" href="javascript:void(0);">Leave Project</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="d-flex align-items-center flex-wrap">
+            <div class="bg-lighter px-3 py-2 rounded-3 me-auto mb-4">
+              <p class="mb-1"><span class="fw-medium text-heading">$52.7k</span> <span>/ $28.4k</span></p>
+              <span class="text-body">Total Budget</span>
+            </div>
+            <div class="text-start mb-4">
+              <p class="mb-1"><span class="text-heading fw-medium">Fecha Inicial: </span> <span>12/12/20</span></p>
+              <p class="mb-1"><span class="text-heading fw-medium">Fecha Final: </span> <span>25/12/21</span></p>
+            </div>
+          </div>
+          <p class="mb-0">Use this template to organize your design project. Some of the key features are…</p>
+        </div>
+        <div class="card-body border-top">
+          <div class="d-flex align-items-center mb-4">
+            <p class="mb-1"><span class="text-heading fw-medium">Horas: </span> <span>142/420</span></p>
+            <span class="badge bg-label-warning ms-auto rounded-pill"><i class="ri-alert-fill"></i><b> Pendiente</b></span>
+          </div>
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <small class="text-body">Servicios: 29/285</small>
+            <small class="text-body">35% Completado</small>
+          </div>
+          <div class="progress mb-4 rounded" style="height: 8px;">
+            <div class="progress-bar rounded" role="progressbar" style="width: 35%;" aria-valuenow="35" aria-valuemin="0" aria-valuemax="100"></div>
+          </div>
+          <div class="d-flex align-items-center" >
+            <div class="d-flex align-items-center">
+              <ul class="list-unstyled d-flex align-items-center avatar-group mb-0 z-2">
+                <li data-bs-toggle="tooltip" data-popup="tooltip-custom" data-bs-placement="top" class="avatar avatar-sm pull-up" aria-label="Kim Merchent" data-bs-original-title="Kim Merchent">
+                  <img class="rounded-circle" src="https://demos.pixinvent.com/materialize-html-admin-template/assets/img/avatars/10.png" alt="Avatar">
+                </li>
+                <li data-bs-toggle="tooltip" data-popup="tooltip-custom" data-bs-placement="top" class="avatar avatar-sm pull-up" aria-label="Sam D'souza" data-bs-original-title="Sam D'souza">
+                  <img class="rounded-circle" src="https://demos.pixinvent.com/materialize-html-admin-template/assets/img/avatars/13.png" alt="Avatar">
+                </li>
+                <li data-bs-toggle="tooltip" data-popup="tooltip-custom" data-bs-placement="top" class="avatar avatar-sm pull-up me-3" aria-label="Nurvi Karlos" data-bs-original-title="Nurvi Karlos">
+                  <img class="rounded-circle" src="https://demos.pixinvent.com/materialize-html-admin-template/assets/img/avatars/15.png" alt="Avatar">
+                </li>
+                <li><small class="text-muted">3 Profesionales</small></li>
+              </ul>
+            </div>
+            <div class="ms-auto">
+              <a href="javascript:void(0);" class="text-muted d-flex align-items-center"><i class="ri-wechat-line ri-24px me-1"></i> 20</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+</div>
+        </div>
+        <div class="modal fade" id="smallModal" tabindex="-1" style="display: none;" aria-hidden="true">
+          <div class="modal-dialog modal-sm modal-dialog-centered" role="document">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h4 class="modal-title" id="exampleModalLabel2">Profesional asignado</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              </div>
+                <div class="box">
+                  <div class="top-barD " ></div>
+                  <div class="top">
+                      <i aria-hidden="false" class="fa fa-check-circle"></i>
+                  </div>
+                  <div class="content">
+                      <img src="/img/avatarp.png" alt="">
+                      <strong style="font-size:1rem"><b>Amelia Centro Medico</b></strong>
+                      <p>Enfermería</p>
+                      <p><i class="ri-whatsapp-fill ri-24px me-1"></i> 2881209739</p>
+                      <p><i class="ri-nurse-fill ri-24px me-1"></i> 25 Servicios</p>
+                      <div class="Stars" style="--rating: 2.5;"></div>
+                  </div>
+                  <div class="btn">
+                    <button type="button" class="btn btn-label-linkedin waves-effect"><i class="tf-icons ri-eye-fill ri-16px me-2"></i>Perfil</button>
+                  </div>
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary waves-effect" data-bs-dismiss="modal">Close</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal fade" id="modalCenter" tabindex="-1" style="display: none;" aria-hidden="true">
+          <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h4 class="modal-title" id="modalCenterTitle">Modal title</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              </div>
+              <div class="modal-body">
+                <div class="row">
+                  <div class="col mb-6 mt-2">
+                    <div class="form-floating form-floating-outline">
+                      <input type="text" id="nameWithTitle" class="form-control" placeholder="Enter Name">
+                      <label for="nameWithTitle">Name</label>
+                    </div>
+                  </div>
+                </div>
+                <div class="row g-4">
+                  <div class="col mb-2">
+                    <div class="form-floating form-floating-outline">
+                      <input type="email" id="emailWithTitle" class="form-control" placeholder="xxxx@xxx.xx">
+                      <label for="emailWithTitle">Email</label>
+                    </div>
+                  </div>
+                  <div class="col mb-2">
+                    <div class="form-floating form-floating-outline">
+                      <input type="date" id="dobWithTitle" class="form-control">
+                      <label for="dobWithTitle">DOB</label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary waves-effect" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary waves-effect waves-light">Save changes</button>
+              </div>
+            </div>
+          </div>
+
+        
+
+
+        </div>
+<footer class="content-footer footer bg-footer-theme">
+<div class="container-xxl">
+  <div class="footer-container d-flex align-items-center justify-content-between py-4 flex-md-row flex-column">
+    <div class="text-body mb-2 mb-md-0">
+      © <script>
+      document.write(new Date().getFullYear())
+
+      </script> 
+      <span class="text-danger"> by <a href="/" target="_blank" class="footer-link"><i class="tf-icons ri-heart-fill"></i></span>Amelia</a>
+    </div>
+    <div class="d-none d-lg-inline-block">
+      
+      <a href="/" class="footer-link me-4" target="_blank">Licencia</a>
+      <a href="#" aria-disabled="true" title="Módulo pendiente de publicación" onclick="return false" target="_blank" class="footer-link me-4">Política de privacidad</a>
+      
+      
+      
+      
+      <a href="#" aria-disabled="true" title="Módulo pendiente de publicación" onclick="return false" target="_blank" class="footer-link d-none d-sm-inline-block">Soporte</a>
+      
+    </div>
+  </div>
+</div>
+</footer>
+        <div class="content-backdrop fade"></div>
+      </div>
+    </div>
+  </div>
+  <div class="layout-overlay layout-menu-toggle"></div>
+  <div class="drag-target" style="touch-action: pan-y; user-select: none; -webkit-user-drag: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"></div>
+</div>
+                <div class="modal fade" id="modalEstatus" tabindex="-1" aria-hidden="true">
+                  <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                      <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLabel1">Estatus del servicio</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                      </div>
+                      <div class="modal-body" id="divDetalleServ">
+                      </div>
+                      <div class="modal-footer">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-primary">Save changes</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+               <div class="modal fade" id="modalTurnos" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered modal-xl">
+                  <div class="modal-content">
+                    <div class="modal-header">
+                      <h5 class="modal-title">Selecciona los turnos para el servicio: 
+                        <input type="text" style="border: none;" disabled id="txtIdPedido" value="">
+                        <input type="text" style="border: none;" disabled id="txtIdServicioTurnos" value="" style="display: none;">
+                      </h5>
+                      <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                      <div class="container">
+                        <div class="row g-3 justify-content-center" id="divTurnos">
+                          <div class="col-md-4">
+                            <div class="card shadow-sm border-0 card-turno">
+                              <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                  <h6 class="mb-0 fw-semibold">Matutino</h6>
+                                  <input class="form-check-input turno-check" type="checkbox" data-turno="matutino">
+                                </div>
+                                <div class="row">
+                                  <div class="col-6">
+                                    <label class="form-label text-muted small">Inicio</label>
+                                    <input type="time" class="form-control hora-inicio" value="07:00">
+                                  </div>
+                                  <div class="col-6">
+                                    <label class="form-label text-muted small">Fin</label>
+                                    <input type="time" class="form-control hora-fin" value="15:00">
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-md-4">
+                            <div class="card shadow-sm border-0 card-turno">
+                              <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                  <h6 class="mb-0 fw-semibold">Vespertino</h6>
+                                  <input class="form-check-input turno-check" type="checkbox" data-turno="vespertino">
+                                </div>
+                                <div class="row">
+                                  <div class="col-6">
+                                    <label class="form-label text-muted small">Inicio</label>
+                                    <input type="time" class="form-control hora-inicio" value="07:00">
+                                  </div>
+                                  <div class="col-6">
+                                    <label class="form-label text-muted small">Fin</label>
+                                    <input type="time" class="form-control hora-fin" value="15:00">
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-md-4">
+                            <div class="card shadow-sm border-0 card-turno">
+                              <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                  <h6 class="mb-0 fw-semibold">Nocturno</h6>
+                                  <input class="form-check-input turno-check" type="checkbox" data-turno="nocturno">
+                                </div>
+                                <div class="row">
+                                  <div class="col-6">
+                                    <label class="form-label text-muted small">Inicio</label>
+                                    <input type="time" class="form-control hora-inicio" value="07:00">
+                                  </div>
+                                  <div class="col-6">
+                                    <label class="form-label text-muted small">Fin</label>
+                                    <input type="time" class="form-control hora-fin" value="15:00">
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-md-6">
+                            <div class="card shadow-sm border-0 card-turno">
+                              <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                  <h6 class="mb-0 fw-semibold">Día</h6>
+                                  <input class="form-check-input turno-check" type="checkbox" data-turno="día">
+                                </div>
+                                <div class="row">
+                                  <div class="col-6">
+                                    <label class="form-label text-muted small">Inicio</label>
+                                    <input type="time" class="form-control hora-inicio" value="07:00">
+                                  </div>
+                                  <div class="col-6">
+                                    <label class="form-label text-muted small">Fin</label>
+                                    <input type="time" class="form-control hora-fin" value="15:00">
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-md-6">
+                            <div class="card shadow-sm border-0 card-turno">
+                              <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                  <h6 class="mb-0 fw-semibold">Noche</h6>
+                                  <input class="form-check-input turno-check" type="checkbox" data-turno="noche">
+                                </div>
+                                <div class="row">
+                                  <div class="col-6">
+                                    <label class="form-label text-muted small">Inicio</label>
+                                    <input type="time" class="form-control hora-inicio" value="07:00">
+                                  </div>
+                                  <div class="col-6">
+                                    <label class="form-label text-muted small">Fin</label>
+                                    <input type="time" class="form-control hora-fin" value="15:00">
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-md-6">
+                            <div class="card shadow-sm border-0 card-turno">
+                              <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                  <h6 class="mb-0 fw-semibold">24 Horas</h6>
+                                  <input class="form-check-input turno-check" type="checkbox" data-turno="24 Horas">
+                                </div>
+                                <div class="row">
+                                  <div class="col-6">
+                                    <label class="form-label text-muted small">Inicio</label>
+                                    <input type="time" class="form-control hora-inicio" value="07:00">
+                                  </div>
+                                  <div class="col-6">
+                                    <label class="form-label text-muted small">Fin</label>
+                                    <input type="time" class="form-control hora-fin" value="15:00">
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="modal-footer">
+                      <button class="btn btn-outline-danger" data-bs-dismiss="modal">Cancelar</button>
+                      <button class="btn btn-primary" onclick="guardarTurnos()">Guardar</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+                <div class="modal fade" id="modalTurnosAsignados" tabindex="-1" aria-hidden="true">
+                  <div class="modal-dialog modal-lg" role="document">
+                    <div class="modal-content">
+                      <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalTurnos">Turnos Asignados</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                      </div>
+                      <div class="modal-body" id="divTurnosAsignados">
+                      </div>
+                      <div class="modal-footer">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-primary">Guardar Cambios</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+
+
+
+                <div class="modal fade" id="modalAjustesServicios" tabindex="-1" aria-hidden="true">
+                  <div class="modal-dialog modal-dialog-centered modal-xl">
+                    <div class="modal-content">
+                      <div class="modal-header">
+                        <h5 class="modal-title">Ajustes del servicio: 
+                          <input type="text" style="border: none; width: auto;" disabled id="txtIdPedidoAjustes" value="Pedido n.° 32543"></h5>
+                            
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                      </div>
+                      <div class="modal-body">
+                        
+                        
+          
+                            
+                              
+                            
+                              <div class="row">
+
+                                
+
+                                <div class="col-12 col-lg-8">
+
+
+
+
+                                  <div class="card mb-6">
+                                    <div class="card-body">
+                                      <h5 class="card-title mb-1">
+                                        <b>Datos del Cliente</b>
+                                    </h5>
+                                      <div class="d-flex justify-content-start align-items-center mb-6">
+                                        <div class="avatar me-3">
+                                          <img src="img/avatar.png" alt="Avatar" class="rounded-circle">
+                                        </div>
+                                        <div class="d-flex flex-column">
+                                          <a href="#" aria-disabled="true" title="Módulo pendiente de publicación" onclick="return false">
+                                            <h6 class="mb-0"><font dir="auto" style="vertical-align: inherit;">
+                                              <font dir="auto" style="vertical-align: inherit;" id="lblPacienteAjustes">Arthur Villavicencio</font></font></h6>
+                                          </a>
+                                          <span><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;" id="lblIdPacienteAjustes">ID de cliente: #58909</font></font></span>
+                                        </div>
+                                      </div>
+                                      
+                                      <div class="d-flex justify-content-between">
+                                        <h6 class="mb-1"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Información de contacto</font></font></h6>
+                                        
+                                      </div>
+                                      <p class="mb-1"><font dir="auto" style="vertical-align: inherit;">
+                                        <font dir="auto" style="vertical-align: inherit;">Correo electrónico: <b id="lblEmailClienteAjustes">demo@example.invalid</b></font></font></p>
+                                      <p class="mb-1"><font dir="auto" style="vertical-align: inherit;">
+                                        <font dir="auto" style="vertical-align: inherit;">Móvil: <b id="lblTelefonoClienteAjustes">2881209736</b></font></font></p>
+                                    </div>
+                                  </div>
+
+
+
+                                  <div class="card mb-6" >
+                                    <div class="card-datatable" >
+
+                                      <div id="DataTables_Table_0_wrapper" class="dt-container dt-bootstrap5 dt-empty-footer">
+                                        <div class="row card-header mx-0 px-5 py-md-0">
+                                          <div class="d-md-flex justify-content-between align-items-center dt-layout-start col-md-auto me-auto px-0">
+                                            <h5 class="card-title mb-0 text-nowrap text-md-start text-center">
+                                              <font dir="auto" style="vertical-align: inherit;">
+                                                <font dir="auto" style="vertical-align: inherit;">Lista de servicios</font></font></h5></div>
+                                                <div class="d-md-flex justify-content-between align-items-center dt-layout-end col-md-auto ms-auto px-0" >
+                                                  <div class="dt-search">
+                                                   
+                                                    <label for="dt-search-0"></label></div></div></div>
+                                                    <div class="justify-content-between dt-layout-table" style="height: 250px; overflow: scroll;">
+                                                      <div class="d-md-flex justify-content-between align-items-center dt-layout-full table-responsive">
+
+                                                        <table class="table datatables-academy-course dataTable dtr-column" id="DataTables_Table_0" 
+                                                        aria-describedby="DataTables_Table_0_info" style="width: 100%;">
+                                        <thead>
+                                          <tr>
+                                            
+                                            <th data-dt-column="2" rowspan="1" colspan="1" class="dt-orderable-asc dt-orderable-desc dt-ordering-desc" aria-sort="descending" aria-label="Nombre del curso: Activar para eliminar la clasificación" tabindex="0">
+                                              <span class="dt-column-title" role="button"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Nombre del curso</font></font></span>
+                                              <span class="dt-column-order"></span>
+                                            </th>
+                                            <th data-dt-column="3" rowspan="1" colspan="1" class="dt-orderable-asc dt-orderable-desc" aria-label="Tiempo: Activar para ordenar" tabindex="0">
+                                              <span class="dt-column-title" role="button"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Tiempo</font></font></span>
+                                              <span class="dt-column-order"></span>
+                                            </th>
+                                            <th class="w-25 dt-orderable-asc dt-orderable-desc" data-dt-column="4" rowspan="1" colspan="1" aria-label="Progreso: Activar para ordenar" tabindex="0">
+                                              <span class="dt-column-title" role="button"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Progreso</font></font></span>
+                                              <span class="dt-column-order"></span>
+                                            </th>
+                                            <th class="w-25 dt-orderable-asc dt-orderable-desc" data-dt-column="5" rowspan="1" colspan="1" aria-label="Estado: Activar para ordenar" tabindex="0">
+                                              <span class="dt-column-title" role="button"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Estado</font></font></span><span class="dt-column-order"></span></th></tr>
+                                        </thead><tbody>
+                                          <tr>
+                                            
+                                            <td class="sorting_1">
+                                                  <div class="d-flex align-items-center">
+                                                    <div class="form-check">
+                                                      <input class="form-check-input servicioSeleccionado"
+                                                             type="radio"
+                                                             name="servicioSeleccionado"
+                                                             value="1">
+                                                  </div>
+                                                      <div>
+                                                          <a class="text-heading text-truncate fw-medium mb-2 text-wrap" href="#" aria-disabled="true" title="Módulo pendiente de publicación" onclick="return false"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">
+                                                              Servicio de enfermeria 30 dias
+                                                          </font></font></a>
+                                                          
+                                                      </div>
+                                                  </div>
+                                              </td>
+                                              <td>
+                                                <span class="fw-medium text-nowrap text-heading"><font dir="auto" style="vertical-align: inherit;">
+                                                <font dir="auto" style="vertical-align: inherit;">2h 9m</font></font></span></td>
+                                                <td>
+                                                  <div class="d-flex align-items-center gap-3">
+                                                      <p class="fw-medium mb-0 text-heading"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">24%</font></font></p>
+                                                      <div class="progress bg-label-primary w-100" style="height: 8px;">
+                                                          <div class="progress-bar" style="width: 24%" aria-valuenow="24%" aria-valuemin="0" aria-valuemax="100">
+                                                          </div>
+                                                      </div>
+                                                      <small><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">25/6</font></font></small>
+                                                  </div>
+                                              </td><td>
+                                                  <div class="d-flex align-items-center justify-content-between">
+                                                      <div class="d-flex align-items-center w-px-75">
+                                                          <i class="icon-base ri ri-group-line icon-24px me-1_5 text-primary"></i>
+                                                          <span><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">44</font></font></span>
+                                                      </div>
+                                                     
+                                                  </div>
+                                              </td></tr>
+                                              <tr>
+                                              
+                                                <td class="sorting_1">
+                                                  <div class="d-flex align-items-center">
+                                                    <div class="form-check">
+                                                      <input class="form-check-input servicioSeleccionado"
+                                                             type="radio"
+                                                             name="servicioSeleccionado"
+                                                             value="1">
+                                                  </div>
+                                                      <div>
+                                                          <a class="text-heading text-truncate fw-medium mb-2 text-wrap" href="#" aria-disabled="true" title="Módulo pendiente de publicación" onclick="return false"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">
+                                                              Terapia fisica 7 dias
+                                                          </font></font></a>
+                                                          
+                                                      </div>
+                                                  </div>
+                                              </td><td><span class="fw-medium text-nowrap text-heading"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">19h 21m</font></font></span></td><td>
+                                                  <div class="d-flex align-items-center gap-3">
+                                                      <p class="fw-medium mb-0 text-heading"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">13%</font></font></p>
+                                                      <div class="progress bg-label-primary w-100" style="height: 8px;">
+                                                          <div class="progress-bar" style="width: 13%" aria-valuenow="13%" aria-valuemin="0" aria-valuemax="100">
+                                                          </div>
+                                                      </div>
+                                                      <small><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">13/100</font></font></small>
+                                                  </div>
+                                              </td><td>
+                                                  <div class="d-flex align-items-center justify-content-between">
+                                                      <div class="d-flex align-items-center w-px-75">
+                                                          <i class="icon-base ri ri-group-line icon-24px me-1_5 text-primary"></i>
+                                                          <span><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">193</font></font></span>
+                                                      </div>
+                                                      
+                                                  </div>
+                                              </td></tr>
+                                              <tr>
+                                                  </tbody>
+                                      <tfoot></tfoot></table>
+                                    
+                                    </div></div>
+                                   
+                                                        </div>
+
+                                      
+                                     
+
+                                    </div>
+                                  </div>
+                                 
+                                </div>
+                                <div class="col-12 col-lg-4">
+                                
+
+                                  <div class="card mb-6">
+
+                                    <div class="card-header">
+                                        <h5 class="card-title mb-1">
+                                            <b>Modificar Fecha de Servicio</b>
+                                        </h5>
+                                    </div>
+                                
+                                    <div class="card-body">
+                                
+                                        
+                                        <div class="mb-4">
+
+                                          <label class="form-label fw-medium d-block mb-3">
+                                              Tipo de selección
+                                          </label>
+                                      
+                                          <div class="row text-center">
+                                      
+                                              <div class="col-6">
+                                                  <input class="form-check-input"
+                                                         type="radio"
+                                                         name="tipoFecha"
+                                                         id="tipoLibre"
+                                                         value="libre"
+                                                         checked>
+                                                  <div class="small mt-2">
+                                                      Libre
+                                                  </div>
+                                              </div>
+                                      
+                                              <div class="col-6">
+                                                  <input class="form-check-input"
+                                                         type="radio"
+                                                         name="tipoFecha"
+                                                         id="tipoRango"
+                                                         value="rango">
+                                                  <div class="small mt-2">
+                                                      Rango
+                                                  </div>
+                                              </div>
+                                      
+                                              
+                                      
+                                          </div>
+                                      
+                                      </div>
+                                
+                                        
+                                        <div id="divLibre">
+                                
+                                            <label class="form-label">
+                                                Seleccione las fechas requeridas
+                                            </label>
+                                
+                                            <div id="flatpickr-multi"></div>
+                                
+                                        </div>
+                                
+                                        
+                                        <div id="divRango" style="display:none;">
+                                
+                                            <label class="form-label">
+                                                Seleccione el rango de fechas
+                                            </label>
+                                
+                                            <div id="flatpickr-range"></div>
+                                
+                                        </div>
+                                
+                                        
+                                        <div id="divDias2" style="display:none;">
+                                
+                                            <div class="row mb-4">
+                                
+                                                <div class="col-md-8">
+                                                    <label >
+                                                        Cantidad de días
+                                                    </label>
+                                                </div>
+                                                <div class="col-md-4">
+                                                  <div class="form-floating form-floating-outline">
+                                                      <input type="number"
+                                                             class="form-control"
+                                                             id="cantidadDias"
+                                                             min="1"
+                                                             value="10">
+                                                      <label for="cantidadDias">
+                                                          Días
+                                                      </label>
+                                                  </div>
+                                              </div>
+                                
+                                            </div>
+                                
+                                            <label class="form-label">
+                                                Días permitidos
+                                            </label>
+                                
+                                            <div class="row text-center mt-3">
+                                
+                                                <div class="col">
+                                                    <input class="form-check-input diaSemana"
+                                                           type="checkbox"
+                                                           value="1"
+                                                           id="lunes"
+                                                           checked>
+                                
+                                                    <div class="small mt-1">
+                                                        Lun
+                                                    </div>
+                                                </div>
+                                
+                                                <div class="col">
+                                                    <input class="form-check-input diaSemana"
+                                                           type="checkbox"
+                                                           value="2"
+                                                           id="martes"
+                                                           checked>
+                                
+                                                    <div class="small mt-1">
+                                                        Mar
+                                                    </div>
+                                                </div>
+                                
+                                                <div class="col">
+                                                    <input class="form-check-input diaSemana"
+                                                           type="checkbox"
+                                                           value="3"
+                                                           id="miercoles"
+                                                           checked>
+                                
+                                                    <div class="small mt-1">
+                                                        Mié
+                                                    </div>
+                                                </div>
+                                
+                                                <div class="col">
+                                                    <input class="form-check-input diaSemana"
+                                                           type="checkbox"
+                                                           value="4"
+                                                           id="jueves"
+                                                           checked>
+                                
+                                                    <div class="small mt-1">
+                                                        Jue
+                                                    </div>
+                                                </div>
+                                
+                                                <div class="col">
+                                                    <input class="form-check-input diaSemana"
+                                                           type="checkbox"
+                                                           value="5"
+                                                           id="viernes"
+                                                           checked>
+                                
+                                                    <div class="small mt-1">
+                                                        Vie
+                                                    </div>
+                                                </div>
+                                
+                                                <div class="col">
+                                                    <input class="form-check-input diaSemana"
+                                                           type="checkbox"
+                                                           value="6"
+                                                           id="sabado">
+                                
+                                                    <div class="small mt-1">
+                                                        Sáb
+                                                    </div>
+                                                </div>
+                                
+                                                <div class="col">
+                                                    <input class="form-check-input diaSemana"
+                                                           type="checkbox"
+                                                           value="0"
+                                                           id="domingo">
+                                
+                                                    <div class="small mt-1">
+                                                        Dom
+                                                    </div>
+                                                </div>
+
+                                                
+                                
+                                            </div>
+                                
+                                        </div>
+
+
+                                        <h6 class="mb-1"><a href=" javascript:;" >
+                                          
+                                          <font dir="auto" style="vertical-align: inherit;">Editar</font></a>
+                                        </h6>
+
+                                
+                                    </div>
+                                    <input type="hidden" id="fechasLibres">
+                                    <input type="hidden" id="fechasRango">
+                                
+                                </div>
+                                  
+                                
+                                 
+
+                                
+                                </div>
+                              </div>
+                            
+                            
+                            <div class="modal fade" id="editUser" tabindex="-1" aria-hidden="true">
+                              <div class="modal-dialog modal-lg modal-simple modal-edit-user">
+                                <div class="modal-content">
+                                  <div class="modal-body p-0">
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                    <div class="text-center mb-6">
+                                      <h4 class="mb-2">Edit User Information</h4>
+                                      <p class="mb-6">Updating user details will receive a privacy audit.</p>
+                                    </div>
+                                    <form id="editUserForm" class="row g-5" onsubmit="return false">
+                                      <div class="col-12 col-md-6">
+                                        <div class="form-floating form-floating-outline">
+                                          <input type="text" id="modalEditUserFirstName" name="modalEditUserFirstName" class="form-control" value="Oliver" placeholder="Oliver">
+                                          <label for="modalEditUserFirstName">First Name</label>
+                                        </div>
+                                      </div>
+                                      <div class="col-12 col-md-6">
+                                        <div class="form-floating form-floating-outline">
+                                          <input type="text" id="modalEditUserLastName" name="modalEditUserLastName" class="form-control" value="Queen" placeholder="Queen">
+                                          <label for="modalEditUserLastName">Last Name</label>
+                                        </div>
+                                      </div>
+                                      <div class="col-12">
+                                        <div class="form-floating form-floating-outline">
+                                          <input type="text" id="modalEditUserName" name="modalEditUserName" class="form-control" value="oliver.queen" placeholder="oliver.queen">
+                                          <label for="modalEditUserName">Username</label>
+                                        </div>
+                                      </div>
+                                      <div class="col-12 col-md-6">
+                                        <div class="form-floating form-floating-outline">
+                                          <input type="text" id="modalEditUserEmail" name="modalEditUserEmail" class="form-control" value="demo@example.invalid" placeholder="demo@example.invalid">
+                                          <label for="modalEditUserEmail">Email</label>
+                                        </div>
+                                      </div>
+                                      <div class="col-12 col-md-6">
+                                        <div class="form-floating form-floating-outline">
+                                          <select id="modalEditUserStatus" name="modalEditUserStatus" class="form-select" aria-label="Default select example">
+                                            <option value="1" selected="">Active</option>
+                                            <option value="2">Inactive</option>
+                                            <option value="3">Suspended</option>
+                                          </select>
+                                          <label for="modalEditUserStatus">Status</label>
+                                        </div>
+                                      </div>
+                                      <div class="col-12 col-md-6">
+                                        <div class="form-floating form-floating-outline">
+                                          <input type="text" id="modalEditTaxID" name="modalEditTaxID" class="form-control modal-edit-tax-id" placeholder="123 456 7890">
+                                          <label for="modalEditTaxID">Tax ID</label>
+                                        </div>
+                                      </div>
+                                      <div class="col-12 col-md-6">
+                                        <div class="input-group input-group-merge">
+                                          <span class="input-group-text">US (+1)</span>
+                                          <div class="form-floating form-floating-outline">
+                                            <input type="text" id="modalEditUserPhone" name="modalEditUserPhone" class="form-control phone-number-mask" value="+1 609 933 4422" placeholder="+1 609 933 4422">
+                                            <label for="modalEditUserPhone">Phone Number</label>
+                                          </div>
+                                        </div>
+                                      </div>
+                                      <div class="col-12 col-md-6">
+                                        <div class="form-floating form-floating-outline">
+                                          <tags class="tagify  form-control h-auto" tabindex="-1">
+                                                <tag title="English" contenteditable="false" tabindex="-1" class="tagify__tag tagify--noAnim" value="English"><x title="" tabindex="-1" class="tagify__tag__removeBtn" role="button" aria-label="remove tag"></x><div><span autocapitalize="false" autocorrect="off" spellcheck="false" class="tagify__tag-text">English</span></div></tag><span contenteditable="" tabindex="0" data-placeholder="select technologies" aria-placeholder="select technologies" class="tagify__input" role="textbox" autocapitalize="false" autocorrect="off" aria-autocomplete="both" aria-multiline="false"></span>
+                                            ​
+                                    </tags><input id="modalEditUserLanguage" name="modalEditUserLanguage" class="form-control h-auto" placeholder="select technologies" value="English" tabindex="-1">
+                                          <label for="modalEditUserLanguage">Custom List Suggestions</label>
+                                        </div>
+                                      </div>
+                                      <div class="col-12 col-md-6">
+                                        <div class="form-floating form-floating-outline form-floating-select2">
+                                          <select id="modalEditUserCountry" name="modalEditUserCountry" class="select2 form-select select2-hidden-accessible" data-allow-clear="true" tabindex="-1" aria-hidden="true" data-select2-id="modalEditUserCountry">
+                                            <option value="">Select</option>
+                                            <option value="Australia">Australia</option>
+                                            <option value="Bangladesh">Bangladesh</option>
+                                            <option value="Belarus">Belarus</option>
+                                            <option value="Brazil">Brazil</option>
+                                            <option value="Canada">Canada</option>
+                                            <option value="China">China</option>
+                                            <option value="France">France</option>
+                                            <option value="Germany">Germany</option>
+                                            <option value="India" selected="" data-select2-id="31">India</option>
+                                            <option value="Indonesia">Indonesia</option>
+                                            <option value="Israel">Israel</option>
+                                            <option value="Italy">Italy</option>
+                                            <option value="Japan">Japan</option>
+                                            <option value="Korea">Korea, Republic of</option>
+                                            <option value="Mexico">Mexico</option>
+                                            <option value="Philippines">Philippines</option>
+                                            <option value="Russia">Russian Federation</option>
+                                            <option value="South Africa">South Africa</option>
+                                            <option value="Thailand">Thailand</option>
+                                            <option value="Turkey">Turkey</option>
+                                            <option value="Ukraine">Ukraine</option>
+                                            <option value="United Arab Emirates">United Arab Emirates</option>
+                                            <option value="United Kingdom">United Kingdom</option>
+                                            <option value="United States">United States</option>
+                                          </select><span class="select2 select2-container select2-container--default" dir="ltr" data-select2-id="30" style="width: auto;"><span class="selection"><span class="select2-selection select2-selection--single" role="combobox" aria-haspopup="true" aria-expanded="false" tabindex="0" aria-disabled="false" aria-labelledby="select2-modalEditUserCountry-container"><span class="select2-selection__rendered" id="select2-modalEditUserCountry-container" role="textbox" aria-readonly="true" title="India"><span class="select2-selection__clear" title="Remove all items" data-select2-id="32">×</span>India</span><span class="select2-selection__arrow" role="presentation"><b role="presentation"></b></span></span></span><span class="dropdown-wrapper" aria-hidden="true"></span></span>
+                                          <label for="modalEditUserCountry">Country</label>
+                                        </div>
+                                      </div>
+                                      <div class="col-12">
+                                        <div class="form-check form-switch">
+                                          <input type="checkbox" class="form-check-input" id="editBillingAddress">
+                                          <label for="editBillingAddress" class="text-heading">Use as a billing address?</label>
+                                        </div>
+                                      </div>
+                                      <div class="col-12 text-center">
+                                        <button type="submit" class="btn btn-primary me-3 waves-effect waves-light">Submit</button>
+                                        <button type="reset" class="btn btn-outline-secondary waves-effect" data-bs-dismiss="modal" aria-label="Close">Cancel</button>
+                                      </div>
+                                    </form>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                            
+                            
+                              
+                            <div class="modal fade" id="addNewAddress" tabindex="-1" aria-hidden="true">
+                              <div class="modal-dialog modal-lg modal-simple modal-add-new-address">
+                                <div class="modal-content">
+                                  <div class="modal-body p-0">
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                    <div class="text-center mb-6">
+                                      <h4 class="address-title mb-2">Add New Address</h4>
+                                      <p class="address-subtitle">Add new address for express delivery</p>
+                                    </div>
+                                    <form id="addNewAddressForm" class="row g-5 fv-plugins-bootstrap5 fv-plugins-framework" onsubmit="return false" novalidate="novalidate">
+                                      <div class="col-12 form-control-validation">
+                                        <div class="row g-5">
+                                          <div class="col-md mb-md-0">
+                                            <div class="form-check custom-option custom-option-basic checked">
+                                              <label class="form-check-label custom-option-content" for="customRadioHome">
+                                                <input name="customRadioTemp" class="form-check-input" type="radio" value="" id="customRadioHome" checked="">
+                                                <span class="custom-option-header">
+                                                  <span class="h6 mb-0 d-flex align-items-center"><i class="icon-base ri ri-home-smile-2-line icon-20px me-1"></i>Home</span>
+                                                </span>
+                                                <span class="custom-option-body">
+                                                  <small>Delivery time (9am – 9pm)</small>
+                                                </span>
+                                              </label>
+                                            </div>
+                                          </div>
+                                          <div class="col-md mb-md-0">
+                                            <div class="form-check custom-option custom-option-basic">
+                                              <label class="form-check-label custom-option-content" for="customRadioOffice">
+                                                <input name="customRadioTemp" class="form-check-input" type="radio" value="" id="customRadioOffice">
+                                                <span class="custom-option-header">
+                                                  <span class="h6 mb-0 d-flex align-items-center"><i class="icon-base ri ri-building-line icon-20px me-1"></i>Office</span>
+                                                </span>
+                                                <span class="custom-option-body">
+                                                  <small>Delivery time (9am – 5pm) </small>
+                                                </span>
+                                              </label>
+                                            </div>
+                                          </div>
+                                        </div>
+                                      </div>
+                                      <div class="col-12 form-control-validation col-md-6 fv-plugins-icon-container">
+                                        <div class="form-floating form-floating-outline">
+                                          <input type="text" id="modalAddressFirstName" name="modalAddressFirstName" class="form-control" placeholder="John">
+                                          <label for="modalAddressFirstName">First Name</label>
+                                        </div>
+                                      <div class="fv-plugins-message-container fv-plugins-message-container--enabled invalid-feedback"></div></div>
+                                      <div class="col-12 form-control-validation col-md-6 fv-plugins-icon-container">
+                                        <div class="form-floating form-floating-outline">
+                                          <input type="text" id="modalAddressLastName" name="modalAddressLastName" class="form-control" placeholder="Doe">
+                                          <label for="modalAddressLastName">Last Name</label>
+                                        </div>
+                                      <div class="fv-plugins-message-container fv-plugins-message-container--enabled invalid-feedback"></div></div>
+                                      <div class="col-12">
+                                        <div class="form-floating form-floating-outline form-floating-select2">
+                                          <select id="modalAddressCountry" name="modalAddressCountry" class="select2 form-select select2-hidden-accessible" data-allow-clear="true" tabindex="-1" aria-hidden="true" data-select2-id="modalAddressCountry">
+                                            <option value="" data-select2-id="59">Select</option>
+                                            <option value="Australia">Australia</option>
+                                            <option value="Bangladesh">Bangladesh</option>
+                                            <option value="Belarus">Belarus</option>
+                                            <option value="Brazil">Brazil</option>
+                                            <option value="Canada">Canada</option>
+                                            <option value="China">China</option>
+                                            <option value="France">France</option>
+                                            <option value="Germany">Germany</option>
+                                            <option value="India">India</option>
+                                            <option value="Indonesia">Indonesia</option>
+                                            <option value="Israel">Israel</option>
+                                            <option value="Italy">Italy</option>
+                                            <option value="Japan">Japan</option>
+                                            <option value="Korea">Korea, Republic of</option>
+                                            <option value="Mexico">Mexico</option>
+                                            <option value="Philippines">Philippines</option>
+                                            <option value="Russia">Russian Federation</option>
+                                            <option value="South Africa">South Africa</option>
+                                            <option value="Thailand">Thailand</option>
+                                            <option value="Turkey">Turkey</option>
+                                            <option value="Ukraine">Ukraine</option>
+                                            <option value="United Arab Emirates">United Arab Emirates</option>
+                                            <option value="United Kingdom">United Kingdom</option>
+                                            <option value="United States">United States</option>
+                                          </select><span class="select2 select2-container select2-container--default" dir="ltr" data-select2-id="58" style="width: auto;"><span class="selection"><span class="select2-selection select2-selection--single" role="combobox" aria-haspopup="true" aria-expanded="false" tabindex="0" aria-disabled="false" aria-labelledby="select2-modalAddressCountry-container"><span class="select2-selection__rendered" id="select2-modalAddressCountry-container" role="textbox" aria-readonly="true"><span class="select2-selection__placeholder">Select value</span></span><span class="select2-selection__arrow" role="presentation"><b role="presentation"></b></span></span></span><span class="dropdown-wrapper" aria-hidden="true"></span></span>
+                                          <label for="modalAddressCountry">Country</label>
+                                        </div>
+                                      </div>
+                                      <div class="col-12">
+                                        <div class="form-floating form-floating-outline">
+                                          <input type="text" id="modalAddressAddress1" name="modalAddressAddress1" class="form-control" placeholder="12, Business Park">
+                                          <label for="modalAddressAddress1">Address Line 1</label>
+                                        </div>
+                                      </div>
+                                      <div class="col-12">
+                                        <div class="form-floating form-floating-outline">
+                                          <input type="text" id="modalAddressAddress2" name="modalAddressAddress2" class="form-control" placeholder="Mall Road">
+                                          <label for="modalAddressAddress2">Address Line 2</label>
+                                        </div>
+                                      </div>
+                                      <div class="col-12 col-md-6">
+                                        <div class="form-floating form-floating-outline">
+                                          <input type="text" id="modalAddressLandmark" name="modalAddressLandmark" class="form-control" placeholder="Nr. Hard Rock Cafe">
+                                          <label for="modalAddressLandmark">Landmark</label>
+                                        </div>
+                                      </div>
+                                      <div class="col-12 col-md-6">
+                                        <div class="form-floating form-floating-outline">
+                                          <input type="text" id="modalAddressCity" name="modalAddressCity" class="form-control" placeholder="Los Angeles">
+                                          <label for="modalAddressCity">City</label>
+                                        </div>
+                                      </div>
+                                      <div class="col-12 col-md-6">
+                                        <div class="form-floating form-floating-outline">
+                                          <input type="text" id="modalAddressState" name="modalAddressState" class="form-control" placeholder="California">
+                                          <label for="modalAddressLandmark">State</label>
+                                        </div>
+                                      </div>
+                                      <div class="col-12 col-md-6">
+                                        <div class="form-floating form-floating-outline">
+                                          <input type="text" id="modalAddressZipCode" name="modalAddressZipCode" class="form-control" placeholder="99950">
+                                          <label for="modalAddressZipCode">Zip Code</label>
+                                        </div>
+                                      </div>
+                                      <div class="col-12 mt-6">
+                                        <div class="form-check form-switch">
+                                          <input type="checkbox" class="form-check-input" id="billingAddress">
+                                          <label for="billingAddress">Use as a billing address?</label>
+                                        </div>
+                                      </div>
+                                      <div class="col-12 mt-6 d-flex flex-wrap justify-content-center gap-4 row-gap-4">
+                                        <button type="submit" class="btn btn-primary waves-effect waves-light">Submit</button>
+                                        <button type="reset" class="btn btn-outline-secondary waves-effect" data-bs-dismiss="modal" aria-label="Close">Cancel</button>
+                                      </div>
+                                    <input type="hidden"></form>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                            
+                            
+                            
+                                   
+
+                       
+                    
+                      </div>
+                      <div class="modal-footer">
+                        <button class="btn btn-outline-danger delete-order waves-effect"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Eliminar pedido</font></font></button>
+                               
+                        <button class="btn btn-outline-danger" data-bs-dismiss="modal">Cancelar</button>
+                        <button class="btn btn-primary" onclick="guardarTurnos()">Guardar</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+          
+              
+            
+            <div class="modal fade" id="modalProgramacionTurnosA" tabindex="-1">
+                <div class="modal-dialog modal-xl modal-dialog-scrollable">
+                    <div class="modal-content">
+
+                        <div class="modal-header border-0">
+                          <a class="text-body-secondary " >Programación de Turnos - Servicio <b><span id="lblIdServicioModal"></span></b></a>
+                          <input id="txtFechaInicioModal" style="display: none;" value=""> 
+                          <input id="txtFechaFinModal" style="display: none;" value=""> 
+
+                          <input id="txtHoraInicioModal" style="display: none;" value=""> 
+                          <input id="txtHoraFinModal" style="display: none;" value=""> 
+
+                          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+            
+                        <div class="modal-body bg-light">
+                            
+                            <div class="row g-4">
+                                
+                                <div class="col-lg-12 col-md-100">
+                                    <div class="card shadow-sm h-100">
+                                        
+                                        <div class="card-header bg-white py-3" style="display: block;">
+                                            <div class="row g-2 align-items-center">
+                                                <div class="col-sm-4">
+                                                   
+                                                    <div class="input-group" style="display: none;">
+                                                      <span class="input-group-text"><i class="ri-search-line"></i></span>
+                                                      <select class="form-select" id="">
+                                                          <option>Seleccionar profesional...</option>
+                                                          <option value="100" selected>Carlos Garcia</option>
+                                                          <option value="1373">Arturo Villavicencio</option>
+                                                          <option value="300">Pedro Ruiz</option>
+                                                      </select>
+                                                  </div>
+
+                                                  <div class="input-group input-group-merge">
+                                                    <div class="form-floating form-floating-outline">
+                                                      <select class="form-select" id="selectProfesionales" name="tipoServicio">
+                                                        <option value="" selected disabled>Seleccione una opción</option>
+                                                        <option value="consulta">Consulta médica</option>
+                                                        <option value="enfermeria">Servicio de enfermería</option>
+                                                        <option value="rehabilitacion">Rehabilitación</option>
+                                                        <option value="cuidados_domicilio">Cuidados a domicilio</option>
+                                                        <option value="urgencia">Atención de urgencia</option>
+                                                      </select>
+                                                      <label for="txtNombreSuc">Selecciona el profesional de salud</label>
+                                                    </div>
+                                                  </div>
+
+                                                 
+                                                   
+                                                 
+
+                                                </div>
+
+                                                <div class="col-sm-2">
+                                                  <select class="form-select" id="selectTipoTurnos">
+                                                    <option value="0">Turno</option>
+                                                    <option value="matutino" selected>Matutino</option>
+                                                    <option value="vespertino">Vespertino</option>
+                                                    <option value="nocturno">Nocturno</option>
+                                                    <option value="día">Dia</option>
+                                                    <option value="noche">Noche</option>
+                                                    <option value="24h">24Hrs</option>
+                                                </select>
+                                                </div>
+
+                                                <div class="col-sm-6">
+                                                  <div class=" text-md-end">
+                                                      <button class="btn btn-outline-secondary me-2" id="btnSeleccionarTodos">Marcar Todos</button>
+                                                      
+                                                      <button class="btn btn-success" id="btnAsignarMarcados">Asignar Marcados</button>
+                                                  </div>
+                                                </div>
+                                            </div>
+                                        </div>
+            
+                                        <div class="card-body overflow-auto" style="max-height: 450px;">
+                                            
+                                            <div class="card mb-3 border-start border-primary border-3">
+                                                <div class="card-body p-3">
+                                                    <div class="row align-items-center">
+
+                                                      <style>
+                                                        .dias-turnos{
+                                                            display:grid;
+                                                            grid-template-columns:repeat(7,1fr);
+                                                            gap:.5rem;
+                                                        }
+
+                                                        .nombre-profesional{
+                                                            font-size:0.8rem;
+                                                            white-space: nowrap;
+                                                            overflow: hidden;
+                                                            text-overflow: ellipsis;
+                                                            width: 90px; /* ajusta según tu diseño */
+                                                        }
+
+                                                        #divDias{
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: #fff;
+}
+                                                      </style>
+
+
+                                                      <div class="dias-turnos" id="divDias">                                                     
+                                                          
+                                                      </div>
+
+                                                      <div class="dias-turnos" id="divCardsTurnos">
+
+                                                      </div>
+
+                                            </div>
+            
+                                        </div> 
+                                    </div>
+                                </div>
+            
+                            </div> 
+            
+                        </div>
+                    </div>
+                </div>
+            </div>
+                </div>
+            </div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+  const popoverTriggerList = document.querySelectorAll('[data-bs-toggle="popover"]');
+  popoverTriggerList.forEach(function (el) {
+      const popover = new bootstrap.Popover(el);
+      el.addEventListener('shown.bs.popover', function () {
+          setTimeout(() => {
+              popover.hide();
+          }, 3000); // 3 segundos
+      });
+  });
+
+  });
+
+
+  
+
+  document.querySelectorAll('input[name="tipoFecha"]').forEach(radio => {
+
+radio.addEventListener('change', function () {
+
+    document.getElementById('divLibre').style.display = 'none';
+    document.getElementById('divRango').style.display = 'none';
+    document.getElementById('divDias').style.display = 'none';
+
+    if (this.value === 'libre') {
+        document.getElementById('divLibre').style.display = 'block';
+    }
+
+    if (this.value === 'rango') {
+        document.getElementById('divRango').style.display = 'block';
+    }
+
+    if (this.value === 'dias') {
+        document.getElementById('divDias').style.display = 'block';
+    }
+
+});
+
+});
+
+
+
+
+document.addEventListener('change', function(e) {
+
+    if (!e.target.classList.contains('servicioSeleccionado')) {
+        return;
+    }
+
+    let idServicio = e.target.value;
+
+    cargarDetalleServicio(idServicio);
+
+    document.querySelectorAll('.servicioSeleccionado').forEach(radio => {
+
+        radio.closest('tr')
+             .querySelectorAll('td')
+             .forEach(td => {
+                 td.style.backgroundColor = '';
+             });
+
+    });
+
+    e.target.closest('tr')
+            .querySelectorAll('td')
+            .forEach(td => {
+                td.style.backgroundColor = '#EEF4FF';
+            });
+
+});
+
+  document.getElementById("btnAsignarMarcados").addEventListener("click", function(){
+      const idsTurnos = [];
+      document
+      .querySelectorAll(".chk-turno:checked")
+      .forEach(chk => {
+          idsTurnos.push(
+              parseInt(chk.dataset.id)
+          );
+      });
+      let idProfesional =  document.getElementById("selectProfesionales").value;
+      var idservicio = document.getElementById("lblIdServicioModal").innerText;
+      let turnoselect =  document.getElementById("selectTipoTurnos").value;
+  
+      /*if(idsTurnos.length == 0){
+        alert("Seleccione al menos un turno");
+        return;
+      }
+      if(idProfesional == "" || idProfesional == "0"){
+        alert("Seleccione un profesional");
+        return;
+      }*/
+      //alert(idsTurnos +" - "+ idProfesional);
+      asignarTurnosMarcados(idservicio, idsTurnos, idProfesional, turnoselect);
+  });
+
+  function convertirFechaSQL(fecha) {
+    let partes = fecha.split('/');
+    return partes[2] + '-' + partes[1] + '-' + partes[0];
+}
+
+  function cboServicios(){
+      var fechaini = document.getElementById("txtFechaInicioModal").value.split('/');
+      fechaini = fechaini[2] + '-' + fechaini[1] + '-' + fechaini[0];
+      var fechafin = document.getElementById("txtFechaFinModal").value.split('/');
+      fechafin = fechafin[2] + '-' + fechafin[1] + '-' + fechafin[0];
+      //var fechaini = document.getElementById("txtFechaInicioModal").value;
+      //var fechafin = document.getElementById("txtFechaFinModal").value;
+      var horaini = document.getElementById("txtHoraInicioModal").value;
+      var horafin = document.getElementById("txtHoraFinModal").value;
+      var idservicio = document.getElementById("lblIdServicioModal").value;
+      var tipoturno = document.getElementById("selectTipoTurnos").value;
+      var idp =  localStorage.getItem("idprovsalud");  
+      var idu = localStorage.getItem("idu");
+      //alert(fechaini+"|"+fechafin+"|"+horaini+"|"+horafin+"|"+tipoturno+"|"+idp);
+      var html = ""; 
+            $.ajax({
+                url:cn + "DropProfesionalesDisponibles&FechaIni="+fechaini+"&FechaFin="+fechafin+"&HoraIni="+horaini+"&HoraFin="+horafin+"&Turno="+tipoturno+"&IdProveedor="+idp, 
+                success: function (result) {  
+                  //console.log("Profesionales: "+result); 
+                  var x = result.replace(/\\r\\n/g, '');  
+                  localStorage.setItem("prod", x);  
+                  var data = JSON.parse(x)  
+                  for (var i = 0; i < data.length; i++) {
+                    html = html + `<option value="${data[i].idUser}">${data[i].Profesional}</option>`; 
+                  }
+                  var inid = '<option value="-">Seleccionar</option>';
+                  document.getElementById("selectProfesionales").innerHTML = inid + html;
+
+                  jQuery("#selectProfesionales").select2({
+                      dropdownParent: jQuery("#modalProgramacionTurnosA"),
+                      placeholder: "Seleccionar",
+                      allowClear: true,
+                      width: "100%"
+                  });
+
+                  
+                  jQuery("#selectTipoTurnos").select2({
+                      dropdownParent: $("#modalProgramacionTurnosA"),
+                      placeholder: "Seleccionar",
+                      allowClear: true,
+                      width: "100%"
+                  });  
+                  
+                }
+            });
+    }
+
+</script>
+
+
+
+
+
+
+<script src="js/jquery.js"></script>
+<script src="js/popper.js"></script>
+<script src="js/bootstrap.js"></script>
+<script src="js/node-waves.js"></script>
+<script src="js/perfect-scrollbar.js"></script>
+<script src="js/hammer.js"></script>
+<script src="js/typeahead.js"></script>
+<script src="js/menu.js"></script>
+<script src="/js/jquery-3.7.1.min.js"></script>
+<script src="/sandbox-ajax.js"></script><script src="js/main.js"></script>
+<script src="dashboard/js/interfaz/menu-amelia.js"></script>
+<script src="dashboard/js/interfaz/empresa.js?v1.0"></script>
+<script src="dashboard/js/interfaz/panel_servicios.js?v4.1"></script>
+<script src="dashboard/js/vue.js"></script>
+<script src="/dashboard/js/select2.min.js"></script>
+
+<script src="/js/flatpickr.min.js"></script>
+<script>flatpickr.l10ns.es={
+  firstDayOfWeek:1,rangeSeparator:' a ',
+  weekdays:{shorthand:'Dom Lun Mar Mié Jue Vie Sáb'.split(' '),longhand:'Domingo Lunes Martes Miércoles Jueves Viernes Sábado'.split(' ')},
+  months:{shorthand:'Ene Feb Mar Abr May Jun Jul Ago Sep Oct Nov Dic'.split(' '),longhand:'Enero Febrero Marzo Abril Mayo Junio Julio Agosto Septiembre Octubre Noviembre Diciembre'.split(' ')}
+ };</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    flatpickr("#flatpickr-multi", {
+      locale: "es",
+        mode: "multiple",
+        dateFormat: "d/m/Y",
+        minDate: "today",
+        allowInput: false
+    });
+
+});
+</script>
+
+</body>
+</html>

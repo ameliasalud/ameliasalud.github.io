@@ -13,7 +13,17 @@ async function request(cmd, body, check = false) {
   if (!r.ok) throw new Error(String(r.status));
   return r.json();
 }
-function display(session, message) {
+async function display(session, message) {
+  if(session){
+    const p=await request('Infouserapp');
+    if(!p.idu) throw new Error('401');
+    for(const k of ['idu','idprovsalud','nombre','Apellido','rol','email'])localStorage.setItem(k,p[k]??'');
+    localStorage.setItem('usuario',p.email);
+    localStorage.setItem('Nombre',p.nombre);
+    localStorage.setItem('sesion','1');
+    location.replace('/panelprincipal.html');
+    return;
+  }
   active = session;
   for (const input of form.querySelectorAll('input')) input.disabled = session;
   btn.textContent = session ? 'Cerrar sesión' : 'Acceso';
@@ -30,7 +40,7 @@ async function init() {
       aviso.textContent='Somee responde, pero el navegador todavía no puede enviar el inicio de sesión. Recarga al actualizar el servidor.';
       return;
     }
-    display(state.activa,state.activa ? 'Sesión activa. El panel aún no está publicado.' : 'Sandbox conectado. Usa solo una cuenta de prueba.');
+    await display(state.activa,state.activa ? 'Sesión activa. Abriendo panel…' : 'Sandbox conectado. Usa solo una cuenta de prueba.');
   } catch {
     aviso.textContent='No se pudo consultar la sesión de Somee. Recarga para reintentar.';
   }
@@ -51,7 +61,7 @@ form.addEventListener('submit', async event=>{
     const result=await request('LoginappSecure',data);
     if(String(result.status)!=='1')throw new Error('401');
     const state=await request('EstadoLocal');
-    display(state.activa,state.activa?'Sesión iniciada. El panel aún no está publicado.':'El navegador no conservó la cookie de sesión de Somee.');
+    await display(state.activa,state.activa?'Sesión iniciada. Abriendo panel…':'El navegador no conservó la cookie de sesión de Somee.');
   }catch(e){
     aviso.textContent=({'401':'Verifica tu cuenta de prueba y tus permisos.','429':'Espera un minuto antes de volver a intentar.'})[e.message]||'No se pudo completar la operación con Somee.';
   }finally{pwd.value='';btn.disabled=false;}
