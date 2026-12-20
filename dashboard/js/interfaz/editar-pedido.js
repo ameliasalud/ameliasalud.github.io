@@ -66,6 +66,10 @@ async function editarPedido(locale) {
       for(const s of lines){
         total+=price(s);
         const box=element(list,'div','border rounded p-3 mb-2 '+(s===current?'border-primary':''),'');
+        box.style.cursor='pointer';
+        box.addEventListener('click',event=>{
+          if(s!==current && !event.target.closest('button')) choose(s);
+        });
         element(box,'button','btn btn-link p-0 text-start fw-bold',(s.nombre||String(s.producto)).replace(/\s+\d+\s+d[ií]as?\s*$/i,''),()=>choose(s));
         element(box,'div','my-2',money(price(s))+' · '+s.dates.length+' fechas · '+s.tipo);
         if(!s.dates.length) element(box,'small','d-block',read?[s.inicio,s.fin].filter(Boolean).map(x=>x.slice(0,10)).join(' – '):'Selecciona las fechas en el calendario.');
