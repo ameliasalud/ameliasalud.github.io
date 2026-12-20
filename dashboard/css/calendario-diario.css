@@ -1,0 +1,54 @@
+dialog.agenda {
+  padding:0; border:0; border-radius:12px; width:min(1160px,96vw);
+  background:var(--bs-body-bg,#f6f6fa);color:var(--bs-body-color,#434964);
+  max-height:92dvh; box-shadow:0 14px 52px #16243c38;
+}
+.agenda::backdrop {background:rgb(17 25 50 / 35%)}
+.agenda .cabecera {position:sticky;top:0;z-index:2;background:var(--bs-paper-bg,#fff);display:flex;align-items:center;gap:1rem;padding:14px 20px;justify-content:space-between;border-bottom:1px solid #8992ad45}
+.agenda .cabecera strong {display:block;font-size:1rem}
+.agenda .semana {display:grid;grid-template-columns:repeat(7,minmax(130px,1fr));gap:7px;padding:14px}
+.agenda .semana>strong {text-align:center;padding:8px 2px;border-radius:6px;background:#666cff19;color:inherit;font-size:13px}
+.agenda .dia {height:202px;min-width:0;border:1px solid #acb2c055;border-radius:8px;padding:7px;text-align:left;display:flex;flex-direction:column;gap:5px;color:inherit;font-size:12px;overflow:auto}
+.agenda .vacio {background:#9296aa0c;justify-content:center;align-items:center;opacity:.65}
+.agenda button.dia:hover,.agenda button.dia:focus-visible {outline:2px solid #666cff;outline-offset:1px}
+.agenda .fecha {display:flex;align-items:center;justify-content:space-between;gap:2px;font-size:11px;font-weight:600}
+.agenda .fecha .badge {font-size:10px;padding:5px}
+.agenda .persona {display:flex;align-items:center;gap:5px;font-size:12px;font-weight:600}
+.agenda .persona span {white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.agenda .persona img {width:21px;height:21px;border-radius:50%;object-fit:cover}
+.agenda .franja {display:block;min-width:0;flex-shrink:0;line-height:1.4}
+.agenda .franja small {display:block;font-size:10px;white-space:nowrap}
+.agenda .franja b {font-size:11px}
+.agenda .sin {margin:auto;font-size:12px}
+.agenda .fila {display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #8992ad45}
+.agenda .fila .franja {flex:1;min-width:0}
+.agenda .fila .persona span {white-space:normal}
+.agenda .fila .franja small,.agenda .fila .franja b {font-size:13px}
+.agenda .fila .persona img {width:28px;height:28px}
+.agenda .semana .franja {width:100%}
+.agenda .semana .franja small {line-height:14px}
+.agenda .semana .franja small b {margin-right:3px}
+.agenda .semana .franja+.franja {border-top:1px solid #65709940;padding-top:4px}
+.agenda .zona {max-height:calc(92dvh - 95px);overflow:auto}
+.agenda .ayuda {font-size:13px;padding:10px 16px 0}
+#asignarDia {width:min(480px,95vw)}
+#asignarDia form {display:grid;gap:12px}
+#asignarDia label {font-size:13px;font-weight:500}
+#asignarDia .horas {display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#asignarDia input,#asignarDia select {margin-top:4px}
+#asignarDia .select2-container {display:block;margin-top:4px}
+.dark-style .agenda,.dark-style .agenda .cabecera {background:#282a42;color:#eee}
+.agenda .dia.tono-primary {background:#c9c9ff;border-color:#666cff;color:#333866}
+.agenda .dia.tono-success {background:#bae5a0;border-color:#72d228;color:#254025}
+.agenda .dia.tono-warning {background:#ffe4b2;border-color:#ffb226;color:#554121}
+.agenda .dia.tono-info {background:#d6f6ff;border-color:#666cff;color:#234c60}
+.agenda .dia.tono-white {background:#fff;border-color:#72d228;color:#434964}
+.agenda .dia.tono-danger {background:#e9b1af;border-color:#ff4d49;color:#542c31}
+.agenda form[hidden] {display:none!important}
+.agenda .dia .bg-warning,.agenda .dia .bg-info,.agenda .dia .bg-success {color:#242938!important}
+.agenda .dia .bg-primary,.agenda .dia .bg-danger {color:white!important}
+.agenda .dia .fecha b {white-space:nowrap}
+.agenda .dia .franja small {white-space:normal}
+.agenda .dia .franja small b {display:block}
+.agenda .dia .franja+.franja {padding-top:1px}
+.agenda .dia {gap:3px}

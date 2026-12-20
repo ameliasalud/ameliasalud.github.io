@@ -135,16 +135,15 @@ async function editarPedido(locale) {
     });
     save.onclick=async()=>{
       if(read||save.disabled)return;
-      let freed=0,added=0,undefinedDays=0;
+      let freed=0,added=0;
       for(const s of p.servicios){
         const next=lines.find(x=>x.producto===s.producto);
         for(const f of s.fechas) if(!next?.dates.includes(f.fecha)) freed+=f.turnos.filter(t=>t.enfermero).length;
       }
       for(const s of lines) for(const d of s.dates) if(!s.fechas.some(f=>f.fecha===d)){
-        added+=s.definiciones.length;
-        if(!s.definiciones.length)undefinedDays++;
+        added++;
       }
-      if(!await confirmarAmelia(['Asignaciones que se liberan: '+freed,'Turnos nuevos sin asignar: '+added,'Fechas por definir turnos: '+undefinedDays,'Total anterior: '+money(p.total),'Nuevo total: '+money(total),'¿Guardar los cambios?'].join('\n')))return;
+      if(!await confirmarAmelia(['Asignaciones que se liberan: '+freed,'Fechas nuevas pendientes en Calendario: '+added,'Total anterior: '+money(p.total),'Nuevo total: '+money(total),'¿Guardar los cambios?'].join('\n')))return;
       save.disabled=true;section.inert=true;
       try{
         const result=await api({id,version:p.version,servicios:payload()});

@@ -1039,171 +1039,7 @@
                   </div>
                 </div>
 
-               <div class="modal fade" id="modalTurnos" tabindex="-1" aria-hidden="true">
-                <div class="modal-dialog modal-dialog-centered modal-xl">
-                  <div class="modal-content">
-                    <div class="modal-header">
-                      <h5 class="modal-title">Selecciona los turnos para el servicio: 
-                        <input type="text" style="border: none;" disabled id="txtIdPedido" value="">
-                        <input type="text" style="border: none;" disabled id="txtIdServicioTurnos" value="" style="display: none;">
-                      </h5>
-                      <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                    </div>
-                    <div class="modal-body">
-                      <div class="container">
-                        <div class="row g-3 justify-content-center" id="divTurnos">
-                          <div class="col-md-4">
-                            <div class="card shadow-sm border-0 card-turno">
-                              <div class="card-body">
-                                <div class="d-flex justify-content-between align-items-center mb-3">
-                                  <h6 class="mb-0 fw-semibold">Matutino</h6>
-                                  <input class="form-check-input turno-check" type="checkbox" data-turno="matutino">
-                                </div>
-                                <div class="row">
-                                  <div class="col-6">
-                                    <label class="form-label text-muted small">Inicio</label>
-                                    <input type="time" class="form-control hora-inicio" value="07:00">
-                                  </div>
-                                  <div class="col-6">
-                                    <label class="form-label text-muted small">Fin</label>
-                                    <input type="time" class="form-control hora-fin" value="15:00">
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                          <div class="col-md-4">
-                            <div class="card shadow-sm border-0 card-turno">
-                              <div class="card-body">
-                                <div class="d-flex justify-content-between align-items-center mb-3">
-                                  <h6 class="mb-0 fw-semibold">Vespertino</h6>
-                                  <input class="form-check-input turno-check" type="checkbox" data-turno="vespertino">
-                                </div>
-                                <div class="row">
-                                  <div class="col-6">
-                                    <label class="form-label text-muted small">Inicio</label>
-                                    <input type="time" class="form-control hora-inicio" value="07:00">
-                                  </div>
-                                  <div class="col-6">
-                                    <label class="form-label text-muted small">Fin</label>
-                                    <input type="time" class="form-control hora-fin" value="15:00">
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                          <div class="col-md-4">
-                            <div class="card shadow-sm border-0 card-turno">
-                              <div class="card-body">
-                                <div class="d-flex justify-content-between align-items-center mb-3">
-                                  <h6 class="mb-0 fw-semibold">Nocturno</h6>
-                                  <input class="form-check-input turno-check" type="checkbox" data-turno="nocturno">
-                                </div>
-                                <div class="row">
-                                  <div class="col-6">
-                                    <label class="form-label text-muted small">Inicio</label>
-                                    <input type="time" class="form-control hora-inicio" value="07:00">
-                                  </div>
-                                  <div class="col-6">
-                                    <label class="form-label text-muted small">Fin</label>
-                                    <input type="time" class="form-control hora-fin" value="15:00">
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                          <div class="col-md-6">
-                            <div class="card shadow-sm border-0 card-turno">
-                              <div class="card-body">
-                                <div class="d-flex justify-content-between align-items-center mb-3">
-                                  <h6 class="mb-0 fw-semibold">Día</h6>
-                                  <input class="form-check-input turno-check" type="checkbox" data-turno="día">
-                                </div>
-                                <div class="row">
-                                  <div class="col-6">
-                                    <label class="form-label text-muted small">Inicio</label>
-                                    <input type="time" class="form-control hora-inicio" value="07:00">
-                                  </div>
-                                  <div class="col-6">
-                                    <label class="form-label text-muted small">Fin</label>
-                                    <input type="time" class="form-control hora-fin" value="15:00">
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                          <div class="col-md-6">
-                            <div class="card shadow-sm border-0 card-turno">
-                              <div class="card-body">
-                                <div class="d-flex justify-content-between align-items-center mb-3">
-                                  <h6 class="mb-0 fw-semibold">Noche</h6>
-                                  <input class="form-check-input turno-check" type="checkbox" data-turno="noche">
-                                </div>
-                                <div class="row">
-                                  <div class="col-6">
-                                    <label class="form-label text-muted small">Inicio</label>
-                                    <input type="time" class="form-control hora-inicio" value="07:00">
-                                  </div>
-                                  <div class="col-6">
-                                    <label class="form-label text-muted small">Fin</label>
-                                    <input type="time" class="form-control hora-fin" value="15:00">
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                          <div class="col-md-6">
-                            <div class="card shadow-sm border-0 card-turno">
-                              <div class="card-body">
-                                <div class="d-flex justify-content-between align-items-center mb-3">
-                                  <h6 class="mb-0 fw-semibold">24 Horas</h6>
-                                  <input class="form-check-input turno-check" type="checkbox" data-turno="24 Horas">
-                                </div>
-                                <div class="row">
-                                  <div class="col-6">
-                                    <label class="form-label text-muted small">Inicio</label>
-                                    <input type="time" class="form-control hora-inicio" value="07:00">
-                                  </div>
-                                  <div class="col-6">
-                                    <label class="form-label text-muted small">Fin</label>
-                                    <input type="time" class="form-control hora-fin" value="15:00">
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="modal-footer">
-                      <button class="btn btn-outline-danger" data-bs-dismiss="modal">Cancelar</button>
-                      <button class="btn btn-primary" onclick="guardarTurnos()">Guardar</button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-                <div class="modal fade" id="modalTurnosAsignados" tabindex="-1" aria-hidden="true">
-                  <div class="modal-dialog modal-lg" role="document">
-                    <div class="modal-content">
-                      <div class="modal-header">
-                        <h5 class="modal-title" id="exampleModalTurnos">Turnos Asignados</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                      </div>
-                      <div class="modal-body" id="divTurnosAsignados">
-                      </div>
-                      <div class="modal-footer">
-                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
-                        <button type="button" class="btn btn-primary">Guardar Cambios</button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-
-
-
-                <div class="modal fade" id="modalAjustesServicios" tabindex="-1" aria-hidden="true">
+               <div class="modal fade" id="modalAjustesServicios" tabindex="-1" aria-hidden="true">
                   <div class="modal-dialog modal-dialog-centered modal-xl">
                     <div class="modal-content">
                       <div class="modal-header">
@@ -1901,144 +1737,7 @@
                 </div>
 
           
-              <!--<div class="container mt-5" style="display: none;">
-                <button class="btn btn-primary" onclick="AbrirProgramacionTurnos('f57f4c34351f')" data-bs-toggle="modal" data-bs-target="#modalProgramacionTurnosA">
-                    Abrir Programación
-                </button>
-            </div>-->
-            
-            <div class="modal fade" id="modalProgramacionTurnosA" tabindex="-1">
-                <div class="modal-dialog modal-xl modal-dialog-scrollable">
-                    <div class="modal-content">
-
-                        <div class="modal-header border-0">
-                          <a class="text-body-secondary " >Programación de Turnos - Servicio <b><span id="lblIdServicioModal"></span></b></a>
-                          <input id="txtFechaInicioModal" style="display: none;" value=""> 
-                          <input id="txtFechaFinModal" style="display: none;" value=""> 
-
-                          <input id="txtHoraInicioModal" style="display: none;" value=""> 
-                          <input id="txtHoraFinModal" style="display: none;" value=""> 
-
-                          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                        </div>
-            
-                        <div class="modal-body bg-light">
-                            
-                            <div class="row g-4">
-                                
-                                <div class="col-lg-12 col-md-100">
-                                    <div class="card shadow-sm h-100">
-                                        
-                                        <div class="card-header bg-white py-3" style="display: block;">
-                                            <div class="row g-2 align-items-center">
-                                                <div class="col-sm-4">
-                                                   
-                                                    <div class="input-group" style="display: none;">
-                                                      <span class="input-group-text"><i class="ri-search-line"></i></span>
-                                                      <select class="form-select" id="">
-                                                          <option>Seleccionar profesional...</option>
-                                                          <option value="100" selected>Carlos Garcia</option>
-                                                          <option value="1373">Arturo Villavicencio</option>
-                                                          <option value="300">Pedro Ruiz</option>
-                                                      </select>
-                                                  </div>
-
-                                                  <div class="input-group input-group-merge">
-                                                    <div class="form-floating form-floating-outline">
-                                                      <select class="form-select" id="selectProfesionales" name="tipoServicio">
-                                                        <option value="" selected disabled>Seleccione una opción</option>
-                                                        <option value="consulta">Consulta médica</option>
-                                                        <option value="enfermeria">Servicio de enfermería</option>
-                                                        <option value="rehabilitacion">Rehabilitación</option>
-                                                        <option value="cuidados_domicilio">Cuidados a domicilio</option>
-                                                        <option value="urgencia">Atención de urgencia</option>
-                                                      </select>
-                                                      <label for="txtNombreSuc">Selecciona el profesional de salud</label>
-                                                    </div>
-                                                  </div>
-
-                                                 
-                                                   
-                                                 
-
-                                                </div>
-
-                                                <div class="col-sm-2">
-                                                  <select class="form-select" id="selectTipoTurnos">
-                                                    <option value="0">Turno</option>
-                                                    <option value="matutino" selected>Matutino</option>
-                                                    <option value="vespertino">Vespertino</option>
-                                                    <option value="nocturno">Nocturno</option>
-                                                    <option value="día">Dia</option>
-                                                    <option value="noche">Noche</option>
-                                                    <option value="24h">24Hrs</option>
-                                                </select>
-                                                </div>
-
-                                                <div class="col-sm-6">
-                                                  <div class=" text-md-end">
-                                                      <button class="btn btn-outline-secondary me-2" id="btnSeleccionarTodos">Marcar Todos</button>
-                                                      <!--<button class="btn btn-outline-danger">Limpiar</button>-->
-                                                      <button class="btn btn-success" id="btnAsignarMarcados">Asignar Marcados</button>
-                                                  </div>
-                                                </div>
-                                            </div>
-                                        </div>
-            
-                                        <div class="card-body overflow-auto" style="max-height: 450px;">
-                                            
-                                            <div class="card mb-3 border-start border-primary border-3">
-                                                <div class="card-body p-3">
-                                                    <div class="row align-items-center">
-
-                                                      <style>
-                                                        .dias-turnos{
-                                                            display:grid;
-                                                            grid-template-columns:repeat(7,1fr);
-                                                            gap:.5rem;
-                                                        }
-
-                                                        .nombre-profesional{
-                                                            font-size:0.8rem;
-                                                            white-space: nowrap;
-                                                            overflow: hidden;
-                                                            text-overflow: ellipsis;
-                                                            width: 90px; /* ajusta según tu diseño */
-                                                        }
-
-                                                        #divDias{
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    background: #fff;
-}
-                                                      </style>
-
-
-                                                      <div class="dias-turnos" id="divDias">                                                     
-                                                          
-                                                      </div>
-
-                                                      <div class="dias-turnos" id="divCardsTurnos">
-
-                                                      </div>
-
-                                            </div>
-            
-                                        </div> 
-                                    </div>
-                                </div>
-            
-                            </div> 
-            
-                        </div>
-                    </div>
-                </div>
-            </div>
-                </div>
-            </div>
-
-<script>
+              <script>
   document.addEventListener('DOMContentLoaded', function () {
   const popoverTriggerList = document.querySelectorAll('[data-bs-toggle="popover"]');
   popoverTriggerList.forEach(function (el) {
@@ -2055,34 +1754,7 @@
 
   
 
-  document.querySelectorAll('input[name="tipoFecha"]').forEach(radio => {
-
-radio.addEventListener('change', function () {
-
-    document.getElementById('divLibre').style.display = 'none';
-    document.getElementById('divRango').style.display = 'none';
-    document.getElementById('divDias').style.display = 'none';
-
-    if (this.value === 'libre') {
-        document.getElementById('divLibre').style.display = 'block';
-    }
-
-    if (this.value === 'rango') {
-        document.getElementById('divRango').style.display = 'block';
-    }
-
-    if (this.value === 'dias') {
-        document.getElementById('divDias').style.display = 'block';
-    }
-
-});
-
-});
-
-
-
-
-document.addEventListener('change', function(e) {
+  document.addEventListener('change', function(e) {
 
     if (!e.target.classList.contains('servicioSeleccionado')) {
         return;
@@ -2110,84 +1782,7 @@ document.addEventListener('change', function(e) {
 
 });
 
-  document.getElementById("btnAsignarMarcados").addEventListener("click", function(){
-      const idsTurnos = [];
-      document
-      .querySelectorAll(".chk-turno:checked")
-      .forEach(chk => {
-          idsTurnos.push(
-              parseInt(chk.dataset.id)
-          );
-      });
-      let idProfesional =  document.getElementById("selectProfesionales").value;
-      var idservicio = document.getElementById("lblIdServicioModal").innerText;
-      let turnoselect =  document.getElementById("selectTipoTurnos").value;
-  
-      /*if(idsTurnos.length == 0){
-        alert("Seleccione al menos un turno");
-        return;
-      }
-      if(idProfesional == "" || idProfesional == "0"){
-        alert("Seleccione un profesional");
-        return;
-      }*/
-      //alert(idsTurnos +" - "+ idProfesional);
-      asignarTurnosMarcados(idservicio, idsTurnos, idProfesional, turnoselect);
-  });
-
-  function convertirFechaSQL(fecha) {
-    let partes = fecha.split('/');
-    return partes[2] + '-' + partes[1] + '-' + partes[0];
-}
-
-  function cboServicios(){
-      var fechaini = document.getElementById("txtFechaInicioModal").value.split('/');
-      fechaini = fechaini[2] + '-' + fechaini[1] + '-' + fechaini[0];
-      var fechafin = document.getElementById("txtFechaFinModal").value.split('/');
-      fechafin = fechafin[2] + '-' + fechafin[1] + '-' + fechafin[0];
-      //var fechaini = document.getElementById("txtFechaInicioModal").value;
-      //var fechafin = document.getElementById("txtFechaFinModal").value;
-      var horaini = document.getElementById("txtHoraInicioModal").value;
-      var horafin = document.getElementById("txtHoraFinModal").value;
-      var idservicio = document.getElementById("lblIdServicioModal").value;
-      var tipoturno = document.getElementById("selectTipoTurnos").value;
-      var idp =  localStorage.getItem("idprovsalud");  
-      var idu = localStorage.getItem("idu");
-      //alert(fechaini+"|"+fechafin+"|"+horaini+"|"+horafin+"|"+tipoturno+"|"+idp);
-      var html = ""; 
-            $.ajax({
-                url:cn + "DropProfesionalesDisponibles&FechaIni="+fechaini+"&FechaFin="+fechafin+"&HoraIni="+horaini+"&HoraFin="+horafin+"&Turno="+tipoturno+"&IdProveedor="+idp, 
-                success: function (result) {  
-                  //console.log("Profesionales: "+result); 
-                  var x = result.replace(/\\r\\n/g, '');  
-                  localStorage.setItem("prod", x);  
-                  var data = JSON.parse(x)  
-                  for (var i = 0; i < data.length; i++) {
-                    html = html + `<option value="${data[i].idUser}">${data[i].Profesional}</option>`; 
-                  }
-                  var inid = '<option value="-">Seleccionar</option>';
-                  document.getElementById("selectProfesionales").innerHTML = inid + html;
-
-                  jQuery("#selectProfesionales").select2({
-                      dropdownParent: jQuery("#modalProgramacionTurnosA"),
-                      placeholder: "Seleccionar",
-                      allowClear: true,
-                      width: "100%"
-                  });
-
-                  
-                  jQuery("#selectTipoTurnos").select2({
-                      dropdownParent: $("#modalProgramacionTurnosA"),
-                      placeholder: "Seleccionar",
-                      allowClear: true,
-                      width: "100%"
-                  });  
-                  
-                }
-            });
-    }
-
-</script>
+  </script>
 
 
 
@@ -2206,7 +1801,7 @@ document.addEventListener('change', function(e) {
 <script src="js/main.js?v=alert4"></script>
 <script src="dashboard/js/interfaz/menu-amelia.js?v=2"></script>
 <script src="dashboard/js/interfaz/empresa.js?v=logo2"></script>
-<script src="dashboard/js/interfaz/panel_servicios.js?v=alert4"></script>
+<script src="dashboard/js/interfaz/panel_servicios.js?v=dia1"></script>
 <script src="dashboard/js/vue.js"></script>
 <script src="/dashboard/js/select2.min.js"></script>
 
@@ -2230,6 +1825,34 @@ document.addEventListener("DOMContentLoaded", function () {
 
 });
 </script>
+
+<dialog id="agendaServicio" class="agenda" aria-labelledby="tituloAgenda">
+  <div class="cabecera"><div><strong id="tituloAgenda">Calendario</strong><small id="notaAgenda"></small></div>
+    <button type="button" class="btn-close" aria-label="Cerrar calendario"></button>
+  </div>
+  <div class="zona"><div id="diasAgenda" class="semana"></div></div>
+</dialog>
+<dialog id="asignarDia" class="agenda" aria-labelledby="fechaAgenda">
+  <div class="cabecera"><div>Turnos del día<strong id="fechaAgenda"></strong></div>
+    <button type="button" class="btn-close" aria-label="Volver al calendario"></button>
+  </div>
+  <div class="p-4">
+    <div id="turnosDia"></div>
+    <div id="notaDia" class="mt-2"></div>
+    <form id="formTurnoDia" class="mt-3">
+      <label>Turno<select class="form-select" name="turno" required></select></label>
+      <div class="horas">
+        <label>Inicio<input name="horaInicio" type="time" class="form-control" required></label>
+        <label>Fin<input name="horaFin" type="time" class="form-control" required></label>
+      </div>
+      <small id="otroDia" aria-live="polite"></small>
+      <div><label for="profDia">Profesional de salud</label><select class="form-select" id="profDia" name="prof" required></select></div>
+      <button class="btn btn-primary mt-2" type="submit">Asignar turno</button>
+    </form>
+  </div>
+</dialog>
+<link rel="stylesheet" href="dashboard/css/calendario-diario.css?v=1">
+<script src="dashboard/js/interfaz/calendario-diario.js?v=1"></script>
 
 </body>
 </html>
